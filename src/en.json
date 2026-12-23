@@ -20,6 +20,9 @@
   "does": "What it does",
   "measure": "Measure",
   "measure_text": "Every room gets a measuring sheet: a sketch with numbered corners and a field for each length. The thick frames mark what decides the shape of the room. You fill it in as a PDF, print it, or tell the values to an AI.",
+  "plans": "Start with plans you have",
+  "plans_text": "You already have floor plans? Give them to your AI, as a photo or PDF. It reads rooms, doors, windows and dimensions and makes a first draft from them. What comes from a plan is marked as such, and you only measure again what is uncertain.",
+  "plans_private": "You cannot upload the plan itself to Nosquare, and that is on purpose: old plans often carry names, addresses and notes. The AI is meant to take over rooms and dimensions only.",
   "check": "Find contradictions",
   "check_text": "On this sheet, two digits of diagonal 2–4 are swapped: 534.1 instead of 543.1 cm. Nosquare compares every measurement with the others in the house and reports:",
   "check_quote": "Parlour, diagonal 2–4: cannot be true together with the others, 93.1 mm off",
@@ -53,7 +56,7 @@
 
   "steps": "How it works",
   "step_1": "Describe the rooms",
-  "step_1_text": "How many corners does the room have, where are doors and windows? You work that out in a conversation with an AI, from a photo of a floor plan, or write it down yourself. No measurements yet. Today you do this with the program on your computer and then upload the building to the web app.",
+  "step_1_text": "How many corners does the room have, where are doors and windows? You work that out in a conversation with an AI, from a photo of a floor plan, or write it down yourself. No measurements yet. This works in the web app or with the program on your computer.",
   "step_2": "Measure",
   "step_2_text": "The measuring sheet tells you which lengths are missing. A room takes about 20 values.",
   "step_3": "Compute and look",
@@ -61,7 +64,7 @@
 
   "status": "How far it is",
   "status_test": "This is an early version in a closed test. You get access on request.",
-  "status_browser": "Today you can use the web app to upload a building, look at it in 3D, bring back earlier versions, invite people and connect an AI. New buildings, measuring sheets and drawings are still made with the program on your computer. Measuring sheets and drawings come to the browser with the next version.",
+  "status_browser": "In the web app you can create or upload a building, download measuring sheets and hand them back filled in, look at the house in 3D, get drawings and bills of quantities, collect open questions, invite people and connect an AI. You can bring back earlier versions at any time.",
   "status_drawings": "The drawings record what was measured. They are not a building application and replace neither a surveyor nor a structural engineer.",
   "status_accuracy": "The accuracy has been tested on computed houses with known dimensions. A comparison with an independent survey of a real house is still missing.",
   "status_missing": "Not there yet: an editor for the mouse, IFC for BIM programs and the import of laser scans.",
