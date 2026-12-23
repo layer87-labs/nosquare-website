@@ -74,7 +74,8 @@ export function page({ language, t, config, asset, size }) {
   <div class="row sheet">
     <figure class="paper"><picture><source srcset="${asset(`sheet-narrow-${language}.webp`)}" ${size(`sheet-narrow-${language}.webp`)} media="(max-width: 620px)">${paper('sheet', t.sheet_alt)}</picture><figcaption>${t.sheet_caption}</figcaption></figure>
     <div class="pair">
-      <div><h3>${t.measure}</h3><p>${t.measure_text}</p></div>
+      <div><h3>${t.measure}</h3><p>${t.measure_text}</p>
+        <h3 class="next">${t.plans}</h3><p>${t.plans_text}</p><p>${t.plans_private}</p></div>
       <div><h3>${t.check}</h3><p>${t.check_text}</p><p class="found">${t.check_quote}</p><p>${t.check_after}</p></div>
     </div>
   </div>

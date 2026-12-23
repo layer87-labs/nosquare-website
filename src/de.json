@@ -20,6 +20,9 @@
   "does": "Was es kann",
   "measure": "Aufmessen",
   "measure_text": "Für jeden Raum gibt es ein Messblatt: eine Skizze mit nummerierten Ecken und ein Feld für jede Länge. Dick umrandet ist, was die Form des Raums bestimmt. Du füllst es als PDF aus, druckst es oder sagst die Werte einer KI.",
+  "plans": "Mit alten Grundrissen anfangen",
+  "plans_text": "Du hast schon Pläne? Gib sie deiner KI, als Foto oder PDF. Sie liest Räume, Türen, Fenster und Maße heraus und legt daraus einen ersten Entwurf an. Was aus einem Plan stammt, ist so gekennzeichnet, und du misst nur noch nach, was unsicher ist.",
+  "plans_private": "Den Plan selbst kannst du bei Nosquare nicht hochladen, und das ist Absicht: Auf alten Plänen stehen oft Namen, Adressen und Notizen. Die KI soll nur Räume und Maße übernehmen.",
   "check": "Widersprüche finden",
   "check_text": "Im Blatt steht bei der Diagonale 2–4 ein Zahlendreher: 534,1 statt 543,1 cm. Nosquare vergleicht jedes Maß mit den anderen im Haus und meldet:",
   "check_quote": "Stube, Diagonale 2–4: kann nicht zusammen mit den anderen stimmen, 93,1 mm daneben",
@@ -53,7 +56,7 @@
 
   "steps": "So läuft es ab",
   "step_1": "Räume beschreiben",
-  "step_1_text": "Wie viele Ecken hat der Raum, wo sind Türen und Fenster? Das klärst du im Gespräch mit einer KI, mit dem Foto eines Grundrisses oder schreibst es selbst auf. Maße brauchst du noch keine. Heute machst du das mit dem Programm auf deinem Rechner und lädst das Gebäude danach in die Web-App hoch.",
+  "step_1_text": "Wie viele Ecken hat der Raum, wo sind Türen und Fenster? Das klärst du im Gespräch mit einer KI, mit dem Foto eines Grundrisses oder schreibst es selbst auf. Maße brauchst du noch keine. Das geht in der Web-App oder mit dem Programm auf deinem Rechner.",
   "step_2": "Messen",
   "step_2_text": "Das Messblatt sagt dir, welche Längen fehlen. Ein Raum braucht etwa 20 Werte.",
   "step_3": "Rechnen lassen und ansehen",
@@ -61,7 +64,7 @@
 
   "status": "Wie weit es ist",
   "status_test": "Das hier ist eine frühe Version in einem geschlossenen Test. Zugang gibt es auf Anfrage.",
-  "status_browser": "In der Web-App geht heute: Gebäude hochladen, in 3D ansehen, frühere Versionen zurückholen, Leute einladen und eine KI verbinden. Neue Gebäude, Messblätter und Zeichnungen entstehen noch mit dem Programm auf deinem Rechner. Messblätter und Zeichnungen kommen mit der nächsten Version in den Browser.",
+  "status_browser": "In der Web-App kannst du Gebäude anlegen oder hochladen, Messblätter herunterladen und ausgefüllt zurückgeben, das Haus in 3D ansehen, Zeichnungen und Stücklisten ausgeben, offene Fragen sammeln, Leute einladen und eine KI verbinden. Frühere Versionen holst du jederzeit zurück.",
   "status_drawings": "Die Zeichnungen halten fest, was gemessen wurde. Sie sind keine Bauvorlage und ersetzen weder Vermesser noch Statiker.",
   "status_accuracy": "Die Genauigkeit ist an gerechneten Häusern mit bekannten Maßen geprüft. Der Vergleich mit einer unabhängigen Vermessung eines echten Hauses fehlt noch.",
   "status_missing": "Es fehlen: ein Editor mit der Maus, IFC für BIM-Programme und der Import von Laserscans.",

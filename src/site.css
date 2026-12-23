@@ -105,3 +105,4 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:
   .bar { padding: 8px 12px; }
   .bar .btn { margin-left: 4px; padding: 0 13px; }
 }
+.next { margin-top: 2rem; }
