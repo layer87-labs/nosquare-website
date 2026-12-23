@@ -1,0 +1,174 @@
+// Takes every picture of the site from the invented terraced house among the examples of the engine, with the program itself.
+//
+//   ENGINE=../engine PROGRAM=../engine/nosquare npm run pictures            only the drawings: npm run pictures paper
+//
+// ENGINE is a checkout with a built viewer (npm --prefix viewer run build), PROGRAM the command line program built from it.
+// Also needed: pdftoppm (poppler) and the browser of Playwright. Look at the result before you commit it.
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join, resolve } from 'node:path';
+import { chromium } from '@playwright/test';
+import sharp from 'sharp';
+
+const engine = resolve(process.env.ENGINE ?? '../engine');
+const program = resolve(process.env.PROGRAM ?? join(engine, 'nosquare'));
+const example = join(engine, 'examples/terraced-house');
+const out = resolve('src/pictures');
+const tmp = mkdtempSync(join(tmpdir(), 'pictures-'));
+
+const save = async (name, image, options = { quality: 82 }) => {
+  const { width, height, size } = await image.webp({ effort: 6, ...options }).toFile(join(out, `${name}.webp`));
+  console.log(`${name}.webp ${width} x ${height}, ${Math.round(size / 1024)} kB`);
+};
+
+// The 3D view, without its controls and on a transparent ground --------------------------------------------------------------
+
+const VIEWS = [
+  { name: 'house', view: 'cutv=x,2600,flip', width: 1000, height: 900 },
+  { name: 'storey', view: 'storey=s-ground&cover=0&labels=0', width: 760, height: 760 },
+  { name: 'pipes', view: 'group=water', width: 760, height: 760, quality: 50 },
+];
+
+async function views() {
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+  const server = createServer((request, response) => {
+    const path = new URL(request.url, 'http://x').pathname;
+    try {
+      const file = readFileSync(join(engine, 'viewer/dist/app', path === '/' ? 'index.html' : path));
+      response.setHeader('content-type', types[extname(path) || '.html'] ?? 'application/octet-stream').end(file);
+    } catch {
+      response.writeHead(404).end();
+    }
+  }).listen(0, '127.0.0.1');
+  await new Promise((done) => server.once('listening', done));
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  try {
+    for (const { name, view, width, height, quality = 80 } of VIEWS)
+      for (const theme of ['light', 'dark']) {
+        const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1.6, reducedMotion: 'reduce' });
+        await page.goto(`http://127.0.0.1:${server.address().port}/?building=terraced-house&theme=${theme}&embed#${view}`);
+        const viewer = await page.waitForFunction(() => [...document.querySelectorAll('*')].find((e) => e.shadowRoot && e.stats?.frames > 0));
+        await viewer.evaluate((element) => {
+          const style = document.createElement('style');
+          style.textContent = '.root > :not(.stage), .stage > :not(canvas) { visibility: hidden !important; } :host, .root, .stage { background: none !important; }';
+          element.shadowRoot.append(style);
+          document.documentElement.style.background = document.body.style.background = 'none';
+        });
+        await page.waitForTimeout(600);
+        await save(`${name}-${theme}`, sharp(await page.screenshot({ omitBackground: true })).trim({ threshold: 4 }), { quality, alphaQuality: quality });
+        await page.close();
+      }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+// Paper ----------------------------------------------------------------------------------------------------------------------
+
+const run = (directory, ...args) => execFileSync(program, args, { cwd: directory, stdio: ['ignore', 'pipe', 'inherit'] });
+
+/** One page of a PDF as an image, cut to a box in points from the top left. */
+async function paper(pdf, page, scale, [x, y, width, height]) {
+  const file = join(tmp, 'page');
+  execFileSync('pdftoppm', ['-r', String(72 * scale), '-f', String(page), '-l', String(page), '-png', '-singlefile', pdf, file]);
+  const box = { left: x, top: y, width, height };
+  for (const side in box) box[side] = Math.round(box[side] * scale);
+  return sharp(await sharp(`${file}.png`).extract(box).png().toBuffer());
+}
+
+// What somebody has filled in, by corner. Two digits of 543,1 are swapped: with all other measurements of the house in
+// place, `check` names exactly this value and says it is 93.1 mm off. The page quotes that.
+const VALUES = {
+  'distance|p-parlour-3|p-parlour-4': 314.4, 'distance|p-parlour-2|p-parlour-3': 434.3,
+  'distance|p-parlour-1|p-parlour-2': 318, 'distance|p-parlour-1|p-parlour-4': 424.1,
+  'distance|p-parlour-2|p-parlour-4': 522.4, 'distance|p-parlour-1|p-parlour-3': 534.1,
+};
+
+/** The measuring sheet of the parlour, before anything was measured, with VALUES typed in. */
+async function sheet(language) {
+  const house = join(tmp, `sheet-${language}`);
+  cpSync(example, house, { recursive: true });
+  for (const file of readdirSync(join(house, 'observations'))) if (/^\d/.test(file)) rmSync(join(house, 'observations', file));
+  if (language === 'de')
+    for (const file of readdirSync(join(house, 'model'), { recursive: true })) { // the sheet prints the first name
+      const path = join(house, 'model', file);
+      if (statSync(path).isFile()) writeFileSync(path, readFileSync(path, 'utf8').replace(/name: "[^"]*"(,?\s+names: \{de: ("[^"]*"))/g, 'name: $2$1'));
+    }
+  run(house, 'derive');
+  const pdf = join(tmp, `sheet-${language}.pdf`);
+  run(house, 'plan', '--lang', language, '--rooms', 'r-parlour', '--date', '2026-01-10', '-o', pdf);
+
+  const scale = 3.6, box = [20, 28, 545, 194];
+  const raw = readFileSync(pdf, 'latin1');
+  const texts = [];
+  for (const [key, value] of Object.entries(VALUES)) {
+    const field = raw.split(/endobj/).find((object) => object.includes(`/T (${key})`));
+    const [left, bottom] = /\/Rect \[([^\]]*)\]/.exec(field)[1].split(' ').map(Number);
+    const text = value.toLocaleString(language === 'de' ? 'de' : 'en', { useGrouping: false });
+    texts.push(`<text x="${(left + 8 - box[0]) * scale}" y="${(841.89 - bottom - 8 - box[1]) * scale}">${text}</text>`);
+  }
+  const ink = `<svg xmlns="http://www.w3.org/2000/svg" width="${box[2] * scale}" height="${box[3] * scale}" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="${12 * scale}" fill="#1d3a8a">${texts.join('')}</svg>`;
+  const whole = await (await paper(pdf, 2, scale, box)).composite([{ input: Buffer.from(ink) }]).png().toBuffer();
+  await save(`sheet-${language}`, sharp(whole).resize({ width: 1417 }));
+
+  // for phones: title, sketch and the six fields in pairs below each other, as x, y, width and height in points
+  const width = 200, parts = [[20, 28, width, 20], [44, 54, 124, 150], [177.6, 61, 188, 40], [365.6, 61, 188, 40], [177.6, 101, 188, 40]];
+  let top = 0;
+  const pieces = [];
+  for (const [x, y, w, h] of parts) {
+    const piece = { left: Math.round((x - box[0]) * scale), top: Math.round((y - box[1]) * scale), width: Math.round(w * scale), height: Math.round(h * scale) };
+    pieces.push({ input: await sharp(whole).extract(piece).toBuffer(), left: Math.round((width - w) * scale / 2), top });
+    top += piece.height;
+  }
+  await save(`sheet-narrow-${language}`, sharp({ create: { width: Math.round(width * scale), height: top, channels: 3, background: '#fff' } }).composite(pieces));
+}
+
+async function drawings(language) {
+  const target = join(tmp, `drawings-${language}`);
+  for (const type of ['plan', 'section']) run(tmp, 'draw', '--lang', language, '--type', type, '--out', target, example);
+  const cut = async (file, box, width) =>
+    sharp(await (await paper(join(target, file), 1, 3, box)).trim({ threshold: 20 }).toBuffer()).resize({ width }).grayscale().extend({ top: 24, bottom: 24, left: 24, right: 24, background: '#fff' });
+  await save(`plan-${language}`, await cut('plan-ground.pdf', [150, 38, 520, 808], 860), { quality: 60 });
+  await save(`section-${language}`, await cut('section-b.pdf', SECTION, 1200), { quality: 60 });
+}
+const SECTION = [60, 40, 938, 770];
+
+// For links in messengers: the cut house beside its plan --------------------------------------------------------------------
+
+async function card() {
+  const house = await sharp(join(out, 'house-light.webp')).resize({ height: 520 }).toBuffer();
+  const plan = await sharp(join(out, 'plan-en.webp')).resize({ height: 590 }).toBuffer();
+  const { width } = await sharp(plan).metadata();
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#fff' } })
+    .composite([{ input: house, left: 60, top: 55 }, { input: plan, left: 1200 - width - 50, top: 20 }])
+    .jpeg({ quality: 80, mozjpeg: true }).toFile(join(out, 'card.jpg'));
+}
+
+/** An .ico file is a small header around PNG pictures. */
+async function favicon() {
+  const png = await sharp(resolve('src/logo.svg'), { density: 384 }).resize(48, 48).png().toBuffer();
+  const header = Buffer.alloc(22);
+  header.writeUInt16LE(1, 2); // an icon
+  header.writeUInt16LE(1, 4); // one picture
+  header.set([48, 48], 6);
+  header.writeUInt16LE(1, 10);
+  header.writeUInt16LE(32, 12);
+  header.writeUInt32LE(png.length, 14);
+  header.writeUInt32LE(22, 18);
+  writeFileSync(resolve('src/favicon.ico'), Buffer.concat([header, png]));
+}
+
+try {
+  await favicon();
+  if (process.argv[2] !== 'paper') await views();
+  for (const language of ['de', 'en']) {
+    await sheet(language);
+    await drawings(language);
+  }
+  await card();
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
+}

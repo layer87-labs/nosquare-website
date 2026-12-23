@@ -1,0 +1,52 @@
+# Nosquare website
+
+The website of [Nosquare](https://github.com/layer87-labs/nosquare), a tool that computes a 3D model and scaled drawings from the measurements of a house. This repository holds only the start page, in German and English. The program itself, its documentation and its issues are in the other one.
+
+The page is static: no JavaScript, no cookies, no request to another host.
+
+## Build
+
+```sh
+npm test                 # needs nothing but Node.js 24
+npm run build            # writes dist/
+docker build -t nosquare-website .
+npm run check -- nosquare-website        # starts the image and asks for every path
+docker run --rm --read-only --tmpfs /tmp:uid=65532 --cap-drop ALL -p 8080:8080 nosquare-website
+```
+
+Every tag `v*` publishes `ghcr.io/layer87-labs/nosquare-website` for amd64 and arm64, with provenance.
+
+## Configuration
+
+`config.json`, read when the site is built. All values are links that start with `https://`; a missing one stops the build.
+
+| Value | Meaning |
+|---|---|
+| `address` | where people open the site, for search engines and link previews |
+| `source`, `releases`, `documentation`, `image` | source code, downloads, documentation and container image of Nosquare |
+| `privacy`, `imprint` | links in the footer |
+
+## Running it beside the app
+
+The site is made to share a host name with the Nosquare server. Route exactly these paths to this container and everything else to the server:
+
+| Path | |
+|---|---|
+| `/`, `/en/` | the page |
+| `/en` | leads to `/en/` |
+| `/site/*` | pictures and style sheet, names with a hash, cached for a year |
+| `/robots.txt`, `/sitemap.xml`, `/favicon.ico` | the server has none of them |
+
+The page links to `/sign-in`, `/request-access` and `/examples` of the server. Because both have the same origin, a script on this page could act for people who are signed in there. That is why there is none, and the content security policy forbids it.
+
+The container runs as user 65532 on port 8080 and writes only to `/tmp`. `/healthz` answers health checks.
+
+## Changing it
+
+- **Texts:** `src/de.json` and `src/en.json`, same keys. Say only what is true today. `status_browser` and `step_1_text` say what the web app can do; change them when a version adds something.
+- **Pictures:** all of them show the invented terraced house among the examples of Nosquare. `scripts/pictures.mjs` takes them again; how is written at its top. It needs `npm ci`. Never use a real house.
+- **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes both languages, light and dark, phone and desktop.
+
+## Licence
+
+The code is under the [Apache License 2.0](LICENSE). The name Nosquare, the logo and the texts of the page are not covered by it: if you publish a changed version of this site, use your own.

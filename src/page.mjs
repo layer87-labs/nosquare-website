@@ -1,0 +1,163 @@
+// The page and the 404 page as functions of texts and links. Everything inserted with ${} is written in this repository;
+// build.mjs escapes the texts and the links before they get here.
+
+const LICENCE = 'https://www.apache.org/licenses/LICENSE-2.0';
+
+/** A 3D picture exists for light and dark; paper stays white. */
+const model = (asset, size, name, alt, extra = '') => `<picture>
+      <source srcset="${asset(`${name}-dark.webp`)}" media="(prefers-color-scheme: dark)">
+      <img src="${asset(`${name}-light.webp`)}" ${size(`${name}-light.webp`)} alt="${alt}"${extra}>
+    </picture>`;
+
+const link = (href, text, attributes = '') => `<a href="${href}"${attributes}>${text}</a>`;
+
+export function page({ language, t, config, asset, size }) {
+  const home = language === 'de' ? '/' : '/en/';
+  const paper = (name, alt) => `<img src="${asset(`${name}-${language}.webp`)}" ${size(`${name}-${language}.webp`)} alt="${alt}" loading="lazy">`;
+  const lazy = ' loading="lazy"';
+  return `<!doctype html>
+<html lang="${language}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>${t.title} · Nosquare</title>
+<meta name="description" content="${t.description}">
+<link rel="canonical" href="${config.address}${home}">
+<link rel="alternate" hreflang="de" href="${config.address}/">
+<link rel="alternate" hreflang="en" href="${config.address}/en/">
+<link rel="alternate" hreflang="x-default" href="${config.address}/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nosquare">
+<meta property="og:locale" content="${language === 'de' ? 'de_DE' : 'en_GB'}">
+<meta property="og:title" content="${t.title}">
+<meta property="og:description" content="${t.description}">
+<meta property="og:url" content="${config.address}${home}">
+<meta property="og:image" content="${config.address}${asset('card.jpg')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${t.house_alt}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${asset('logo.svg')}">
+<link rel="stylesheet" href="${asset('site.css')}">
+</head>
+<body>
+<a class="skip" href="#main">${t.skip}</a>
+<header class="bar">
+  <a class="brand" href="${home}"><img src="${asset('logo.svg')}" alt="" width="24" height="24">Nosquare</a>
+  <nav aria-label="${t.nav}">
+    <a href="/examples">${t.examples}</a>
+    ${link(config.documentation, t.documentation, ' class="spare"')}
+    ${link(config.source, t.source, ' class="spare"')}
+    <a href="${language === 'de' ? '/en/' : '/'}" hreflang="${language === 'de' ? 'en' : 'de'}" lang="${language === 'de' ? 'en' : 'de'}" aria-label="${t.other}">${language === 'de' ? 'EN' : 'DE'}</a>
+    <a class="btn" href="/sign-in">${t.sign_in}</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="first">
+  <div class="words">
+    <h1>${t.headline}</h1>
+    <p class="lead">${t.intro}</p>
+    <p class="actions"><a class="btn primary" href="/examples">${t.look}</a> <a class="btn" href="/request-access">${t.request}</a></p>
+    <p class="small">${t.look_hint}</p>
+  </div>
+  <figure>
+    ${model(asset, size, 'house', t.house_alt, ' fetchpriority="high"')}
+    <figcaption>${t.house_caption}</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="does">
+  <h2 id="does">${t.does}</h2>
+
+  <div class="row sheet">
+    <figure class="paper"><picture><source srcset="${asset(`sheet-narrow-${language}.webp`)}" ${size(`sheet-narrow-${language}.webp`)} media="(max-width: 620px)">${paper('sheet', t.sheet_alt)}</picture><figcaption>${t.sheet_caption}</figcaption></figure>
+    <div class="pair">
+      <div><h3>${t.measure}</h3><p>${t.measure_text}</p></div>
+      <div><h3>${t.check}</h3><p>${t.check_text}</p><p class="found">${t.check_quote}</p><p>${t.check_after}</p></div>
+    </div>
+  </div>
+
+  <div class="row three">
+    <div class="words"><h3>${t.view}</h3><p>${t.view_text}</p><p>${t.view_more}</p></div>
+    <figure>${model(asset, size, 'storey', t.storey_alt, lazy)}<figcaption>${t.storey_caption}</figcaption></figure>
+    <figure>${model(asset, size, 'pipes', t.pipes_alt, lazy)}<figcaption>${t.pipes_caption}</figcaption></figure>
+  </div>
+
+  <div class="row drawings">
+    <figure class="paper plan">${paper('plan', t.plan_alt)}<figcaption>${t.plan_caption}</figcaption></figure>
+    <div class="words"><h3>${t.draw}</h3><p>${t.draw_text}</p></div>
+    <figure class="paper section">${paper('section', t.section_alt)}<figcaption>${t.section_caption}</figcaption></figure>
+  </div>
+
+  <div class="row two">
+    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules}</p></div>
+    <figure class="talk">
+      <dl>
+        ${[['you', 1], ['it', 2], ['you', 3], ['it', 4], ['you', 5]].map(([who, n]) => `<div class="${who}"><dt>${t[`ai_${who}`]}</dt><dd>${t[`ai_${n}`]}</dd></div>`).join('\n        ')}
+      </dl>
+      <figcaption>${t.ai_caption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="steps">
+  <h2 id="steps">${t.steps}</h2>
+  <ol class="steps">
+    ${[1, 2, 3].map((n) => `<li><h3>${t[`step_${n}`]}</h3><p>${t[`step_${n}_text`]}${n === 1 ? ` ${link(config.releases, t.open_releases)}` : ''}</p></li>`).join('\n    ')}
+  </ol>
+</section>
+
+<div class="last">
+<section aria-labelledby="status">
+  <h2 id="status">${t.status}</h2>
+  <p>${t.status_test} <a href="/request-access">${t.request}</a></p>
+  <p>${t.status_browser}</p>
+  <p>${t.status_drawings}</p>
+  <p>${t.status_accuracy}</p>
+  <p>${t.status_missing}</p>
+</section>
+
+<section aria-labelledby="open">
+  <h2 id="open">${t.open}</h2>
+  <p>${t.open_yes} ${link(config.source, t.open_source)}</p>
+  <h3>${t.open_own}</h3>
+  <p>${t.open_own_text} ${link(config.releases, t.open_releases)}</p>
+  <h3>${t.open_server}</h3>
+  <p>${t.open_server_text} <a href="${config.image}"><code>${config.image.replace('https://', '')}</code></a>. ${link(config.documentation, t.open_documentation)}</p>
+</section>
+</div>
+
+</main>
+<footer class="foot">
+  ${link(config.privacy, t.privacy)}
+  ${link(config.imprint, t.imprint)}
+  ${link(LICENCE, t.licence)}
+</footer>
+</body>
+</html>
+`;
+}
+
+export const missing = ({ asset }) => `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>404 · Nosquare</title>
+<link rel="icon" href="${asset('logo.svg')}">
+<link rel="stylesheet" href="${asset('site.css')}">
+</head>
+<body>
+<header class="bar"><a class="brand" href="/"><img src="${asset('logo.svg')}" alt="" width="24" height="24">Nosquare</a></header>
+<main class="missing">
+  <h1>Hier ist nichts</h1>
+  <p><a href="/">Zur Startseite</a></p>
+  <p lang="en">There is nothing here. <a href="/en/">Go to the start page</a></p>
+</main>
+</body>
+</html>
+`;

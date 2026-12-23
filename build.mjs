@@ -1,0 +1,73 @@
+// Writes the site to dist/. Needs nothing but Node.js.
+//
+//   dist/index.html, dist/en/index.html    the page in German and English
+//   dist/site/                             everything they load; the names contain a hash, so they can be cached for good
+//   dist/404.html, robots.txt, sitemap.xml, favicon.ico
+import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, parse } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { missing, page } from './src/page.mjs';
+
+const src = fileURLToPath(new URL('src/', import.meta.url));
+const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
+
+/** Checks the links before one of them ends up dead on the page. */
+export function settings(raw) {
+  const names = ['address', 'source', 'releases', 'documentation', 'image', 'privacy', 'imprint'];
+  for (const name of Object.keys(raw)) if (!names.includes(name)) throw new Error(`config.json: unknown value ${name}`);
+  const config = {};
+  for (const name of names) {
+    const value = (raw[name] ?? '').trim();
+    if (!(URL.canParse(value) && new URL(value).protocol === 'https:')) throw new Error(`config.json: ${name} must start with https://`);
+    config[name] = escape(value);
+  }
+  if (new URL(config.address).pathname !== '/' || config.address.endsWith('/')) throw new Error('config.json: address must be like https://example.org');
+  return config;
+}
+
+/** Width and height of a WebP file, so that the page does not jump while pictures load. */
+function dimensions(data) {
+  const kind = data.toString('latin1', 12, 16);
+  if (kind === 'VP8X') return [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+  if (kind === 'VP8 ') return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+  throw new Error('a WebP file of an unknown kind');
+}
+
+export function build(dist, raw) {
+  const config = settings(raw);
+  rmSync(dist, { recursive: true, force: true });
+  mkdirSync(join(dist, 'site'), { recursive: true });
+  mkdirSync(join(dist, 'en'));
+
+  const files = new Map([['site.css', 'site.css'], ['logo.svg', 'logo.svg'], ...readdirSync(join(src, 'pictures')).map((name) => [name, join('pictures', name)])]
+    .map(([name, path]) => {
+      const data = readFileSync(join(src, path));
+      const { name: stem, ext } = parse(name);
+      return [name, { data, path: `/site/${stem}.${createHash('sha256').update(data).digest('hex').slice(0, 12)}${ext}` }];
+    }));
+  const file = (name) => files.get(name) ?? (() => { throw new Error(`there is no ${name}`); })();
+  for (const { data, path } of files.values()) writeFileSync(join(dist, path), data);
+
+  const asset = (name) => file(name).path;
+  const size = (name) => { const [width, height] = dimensions(file(name).data); return `width="${width}" height="${height}"`; };
+  for (const [language, target] of [['de', 'index.html'], ['en', 'en/index.html']]) {
+    const texts = json(join(src, `${language}.json`));
+    const t = new Proxy(texts, { get: (all, key) => { if (!all[key]) throw new Error(`${language}.json: no text for ${String(key)}`); return escape(all[key]); } });
+    writeFileSync(join(dist, target), page({ language, t, config, asset, size }));
+  }
+  writeFileSync(join(dist, '404.html'), missing({ asset }));
+  copyFileSync(join(src, 'favicon.ico'), join(dist, 'favicon.ico'));
+  // the app on the same host has pages that are nobody else's business; /site/ is what the page needs to be drawn
+  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /$\nAllow: /en/\nAllow: /examples\nAllow: /site/\nDisallow: /\n\nSitemap: ${raw.address}/sitemap.xml\n`);
+  writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['/', '/en/', '/examples'].map((path) => `  <url><loc>${config.address}${path}</loc></url>`).join('\n')}
+</urlset>
+`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  build(fileURLToPath(new URL('dist', import.meta.url)), json(fileURLToPath(new URL('config.json', import.meta.url))));
+}

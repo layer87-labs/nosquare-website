@@ -1,0 +1,19 @@
+{
+  "name": "nosquare-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "pictures": "node scripts/pictures.mjs",
+    "look": "node scripts/look.mjs",
+    "check": "scripts/check-container.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "sharp": "0.35.6"
+  },
+  "license": "Apache-2.0",
+  "repository": "github:layer87-labs/nosquare-website",
+  "description": "Website of Nosquare"
+}
