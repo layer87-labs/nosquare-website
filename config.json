@@ -3,6 +3,8 @@
   "source": "https://github.com/layer87-labs/nosquare",
   "releases": "https://github.com/layer87-labs/nosquare/releases",
   "documentation": "https://github.com/layer87-labs/nosquare/tree/main/docs",
+  "why": "https://github.com/layer87-labs/nosquare/blob/main/docs/why.md",
+  "hosting": "https://github.com/layer87-labs/nosquare/blob/main/docs/self-hosting.md",
   "image": "https://ghcr.io/layer87-labs/nosquare",
   "imprint": "https://layer87.de/impressum"
 }

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { build, settings } from './build.mjs';
 
 const address = 'https://example.org';
-const links = Object.fromEntries(['source', 'releases', 'documentation', 'image', 'imprint'].map((name) => [name, `${address}/${name}`]));
+const links = Object.fromEntries(['source', 'releases', 'documentation', 'why', 'hosting', 'image', 'imprint'].map((name) => [name, `${address}/${name}`]));
 const made = (config = {}) => {
   const dist = mkdtempSync(join(tmpdir(), 'site-'));
   build(dist, { address, ...links, ...config });
@@ -44,7 +44,7 @@ test('links from the configuration appear where people look for them', () => {
     assert.equal(count['https://example.org/code?a=1&amp;b=2'], 2); // bar and section
     assert.equal(count['https://example.org/documentation'], 2);
     assert.equal(count['https://example.org/releases'], 2); // first step and section
-    for (const one of ['image', 'imprint']) assert.equal(count[`https://example.org/${one}`], 1, one);
+    for (const one of ['why', 'hosting', 'image', 'imprint']) assert.equal(count[`https://example.org/${one}`], 1, one);
     assert.match(read(name), /<code>example\.org\/image<\/code>/);
   }
 });
