@@ -28,7 +28,7 @@ test('every link leads somewhere', () => {
   const { dist, read } = made();
   const app = ['/sign-in', '/examples']; // answered by the app on the same host
   const pages = ['/', '/en/', '/datenschutz', '/en/privacy', '/nutzungsbedingungen', '/en/terms'];
-  const own = [...pages, ...pages.map((path) => address + path), 'mailto:kontakt@layer87.de', 'https://www.datenschutz.rlp.de', 'https://www.apache.org/licenses/LICENSE-2.0', ...Object.values(links)];
+  const own = [...pages, ...pages.map((path) => address + path), '/nutzungsbedingungen#planning', '/en/terms#planning', 'mailto:kontakt@layer87.de', 'https://www.datenschutz.rlp.de', 'https://www.apache.org/licenses/LICENSE-2.0', ...Object.values(links)];
   for (const name of [...PAGES, ...LEGAL, '404.html'])
     for (const ref of refs(read(name))) {
       if (ref.startsWith('/site/')) assert.ok(statSync(join(dist, ref)).size > 0, ref);

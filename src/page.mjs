@@ -13,6 +13,13 @@ const model = (asset, size, name, alt, extra = '') => `<picture>
       <img src="${asset(`${name}-light.webp`)}" ${size(`${name}-light.webp`)} alt="${alt}"${extra}>
     </picture>`;
 
+/** The plan of the planning page has words in it and a part of its own for phones, where the whole floor would be too small. */
+const planning = (asset, size, language, alt) => {
+  const source = (part, theme, media) => `<source srcset="${asset(`planning${part}-${language}-${theme}.webp`)}" ${size(`planning${part}-${language}-${theme}.webp`)} media="${media}">`;
+  const phone = '(max-width: 620px)', dark = '(prefers-color-scheme: dark)';
+  return `<picture>${source('-narrow', 'dark', `${phone} and ${dark}`)}${source('-narrow', 'light', phone)}${source('', 'dark', dark)}<img src="${asset(`planning-${language}-light.webp`)}" ${size(`planning-${language}-light.webp`)} alt="${alt}" loading="lazy"></picture>`;
+};
+
 const link = (href, text, attributes = '') => `<a href="${href}"${attributes}>${text}</a>`;
 
 /** What all pages have around their content. paths: this page in both languages. */
@@ -102,23 +109,26 @@ export function page({ language, t, config, asset, size }) {
     </div>
   </div>
 
-  <div class="row three">
+  <div class="row grounds">
     <div class="words"><h3>${t.view}</h3><p>${t.view_text}</p><p>${t.view_more}</p></div>
-    <figure>${model(asset, size, 'storey', t.storey_alt, lazy)}<figcaption>${t.storey_caption}</figcaption></figure>
-    <figure>${model(asset, size, 'pipes', t.pipes_alt, lazy)}<figcaption>${t.pipes_caption}</figcaption></figure>
+    <figure class="campus">${model(asset, size, 'campus', t.campus_alt, lazy)}<figcaption>${t.campus_caption}</figcaption></figure>
+    <figure class="scene">${model(asset, size, 'carpark', t.carpark_alt, lazy)}<figcaption>${t.carpark_caption}</figcaption></figure>
   </div>
 
   <div class="row outside">
     <div class="words"><h3>${t.board}</h3><p>${t.board_text}</p><p>${t.board_print}</p><p>${t.board_limit}</p></div>
     <figure class="paper">${paper('board', t.board_alt)}<figcaption>${t.board_caption}</figcaption></figure>
     <div><h3>${t.garden}</h3><p>${t.garden_text}</p><p>${t.garden_dig}</p>
-      <figure>${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure></div>
+      <figure class="scene">${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure></div>
   </div>
 
   <div class="row drawings">
     <figure class="paper plan">${paper('plan', t.plan_alt)}<figcaption>${t.plan_caption}</figcaption></figure>
     <div class="words"><h3>${t.draw}</h3><p>${t.draw_text}</p></div>
-    <figure class="paper section">${paper('section', t.section_alt)}<figcaption>${t.section_caption}</figcaption></figure>
+    <div class="planning"><h3>${t.planning}</h3><p>${t.planning_text}</p><p>${t.planning_near}</p>
+      <p class="hint">${t.planning_hint}</p>
+      <figure class="scene">${planning(asset, size, language, t.planning_alt)}<figcaption>${t.planning_caption}</figcaption></figure>
+      <p>${t.planning_limit} ${link(`${TERMS[language]}#planning`, t.planning_terms)}</p></div>
   </div>
 
   <div class="row two">
