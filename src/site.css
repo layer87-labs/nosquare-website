@@ -53,6 +53,10 @@ main > .first { border: 0; padding: 48px 0 64px; display: grid; grid-template-co
 .lead { font-size: 18px; margin-top: 20px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
+.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 12px 64px; align-items: baseline; }
+main > .why { padding: 44px 0; }
+.why p { font-size: 18px; }
+
 /* What it does: pictures large, text beside them */
 .row { display: grid; gap: 28px 56px; margin-top: 88px; }
 h2 + .row { margin-top: 36px; }
@@ -66,6 +70,11 @@ h2 + .row { margin-top: 36px; }
 .three figcaption { text-align: center; }
 .drawings { grid-template: auto 1fr / minmax(0, 35fr) minmax(0, 65fr); } /* so that plan and section end at the same height */
 .drawings .plan { grid-row: 1 / 3; }
+/* The door sheet is tall: beside it the board and, below that, the garden */
+.outside { grid-template: auto 1fr / minmax(0, 46fr) minmax(0, 54fr); }
+.outside > .paper { grid-area: 1 / 1 / 3; }
+.outside > div { grid-column: 2; }
+.outside div figure { margin-top: 20px; }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
 .talk dl { display: grid; gap: 10px; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
 .talk dl > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
@@ -95,6 +104,10 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:
   .row { margin-top: 56px; }
   .pair, .three, .two, .steps, .last { grid-template-columns: minmax(0, 1fr); }
   .three img { height: 340px; }
+  .why, .outside { grid-template: none / minmax(0, 1fr); }
+  main > .why { padding: 36px 0; }
+  .why p { font-size: 17px; }
+  .outside > .paper, .outside > div { grid-area: auto; }
   .drawings { grid-template: none / minmax(0, 1fr); }
   .drawings .plan { grid-row: auto; }
   .drawings .words { order: -1; }

@@ -68,6 +68,11 @@ export function page({ language, t, config, asset, size }) {
   </figure>
 </section>
 
+<section class="why" aria-labelledby="found">
+  <h2 id="found">${t.found}</h2>
+  <p>${t.found_text}</p>
+</section>
+
 <section aria-labelledby="does">
   <h2 id="does">${t.does}</h2>
 
@@ -84,6 +89,13 @@ export function page({ language, t, config, asset, size }) {
     <div class="words"><h3>${t.view}</h3><p>${t.view_text}</p><p>${t.view_more}</p></div>
     <figure>${model(asset, size, 'storey', t.storey_alt, lazy)}<figcaption>${t.storey_caption}</figcaption></figure>
     <figure>${model(asset, size, 'pipes', t.pipes_alt, lazy)}<figcaption>${t.pipes_caption}</figcaption></figure>
+  </div>
+
+  <div class="row outside">
+    <div class="words"><h3>${t.board}</h3><p>${t.board_text}</p><p>${t.board_print}</p><p>${t.board_limit}</p></div>
+    <figure class="paper">${paper('board', t.board_alt)}<figcaption>${t.board_caption}</figcaption></figure>
+    <div><h3>${t.garden}</h3><p>${t.garden_text}</p><p>${t.garden_dig}</p>
+      <figure>${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure></div>
   </div>
 
   <div class="row drawings">
@@ -125,6 +137,7 @@ export function page({ language, t, config, asset, size }) {
   <p>${t.open_yes} ${link(config.source, t.open_source)}</p>
   <h3>${t.open_own}</h3>
   <p>${t.open_own_text} ${link(config.releases, t.open_releases)}</p>
+  <p>${t.open_own_live}</p>
   <h3>${t.open_server}</h3>
   <p>${t.open_server_text} <a href="${config.image}"><code>${config.image.replace('https://', '')}</code></a>. ${link(config.documentation, t.open_documentation)}</p>
 </section>
