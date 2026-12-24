@@ -1,0 +1,5 @@
+# https://github.com/layer87-labs/relctl
+# The commits since the last release decide on the version: feat gives a minor version, everything else a patch.
+version_scheme: conventional-commits
+tag_prefix: v
+production_branch: main

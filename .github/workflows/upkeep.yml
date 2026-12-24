@@ -1,0 +1,118 @@
+name: upkeep
+
+# Every week: is there a known problem in the published image that main no longer has? Then there is a release. Is there
+# one that stays? Then there is one issue. By hand, main is released as it is.
+on:
+  schedule:
+    - cron: "53 4 * * 2"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release this version (empty - the commits decide)
+
+permissions: {}
+
+concurrency:
+  group: upkeep
+
+jobs:
+  look:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # results in the security tab
+    outputs:
+      solved: ${{ steps.compare.outputs.solved }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: layer87-labs/nosquare
+          ref: main
+          path: nosquare
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: nosquare/go.mod
+          cache: false
+      - uses: anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        id: grype
+      - env:
+          GRYPE: ${{ steps.grype.outputs.cmd }}
+          IMAGE: ghcr.io/${{ github.repository }}
+        run: |
+          tag=$(git tag --list 'v*' --merged HEAD --sort=-version:refname | head -n 1)
+          digest=$(docker buildx imagetools inspect "$IMAGE:${tag#v}" --format '{{json .Manifest}}' | jq -r .digest)
+          echo "$tag is $IMAGE@$digest" | tee -a "$GITHUB_STEP_SUMMARY"
+          "$GRYPE" "registry:$IMAGE@$digest" -o json=released.json -o sarif=released.sarif
+          docker build --quiet --tag website:main .
+          "$GRYPE" docker:website:main -o json=main.json
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: released.sarif
+          category: released-image
+      - id: compare
+        run: |
+          (cd nosquare && go build -o ../compare ./internal/cmd/upkeep)
+          ./compare compare -released released.json -main main.json
+          cat solved.md open.md | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -s solved.md ]; then echo "solved=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: report
+          path: |
+            solved.md
+            open.md
+          retention-days: 7
+
+  act:
+    needs: look
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # the release and its tag
+      issues: write
+      actions: write # start the workflow that publishes the image; a tag made here starts nothing by itself
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: layer87-labs/nosquare
+          ref: main
+          path: nosquare
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: nosquare/go.mod
+          cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: report
+          path: report
+      - run: cd nosquare && go run ./internal/cmd/upkeep issue ../report/open.md
+      - uses: layer87-labs/relctl-action@795e23b8335ef8961417b6973c678c015882f77e # v1.2.3
+        if: needs.look.outputs.solved || github.event_name == 'workflow_dispatch'
+        with:
+          relctl-version: "2.12.1"
+          github-token: ${{ github.token }}
+      - if: needs.look.outputs.solved || github.event_name == 'workflow_dispatch'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ -z "$VERSION" || "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::a version looks like 0.6.0"; exit 1; }
+          relctl release create --merge-sha "$GITHUB_SHA" ${VERSION:+--version "$VERSION"} --body report/solved.md
+      - if: needs.look.outputs.solved || github.event_name == 'workflow_dispatch'
+        run: |
+          relctl release publish --release-id "$RELCTL_RELEASE_ID"
+          gh workflow run website.yml --ref "$RELCTL_TAG"
