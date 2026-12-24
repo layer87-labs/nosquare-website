@@ -59,8 +59,8 @@ export function page({ language, t, config, asset, size }) {
   <div class="words">
     <h1>${t.headline}</h1>
     <p class="lead">${t.intro}</p>
-    <p class="actions"><a class="btn primary" href="/examples">${t.look}</a> <a class="btn" href="/request-access">${t.request}</a></p>
-    <p class="small">${t.look_hint}</p>
+    <p class="actions"><a class="btn primary" href="/sign-in">${t.start}</a> <a class="btn" href="/examples">${t.look}</a></p>
+    <p class="small">${t.start_hint}</p>
   </div>
   <figure>
     ${model(asset, size, 'house', t.house_alt, ' fetchpriority="high"')}
@@ -125,7 +125,7 @@ export function page({ language, t, config, asset, size }) {
 <div class="last">
 <section aria-labelledby="status">
   <h2 id="status">${t.status}</h2>
-  <p>${t.status_test} <a href="/request-access">${t.request}</a></p>
+  <p>${t.status_test} <a href="/sign-in">${t.start}</a></p>
   <p>${t.status_browser}</p>
   <p>${t.status_drawings}</p>
   <p>${t.status_accuracy}</p>

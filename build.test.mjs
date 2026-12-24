@@ -24,7 +24,7 @@ test('both languages have the same texts, and the page uses all of them', () => 
 
 test('every link leads somewhere', () => {
   const { dist, read } = made();
-  const app = ['/sign-in', '/request-access', '/examples']; // answered by the app on the same host
+  const app = ['/sign-in', '/examples']; // answered by the app on the same host
   const own = ['/', '/en/', '#main', `${address}/`, `${address}/en/`, 'https://www.apache.org/licenses/LICENSE-2.0', ...Object.values(links)];
   for (const name of [...PAGES, '404.html'])
     for (const ref of refs(read(name))) {
