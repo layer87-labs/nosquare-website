@@ -1,8 +1,8 @@
-// Takes every picture of the site from two invented houses among the examples of the engine, with the program itself.
+// Takes every picture of the site from the invented buildings among the examples of the engine, with the program itself.
 //
 //   ENGINE=../engine PROGRAM=../engine/nosquare npm run pictures            only some: npm run pictures garden board
 //
-// Names: house, storey, pipes, garden, sheet, drawings, board, card.
+// Names: house, campus, carpark, garden, sheet, drawings, board, card. The planning page: scripts/planning.mjs.
 //
 // ENGINE is a checkout with a built viewer (npm --prefix viewer run build), PROGRAM the command line program built from it.
 // Also needed: pdftoppm (poppler) and the browser of Playwright. Look at the result before you commit it.
@@ -32,9 +32,9 @@ const save = async (name, image, options = { quality: 82 }) => {
 
 const VIEWS = [
   { name: 'house', view: 'cutv=x,2600,flip', width: 1000, height: 900 },
-  { name: 'storey', view: 'storey=s-ground&cover=0&labels=0', width: 760, height: 760 },
-  { name: 'pipes', view: 'group=water', width: 760, height: 760, scale: 1.25, quality: 50 },
-  { name: 'garden', building: 'detached-house', view: 'ground=clear&cam=40000,-5000,25000,8000,3000,800', width: 1000, height: 660, scale: 1.4, quality: 50 },
+  { name: 'campus', building: 'office', view: 'cam=163000,-139000,98000,64000,-11000,0', width: 1100, height: 760, scale: 1.4, quality: 70 },
+  { name: 'carpark', building: 'office', view: 'ground=clear&cam=94000,-33000,9000,79500,-13500,-300', width: 720, height: 450, scale: 1.25, quality: 55 },
+  { name: 'garden', building: 'detached-house', view: 'ground=clear&mode=xray&group=water,irrigation,power,control&cam=31000,-17500,16500,6500,900,900', width: 1000, height: 640, scale: 1.25, quality: 25 },
 ];
 
 async function views() {
@@ -136,13 +136,11 @@ async function sheet(language) {
 
 async function drawings(language) {
   const target = join(tmp, `drawings-${language}`);
-  for (const type of ['plan', 'section']) run(tmp, 'draw', '--lang', language, '--type', type, '--out', target, example);
+  run(tmp, 'draw', '--lang', language, '--type', 'plan', '--out', target, example);
   const cut = async (file, box, width) =>
     sharp(await (await paper(join(target, file), 1, 3, box)).trim({ threshold: 20 }).toBuffer()).resize({ width }).grayscale().extend({ top: 24, bottom: 24, left: 24, right: 24, background: '#fff' });
   await save(`plan-${language}`, await cut('plan-ground.pdf', [150, 38, 520, 808], 860), { quality: 60 });
-  await save(`section-${language}`, await cut('section-b.pdf', SECTION, 1200), { quality: 60 });
 }
-const SECTION = [60, 40, 938, 770];
 
 // Texts of the boards are free text in one language, the example has them in English.
 const GERMAN = { 'KNX lights': 'KNX-Licht', 'Heat pump': 'Wärmepumpe', 'Sub-board upper floor': 'Unterverteiler oben' };
