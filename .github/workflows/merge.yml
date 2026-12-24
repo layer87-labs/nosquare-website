@@ -1,0 +1,36 @@
+name: merge
+
+# Merges updates of the base images and actions that need no person, when the check is green. The rules, and the program
+# that applies them, are those of Nosquare: internal/cmd/upkeep/merge.go there. Nothing of the pull request is run.
+on:
+  workflow_run:
+    workflows: [website]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: merge
+
+jobs:
+  merge:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login == 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # merge
+      pull-requests: write # label and comment
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: layer87-labs/nosquare
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: go run ./internal/cmd/upkeep merge -check check

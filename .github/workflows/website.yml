@@ -1,11 +1,13 @@
 name: website
 
-# Pull requests and main build, test and start the image. A tag such as v1.2.0 also publishes it.
+# Pull requests and main build, test and start the image. A tag such as v1.2.0 also publishes it; the workflow upkeep
+# makes the tag and starts this one for it.
 on:
   pull_request:
   push:
     branches: [main]
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
