@@ -40,8 +40,8 @@
 
 <h2 id="invitations">Invitations</h2>
 <p>If somebody invites you to a building, we have received your e-mail address from that person. We process it to send you the invitation and to match it with your account. The e-mail tells you the name, if there is one, and the e-mail address of the person inviting you, and the name of the building.</p>
-<p>For every invitation we store who sent it, the intended role and its state: whether it was sent, whether the page behind the link was opened and whether it was accepted. The person who invited you, other people who manage the building and our administrators can see this. We do not learn whether you open the e-mail itself: our e-mails contain no tracking pixels.</p>
-<p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest, of the person inviting and of us, is working on a building together and being able to see whether an invitation has arrived. You do not have to react to an invitation, and you can <a href="#objection">object</a> to the processing.</p>
+<p>For every invitation we store your e-mail address, who sent it, the intended role and when it was created, accepted or ended. People who may edit the building see open invitations with your e-mail address. If you accept, the person who invited you receives an e-mail about it. We do not learn whether you open an e-mail: our e-mails contain no tracking pixels.</p>
+<p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest, of the person inviting and of us, is working on a building together. You do not have to react to an invitation, and you can <a href="#objection">object</a> to the processing.</p>
 
 <h2 id="administration">What our administrators see</h2>
 <p>In the administration, our administrators see for each account the e-mail address, name, status, the dates of creation and of the last sign-in, the number of buildings and of open sign-ins, and the storage used. They can lock and delete accounts. The administration does not show names or contents of buildings.</p>
@@ -58,6 +58,7 @@
 <ul>
   <li><code>__Host-session</code> keeps you signed in. The session ends after 30 days without use, and after 90 days at the latest.</li>
   <li><code>__Host-signin</code> and <code>__Host-address</code> tie the sign-in link to your browser and remember the e-mail address you entered for the page with the code. Kept for 20 minutes.</li>
+  <li><code>__Host-invitation</code> remembers the link of an invitation you have opened until you answer or sign in, for one hour at most.</li>
   <li><code>__Host-known</code> remembers that somebody has signed in with this browser before. This way you receive sign-in e-mails even when strangers enter your address many times. Kept for 400 days from the last sign-in; we store a matching check value for the same time.</li>
   <li><code>nosquare-language</code> stores the language if you change it. Kept for 12 months.</li>
 </ul>
@@ -66,7 +67,7 @@
 
 <h2 id="security">Security log and protection against abuse</h2>
 <p>Nosquare keeps a security log of important steps, for example sign-ins, invitations, changes to buildings and what administrators do. It contains the identifier of the account, the time and a shortened IP address.</p>
-<p>So that nobody creates accounts or triggers e-mails in bulk, we count requests per account, shortened IP address and e-mail address; for this the e-mail address is turned into a check value. The log of our mail server can contain the recipient's address and the time of sending.</p>
+<p>So that nobody creates accounts or triggers e-mails in bulk, we count requests per account, browser, shortened IP address and e-mail address; for this the e-mail address is turned into a check value. The log of our mail server can contain the recipient's address and the time of sending.</p>
 <p>The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is to run Nosquare securely and to recognise abuse.</p>
 
 <h2 id="contact">When you write to us</h2>
@@ -74,7 +75,7 @@
 
 <h2 id="retention">How long we keep data</h2>
 <ul>
-  <li><strong>Account and buildings:</strong> until you delete them or we delete an account. Deleted accounts and buildings are out of reach at once and can be restored for 30 days; after that they are permanently erased from the database. At present we do not delete unused accounts automatically.</li>
+  <li><strong>Account and buildings:</strong> until you delete them or we delete an account. Deleted accounts and buildings are out of reach at once and can be restored for 30 days; after that they are permanently erased from the database. In case of abuse we can also erase an account permanently at once. We do not delete unused accounts automatically.</li>
   <li><strong>Shared buildings:</strong> if a building has other owners, it stays with them, including measurements and names that you entered there.</li>
   <li><strong>Backups:</strong> single entries cannot be deleted from them. We keep backups available for restoring for 31 days; it can take longer until they are completely removed on a technical level too.</li>
   <li><strong>Sign-in links, ended sessions and records of sending e-mails:</strong> 24 hours after they expire, end or are sent. Nosquare deletes the text of an e-mail as soon as it has been sent.</li>

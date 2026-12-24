@@ -39,8 +39,8 @@
 
 <h2 id="invitations">Einladungen</h2>
 <p>Lädt Sie jemand zu einem Gebäude ein, haben wir Ihre E-Mail-Adresse von dieser Person erhalten. Wir verarbeiten sie, um Ihnen die Einladung zu senden und sie Ihrem Konto zuzuordnen. Die E-Mail nennt Ihnen den Namen, sofern hinterlegt, und die E-Mail-Adresse der einladenden Person sowie den Namen des Gebäudes.</p>
-<p>Zu jeder Einladung speichern wir, wer eingeladen hat, die vorgesehene Rolle und den Stand: ob sie versendet wurde, ob die Seite hinter dem Link geöffnet wurde und ob sie angenommen wurde. Diese Angaben können die einladende Person, andere Personen, die das Gebäude verwalten, und unsere Administratoren sehen. Ob Sie die E-Mail selbst öffnen, erfahren wir nicht: Unsere E-Mails enthalten keine Zählpixel.</p>
-<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse der einladenden Person und unseres ist die gemeinsame Arbeit an einem Gebäude und dass erkennbar ist, ob eine Einladung angekommen ist. Sie müssen auf eine Einladung nicht reagieren und können der Verarbeitung <a href="#objection">widersprechen</a>.</p>
+<p>Zu jeder Einladung speichern wir Ihre E-Mail-Adresse, wer eingeladen hat, die vorgesehene Rolle und wann sie erstellt, angenommen oder beendet wurde. Wer das Gebäude bearbeiten darf, sieht offene Einladungen mit Ihrer E-Mail-Adresse. Nehmen Sie an, erhält die einladende Person eine E-Mail darüber. Ob Sie eine E-Mail öffnen, erfahren wir nicht: Unsere E-Mails enthalten keine Zählpixel.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse der einladenden Person und unseres ist die gemeinsame Arbeit an einem Gebäude. Sie müssen auf eine Einladung nicht reagieren und können der Verarbeitung <a href="#objection">widersprechen</a>.</p>
 
 <h2 id="administration">Was unsere Administratoren sehen</h2>
 <p>In der Verwaltung sehen unsere Administratoren zu jedem Konto E-Mail-Adresse, Namen, Status, Datum der Anlage und der letzten Anmeldung sowie die Zahl der Gebäude, der offenen Anmeldungen und den belegten Speicherplatz. Sie können Konten sperren und löschen. Namen und Inhalte von Gebäuden zeigt die Verwaltung nicht.</p>
@@ -57,6 +57,7 @@
 <ul>
   <li><code>__Host-session</code> hält Sie angemeldet. Die Anmeldung endet nach 30 Tagen ohne Nutzung, spätestens nach 90 Tagen.</li>
   <li><code>__Host-signin</code> und <code>__Host-address</code> binden den Anmeldelink an Ihren Browser und merken sich die eingegebene E-Mail-Adresse für die Seite mit dem Code. Speicherdauer: 20 Minuten.</li>
+  <li><code>__Host-invitation</code> merkt sich den Link einer Einladung, die Sie geöffnet haben, bis Sie antworten oder sich anmelden, höchstens eine Stunde.</li>
   <li><code>__Host-known</code> merkt sich, dass in diesem Browser schon eine Anmeldung gelungen ist. So erhalten Sie Anmelde-E-Mails auch dann, wenn Fremde Ihre Adresse massenhaft eingeben. Speicherdauer: 400 Tage ab der letzten Anmeldung; ebenso lange speichern wir einen Prüfwert dazu.</li>
   <li><code>nosquare-language</code> speichert die Sprache, wenn Sie sie umstellen. Speicherdauer: 12 Monate.</li>
 </ul>
@@ -65,7 +66,7 @@
 
 <h2 id="security">Sicherheitsprotokoll und Schutz vor Missbrauch</h2>
 <p>Nosquare führt ein Sicherheitsprotokoll über wichtige Schritte, zum Beispiel Anmeldungen, Einladungen, Änderungen an Gebäuden und Eingriffe der Administratoren. Es enthält die Kennung des Kontos, den Zeitpunkt und eine gekürzte IP-Adresse.</p>
-<p>Damit niemand massenhaft Konten anlegt oder E-Mails auslöst, zählen wir Anfragen je Konto, gekürzter IP-Adresse und E-Mail-Adresse; die E-Mail-Adresse wird dafür in einen Prüfwert umgewandelt. Das Protokoll unseres Mailservers kann die Empfängeradresse und den Zeitpunkt des Versands enthalten.</p>
+<p>Damit niemand massenhaft Konten anlegt oder E-Mails auslöst, zählen wir Anfragen je Konto, Browser, gekürzter IP-Adresse und E-Mail-Adresse; die E-Mail-Adresse wird dafür in einen Prüfwert umgewandelt. Das Protokoll unseres Mailservers kann die Empfängeradresse und den Zeitpunkt des Versands enthalten.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist es, Nosquare sicher zu betreiben und Missbrauch zu erkennen.</p>
 
 <h2 id="contact">Wenn Sie uns schreiben</h2>
@@ -73,7 +74,7 @@
 
 <h2 id="retention">Speicherdauer</h2>
 <ul>
-  <li><strong>Konto und Gebäude:</strong> bis Sie sie löschen oder wir ein Konto löschen. Gelöschte Konten und Gebäude sind sofort nicht mehr zugänglich und lassen sich 30 Tage lang wiederherstellen, danach werden sie endgültig aus der Datenbank gelöscht. Unbenutzte Konten löschen wir derzeit nicht automatisch.</li>
+  <li><strong>Konto und Gebäude:</strong> bis Sie sie löschen oder wir ein Konto löschen. Gelöschte Konten und Gebäude sind sofort nicht mehr zugänglich und lassen sich 30 Tage lang wiederherstellen, danach werden sie endgültig aus der Datenbank gelöscht. Bei Missbrauch können wir ein Konto auch sofort endgültig löschen. Unbenutzte Konten löschen wir nicht automatisch.</li>
   <li><strong>Gemeinsame Gebäude:</strong> Hat ein Gebäude weitere Eigentümer, bleibt es für diese erhalten, auch mit Messwerten und Namen, die Sie dort eingetragen haben.</li>
   <li><strong>Datensicherungen:</strong> Einzelne Einträge lassen sich darin nicht löschen. Wir halten Sicherungen 31 Tage für eine Wiederherstellung vor; bis sie auch technisch vollständig entfernt sind, kann es länger dauern.</li>
   <li><strong>Anmeldelinks, beendete Anmeldungen und Angaben zum E-Mail-Versand:</strong> 24 Stunden nach Ablauf, Ende oder Versand. Den Text einer E-Mail löschen wir in Nosquare, sobald sie versendet ist.</li>

@@ -93,7 +93,7 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:
 
 /* Privacy notice and terms: one column of text, beside it the contents, which stay in view on a wide screen */
 .legal { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 32px 64px; padding: 56px 0 80px; }
-.legal h1 { grid-column: 1 / -1; hyphens: auto; }
+.legal h1 { grid-column: 1 / -1; font-size: clamp(22px, 10px + 4vw, 46px); hyphens: auto; }
 .legal .text { grid-column: 2; max-width: 68ch; }
 .legal.short { grid-template-columns: minmax(0, 1fr); }
 .legal.short .text { grid-column: 1; }
