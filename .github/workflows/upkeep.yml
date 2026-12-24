@@ -47,7 +47,7 @@ jobs:
           IMAGE: ghcr.io/${{ github.repository }}
         run: |
           tag=$(git tag --list 'v*' --merged HEAD --sort=-version:refname | head -n 1)
-          digest=$(docker buildx imagetools inspect "$IMAGE:${tag#v}" --format '{{.Manifest.Digest}}')
+          digest=$(docker buildx imagetools inspect "$IMAGE:${tag#v}" --format '{{json .Manifest}}' | jq -r .digest)
           echo "$tag is $IMAGE@$digest" | tee -a "$GITHUB_STEP_SUMMARY"
           "$GRYPE" "registry:$IMAGE@$digest" -o json=released.json -o sarif=released.sarif
           docker build --quiet --tag website:main .
@@ -110,6 +110,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
+          [[ -z "$VERSION" || "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::a version looks like 0.6.0"; exit 1; }
           relctl release create --merge-sha "$GITHUB_SHA" ${VERSION:+--version "$VERSION"} --body report/solved.md
       - if: needs.look.outputs.solved || github.event_name == 'workflow_dispatch'
         run: |

@@ -16,7 +16,7 @@ docker run --rm --read-only --tmpfs /tmp:uid=65532 --cap-drop ALL -p 8080:8080 n
 
 ## Releases
 
-Actions > upkeep > Run workflow releases what is on `main`: it makes the tag, and `ghcr.io/layer87-labs/nosquare-website` is published for amd64 and arm64, with provenance. The commits decide on the version: `feat` gives a minor version, everything else a patch.
+Actions > upkeep > Run workflow releases what is on `main`: it makes the tag, and `ghcr.io/layer87-labs/nosquare-website` is published for amd64 and arm64, with provenance. The commits decide on the version: `feat` gives a minor version, everything else a patch. The very first one needs its version typed in, because the older tags have no release to count from.
 
 The rest runs by itself. New base images and actions are merged when the check is green, unless it is a new major version. Every week the published image is scanned; if `main` no longer has one of its known problems, a patch release follows. The rules are [those of Nosquare](https://github.com/layer87-labs/nosquare/blob/main/docs/architecture.md#what-happens-without-a-person).
 

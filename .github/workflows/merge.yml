@@ -6,6 +6,8 @@ on:
   workflow_run:
     workflows: [website]
     types: [completed]
+  schedule: # for those that waited for another check
+    - cron: "23 5 * * *"
 
 permissions: {}
 
@@ -14,7 +16,7 @@ concurrency:
 
 jobs:
   merge:
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login == 'dependabot[bot]'
+    if: github.event_name == 'schedule' || github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.login == 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
