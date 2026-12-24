@@ -7,7 +7,7 @@ on:
     workflows: [website]
     types: [completed]
   schedule: # for those that waited for another check
-    - cron: "23 5 * * *"
+    - cron: "23 3 * * *" # after Dependabot and before upkeep
 
 permissions: {}
 

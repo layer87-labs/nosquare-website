@@ -1,10 +1,11 @@
 name: upkeep
 
-# Every week: is there a known problem in the published image that main no longer has? Then there is a release. Is there
-# one that stays? Then there is one issue. By hand, main is released as it is.
+# Every day: is there a known problem in the published image that main no longer has? Then there is a release. Is there
+# one that stays? Then there is one issue. Did something fail that runs by itself? Then an issue says so, and a release
+# whose image did not come out is published again. By hand, main is released as it is.
 on:
   schedule:
-    - cron: "53 4 * * 2"
+    - cron: "53 4 * * *" # after Dependabot, see dependabot.yml
   workflow_dispatch:
     inputs:
       version:
@@ -72,6 +73,7 @@ jobs:
 
   act:
     needs: look
+    if: "!cancelled() && github.ref == 'refs/heads/main'"
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -96,23 +98,41 @@ jobs:
         with:
           go-version-file: nosquare/go.mod
           cache: false
+      - run: cd nosquare && go build -o "$RUNNER_TEMP/upkeep" ./internal/cmd/upkeep
+      # website.yml tests everything again and refuses to publish a version twice
+      - name: A release without its image
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}
+        run: |
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          if problem=$(docker buildx imagetools inspect "$IMAGE:${tag#v}" 2>&1 > /dev/null); then exit 0; fi
+          echo "$problem"
+          grep -q ': not found' <<< "$problem"
+          busy=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/website.yml/runs?branch=$tag&per_page=20" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$busy" = 0 ]; then gh workflow run website.yml --ref "$tag"; fi
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: "!cancelled() && needs.look.result == 'success'"
         with:
           name: report
           path: report
-      - run: cd nosquare && go run ./internal/cmd/upkeep issue ../report/open.md
+      - if: "!cancelled() && needs.look.result == 'success'"
+        run: '"$RUNNER_TEMP/upkeep" issue report/open.md'
       - uses: layer87-labs/relctl-action@795e23b8335ef8961417b6973c678c015882f77e # v1.2.3
-        if: needs.look.outputs.solved || github.event_name == 'workflow_dispatch'
+        if: needs.look.result == 'success' && (needs.look.outputs.solved || github.event_name == 'workflow_dispatch')
         with:
           relctl-version: "2.12.1"
           github-token: ${{ github.token }}
-      - if: needs.look.outputs.solved || github.event_name == 'workflow_dispatch'
+      - if: needs.look.result == 'success' && (needs.look.outputs.solved || github.event_name == 'workflow_dispatch')
         env:
           VERSION: ${{ inputs.version }}
         run: |
           [[ -z "$VERSION" || "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::a version looks like 0.6.0"; exit 1; }
           relctl release create --merge-sha "$GITHUB_SHA" ${VERSION:+--version "$VERSION"} --body report/solved.md
-      - if: needs.look.outputs.solved || github.event_name == 'workflow_dispatch'
+      - if: needs.look.result == 'success' && (needs.look.outputs.solved || github.event_name == 'workflow_dispatch')
         run: |
           relctl release publish --release-id "$RELCTL_RELEASE_ID"
           gh workflow run website.yml --ref "$RELCTL_TAG"
+      - if: "!cancelled()"
+        env:
+          LOOK: ${{ needs.look.result }}
+        run: '"$RUNNER_TEMP/upkeep" failed -look "$LOOK" merge.yml upkeep.yml website.yml'
