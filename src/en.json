@@ -58,6 +58,8 @@
   "ai": "Work with an AI",
   "ai_text": "You can connect Claude or another AI program that speaks MCP. It enters the values you tell it, reads a sheet filled in by hand from a photo, changes rooms and asks for the measurement that helps most. The computing happens in Nosquare, not in the AI.",
   "ai_rules": "You choose which buildings the AI sees and whether it may change anything. Every change is a version of its own that you can undo. What the AI reads goes to its provider. You can also do without it.",
+  "ai_chat": "There is no built-in chat, and that is on purpose. You use the AI you already have and are willing to give your data to.",
+  "ai_why": "Why we do it this way",
   "ai_caption": "What a conversation can look like, re-enacted",
   "ai_you": "You",
   "ai_it": "AI",
@@ -91,7 +93,8 @@
   "open_releases": "Download the program",
   "open_server": "For several people",
   "open_server_text": "The same program runs as a server: one container and one PostgreSQL database. The image is called",
-  "open_documentation": "Documentation",
+  "open_documentation": "All documentation",
+  "open_hosting": "How to run it yourself",
 
   "privacy": "Privacy",
   "terms": "Terms of use",

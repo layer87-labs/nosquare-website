@@ -16,7 +16,7 @@ const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
 /** Checks the links before one of them ends up dead on the page. */
 export function settings(raw) {
-  const names = ['address', 'source', 'releases', 'documentation', 'image', 'imprint'];
+  const names = ['address', 'source', 'releases', 'documentation', 'why', 'hosting', 'image', 'imprint'];
   for (const name of Object.keys(raw)) if (!names.includes(name)) throw new Error(`config.json: unknown value ${name}`);
   const config = {};
   for (const name of names) {

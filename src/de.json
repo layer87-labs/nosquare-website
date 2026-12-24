@@ -58,6 +58,8 @@
   "ai": "Mit einer KI arbeiten",
   "ai_text": "Du kannst Claude oder ein anderes KI-Programm verbinden, das MCP versteht. Es trägt Werte ein, die du ihm sagst, liest ein von Hand ausgefülltes Messblatt vom Foto ab, ändert Räume und fragt nach dem Maß, das am meisten hilft. Gerechnet wird in Nosquare, nicht in der KI.",
   "ai_rules": "Du wählst, welche Gebäude die KI sieht und ob sie etwas ändern darf. Jede Änderung ist eine eigene Version, die du zurücknehmen kannst. Was die KI liest, geht an ihren Anbieter. Es geht auch ganz ohne.",
+  "ai_chat": "Einen eingebauten Chat gibt es absichtlich nicht. Du nimmst die KI, die du schon hast und der du deine Daten geben magst.",
+  "ai_why": "Warum wir das so machen (Englisch)",
   "ai_caption": "So kann ein Gespräch aussehen, hier nachgestellt",
   "ai_you": "Du",
   "ai_it": "KI",
@@ -91,7 +93,8 @@
   "open_releases": "Programm herunterladen",
   "open_server": "Für mehrere Leute",
   "open_server_text": "Dasselbe Programm läuft als Server: ein Container und eine PostgreSQL-Datenbank. Das Image heißt",
-  "open_documentation": "Dokumentation",
+  "open_documentation": "Die ganze Dokumentation (Englisch)",
+  "open_hosting": "Anleitung zum Selbstbetreiben (Englisch)",
 
   "privacy": "Datenschutz",
   "terms": "Nutzungsbedingungen",
