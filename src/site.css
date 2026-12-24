@@ -65,8 +65,8 @@ h2 + .row { margin-top: 36px; }
 .found { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--bad); background: var(--bad-bg); color: var(--bad); font-size: 15px; }
 .found + p { margin-top: 0; }
 /* The whole grounds are large, beside them the words and one part of them close up */
-.grounds { grid-template: auto 1fr / minmax(0, 38fr) minmax(0, 62fr); }
-.grounds .campus { grid-area: 1 / 2 / 3; align-self: center; }
+.grounds, .solar { grid-template: auto 1fr / minmax(0, 38fr) minmax(0, 62fr); }
+.grounds .campus, .solar .roof { grid-area: 1 / 2 / 3; align-self: center; }
 .scene img { width: 100%; border: 1px solid var(--border); border-radius: 12px; }
 .drawings { grid-template: auto 1fr / minmax(0, 38fr) minmax(0, 62fr); }
 .drawings .plan { grid-row: 1 / 3; }
@@ -130,8 +130,8 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:
   main > .why { padding: 36px 0; }
   .why p { font-size: 17px; }
   .outside > .paper, .outside > div { grid-area: auto; }
-  .grounds { grid-template: none / minmax(0, 1fr); }
-  .grounds .campus { grid-area: auto; }
+  .grounds, .solar { grid-template: none / minmax(0, 1fr); }
+  .grounds .campus, .solar .roof { grid-area: auto; }
   .drawings { grid-template: none / minmax(0, 1fr); }
   .drawings .plan { grid-row: auto; }
   .drawings .words { order: -1; }

@@ -13,6 +13,10 @@ const model = (asset, size, name, alt, extra = '') => `<picture>
       <img src="${asset(`${name}-light.webp`)}" ${size(`${name}-light.webp`)} alt="${alt}"${extra}>
     </picture>`;
 
+/** The same picture with a part of its own for phones. */
+const phone = (asset, size, name, picture) => picture.replace('<picture>', `<picture>${[['dark', ' and (prefers-color-scheme: dark)'], ['light', '']].map(([theme, dark]) => `
+      <source srcset="${asset(`${name}-narrow-${theme}.webp`)}" ${size(`${name}-narrow-${theme}.webp`)} media="(max-width: 620px)${dark}">`).join('')}`);
+
 /** The plan of the planning page has words in it and a part of its own for phones, where the whole floor would be too small. */
 const planning = (asset, size, language, alt) => {
   const source = (part, theme, media) => `<source srcset="${asset(`planning${part}-${language}-${theme}.webp`)}" ${size(`planning${part}-${language}-${theme}.webp`)} media="${media}">`;
@@ -112,7 +116,6 @@ export function page({ language, t, config, asset, size }) {
   <div class="row grounds">
     <div class="words"><h3>${t.view}</h3><p>${t.view_text}</p><p>${t.view_more}</p></div>
     <figure class="campus">${model(asset, size, 'campus', t.campus_alt, lazy)}<figcaption>${t.campus_caption}</figcaption></figure>
-    <figure class="scene">${model(asset, size, 'carpark', t.carpark_alt, lazy)}<figcaption>${t.carpark_caption}</figcaption></figure>
   </div>
 
   <div class="row outside">
@@ -129,6 +132,12 @@ export function page({ language, t, config, asset, size }) {
       <p class="hint">${t.planning_hint}</p>
       <figure class="scene">${planning(asset, size, language, t.planning_alt)}<figcaption>${t.planning_caption}</figcaption></figure>
       <p>${t.planning_limit} ${link(`${TERMS[language]}#planning`, t.planning_terms)}</p></div>
+  </div>
+
+  <div class="row solar">
+    <div class="words"><h3>${t.solar}</h3><p>${t.solar_text}</p><p>${t.solar_shade}</p><p>${t.solar_limit}</p></div>
+    <figure class="roof">${phone(asset, size, 'roof', model(asset, size, 'roof', t.solar_roof_alt, lazy))}<figcaption>${t.solar_roof_caption}</figcaption></figure>
+    <figure class="scene">${model(asset, size, `solar-${language}`, t.solar_alt, lazy)}<figcaption>${t.solar_caption}</figcaption></figure>
   </div>
 
   <div class="row two">

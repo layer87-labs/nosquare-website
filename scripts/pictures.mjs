@@ -2,7 +2,7 @@
 //
 //   ENGINE=../engine PROGRAM=../engine/nosquare npm run pictures            only some: npm run pictures garden board
 //
-// Names: house, campus, carpark, garden, sheet, drawings, board, card. The planning page: scripts/planning.mjs.
+// Names: house, campus, roof, roof-narrow, garden, sheet, drawings, board, card. The planning pages: scripts/planning.mjs.
 //
 // ENGINE is a checkout with a built viewer (npm --prefix viewer run build), PROGRAM the command line program built from it.
 // Also needed: pdftoppm (poppler) and the browser of Playwright. Look at the result before you commit it.
@@ -33,7 +33,8 @@ const save = async (name, image, options = { quality: 82 }) => {
 const VIEWS = [
   { name: 'house', view: 'cutv=x,2600,flip', width: 1000, height: 900 },
   { name: 'campus', building: 'office', view: 'cam=163000,-139000,98000,64000,-11000,0', width: 1100, height: 760, scale: 1.4, quality: 70 },
-  { name: 'carpark', building: 'office', view: 'ground=clear&cam=94000,-33000,9000,79500,-13500,-300', width: 720, height: 450, scale: 1.25, quality: 55 },
+  { name: 'roof', building: 'detached-house', view: 'states=existing,planned&cam=16500,-33500,19000,-500,500,4600', width: 1000, height: 680, scale: 1.4, quality: 60 },
+  { name: 'roof-narrow', building: 'detached-house', view: 'states=existing,planned&cam=17500,-28000,19000,800,800,5000', width: 600, height: 520, scale: 1.25, quality: 60 },
   { name: 'garden', building: 'detached-house', view: 'ground=clear&mode=xray&group=water,irrigation,power,control&cam=31000,-17500,16500,6500,900,900', width: 1000, height: 640, scale: 1.25, quality: 25 },
 ];
 
@@ -143,7 +144,7 @@ async function drawings(language) {
 }
 
 // Texts of the boards are free text in one language, the example has them in English.
-const GERMAN = { 'KNX lights': 'KNX-Licht', 'Heat pump': 'Wärmepumpe', 'Sub-board upper floor': 'Unterverteiler oben' };
+const GERMAN = { 'KNX lights': 'KNX-Licht', 'Heat pump': 'Wärmepumpe', 'Sub-board upper floor': 'Unterverteiler oben', 'Sub-board garden shed': 'Unterverteiler Gartenhaus' };
 
 /** The sheet for the door of the main distribution board, the whole A4 page. */
 async function board(language) {
