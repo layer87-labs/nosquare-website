@@ -28,6 +28,7 @@ The rest runs by itself. New base images and actions are merged when the check i
 |---|---|
 | `address` | where people open the site, for search engines and link previews |
 | `source`, `releases`, `documentation`, `image` | source code, downloads, documentation and container image of Nosquare |
+| `why`, `hosting` | the pages "Why it is the way it is" and "Self-hosting" of the documentation |
 | `imprint` | link in the footer |
 
 ## Running it beside the app

@@ -122,7 +122,7 @@ export function page({ language, t, config, asset, size }) {
   </div>
 
   <div class="row two">
-    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules}</p></div>
+    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules}</p><p>${t.ai_chat} ${link(config.why, t.ai_why)}</p></div>
     <figure class="talk">
       <dl>
         ${[['you', 1], ['it', 2], ['you', 3], ['it', 4], ['you', 5]].map(([who, n]) => `<div class="${who}"><dt>${t[`ai_${who}`]}</dt><dd>${t[`ai_${n}`]}</dd></div>`).join('\n        ')}
@@ -156,7 +156,8 @@ export function page({ language, t, config, asset, size }) {
   <p>${t.open_own_text} ${link(config.releases, t.open_releases)}</p>
   <p>${t.open_own_live}</p>
   <h3>${t.open_server}</h3>
-  <p>${t.open_server_text} <a href="${config.image}"><code>${config.image.replace('https://', '')}</code></a>. ${link(config.documentation, t.open_documentation)}</p>
+  <p>${t.open_server_text} <a href="${config.image}"><code>${config.image.replace('https://', '')}</code></a>. ${link(config.hosting, t.open_hosting)}</p>
+  <p>${link(config.documentation, t.open_documentation)}</p>
 </section>
 </div>
 
