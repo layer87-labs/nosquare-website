@@ -44,7 +44,7 @@ The container runs as user 65532 on port 8080 and writes only to `/tmp`. `/healt
 ## Changing it
 
 - **Texts:** `src/de.json` and `src/en.json`, same keys. Say only what is true today. `status_browser` and `step_1_text` say what the web app can do; change them when a version adds something.
-- **Pictures:** all of them show the invented terraced house among the examples of Nosquare. `scripts/pictures.mjs` takes them again; how is written at its top. It needs `npm ci`. Never use a real house.
+- **Pictures:** all of them show two invented houses among the examples of Nosquare, a terraced one and, for garden and distribution board, a detached one. `scripts/pictures.mjs` takes them again; how is written at its top. It needs `npm ci`. Never use a real house.
 - **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes both languages, light and dark, phone and desktop.
 
 ## Licence

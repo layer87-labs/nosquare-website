@@ -1,6 +1,8 @@
-// Takes every picture of the site from the invented terraced house among the examples of the engine, with the program itself.
+// Takes every picture of the site from two invented houses among the examples of the engine, with the program itself.
 //
-//   ENGINE=../engine PROGRAM=../engine/nosquare npm run pictures            only the drawings: npm run pictures paper
+//   ENGINE=../engine PROGRAM=../engine/nosquare npm run pictures            only some: npm run pictures garden board
+//
+// Names: house, storey, pipes, garden, sheet, drawings, board, card.
 //
 // ENGINE is a checkout with a built viewer (npm --prefix viewer run build), PROGRAM the command line program built from it.
 // Also needed: pdftoppm (poppler) and the browser of Playwright. Look at the result before you commit it.
@@ -15,6 +17,9 @@ import sharp from 'sharp';
 const engine = resolve(process.env.ENGINE ?? '../engine');
 const program = resolve(process.env.PROGRAM ?? join(engine, 'nosquare'));
 const example = join(engine, 'examples/terraced-house');
+const detached = join(engine, 'examples/detached-house'); // the one with a garden and distribution boards
+const names = process.argv.slice(2);
+const wanted = (name) => names.length === 0 || names.includes(name);
 const out = resolve('src/pictures');
 const tmp = mkdtempSync(join(tmpdir(), 'pictures-'));
 
@@ -28,10 +33,13 @@ const save = async (name, image, options = { quality: 82 }) => {
 const VIEWS = [
   { name: 'house', view: 'cutv=x,2600,flip', width: 1000, height: 900 },
   { name: 'storey', view: 'storey=s-ground&cover=0&labels=0', width: 760, height: 760 },
-  { name: 'pipes', view: 'group=water', width: 760, height: 760, quality: 50 },
+  { name: 'pipes', view: 'group=water', width: 760, height: 760, scale: 1.25, quality: 50 },
+  { name: 'garden', building: 'detached-house', view: 'ground=clear&cam=40000,-5000,25000,8000,3000,800', width: 1000, height: 660, scale: 1.4, quality: 50 },
 ];
 
 async function views() {
+  const list = VIEWS.filter(({ name }) => wanted(name));
+  if (list.length === 0) return;
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
   const server = createServer((request, response) => {
     const path = new URL(request.url, 'http://x').pathname;
@@ -45,10 +53,10 @@ async function views() {
   await new Promise((done) => server.once('listening', done));
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
-    for (const { name, view, width, height, quality = 80 } of VIEWS)
+    for (const { name, building = 'terraced-house', view, width, height, scale = 1.6, quality = 80 } of list)
       for (const theme of ['light', 'dark']) {
-        const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1.6, reducedMotion: 'reduce' });
-        await page.goto(`http://127.0.0.1:${server.address().port}/?building=terraced-house&theme=${theme}&embed#${view}`);
+        const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
+        await page.goto(`http://127.0.0.1:${server.address().port}/?building=${building}&theme=${theme}&embed#${view}`);
         const viewer = await page.waitForFunction(() => [...document.querySelectorAll('*')].find((e) => e.shadowRoot && e.stats?.frames > 0));
         await viewer.evaluate((element) => {
           const style = document.createElement('style');
@@ -136,6 +144,27 @@ async function drawings(language) {
 }
 const SECTION = [60, 40, 938, 770];
 
+// Texts of the boards are free text in one language, the example has them in English.
+const GERMAN = { 'KNX lights': 'KNX-Licht', 'Heat pump': 'Wärmepumpe', 'Sub-board upper floor': 'Unterverteiler oben' };
+
+/** The sheet for the door of the main distribution board, the whole A4 page. */
+async function board(language) {
+  const house = join(tmp, `board-${language}`);
+  cpSync(detached, house, { recursive: true });
+  if (language === 'de') {
+    const file = join(house, 'model/boards.yaml');
+    let text = readFileSync(file, 'utf8');
+    for (const [from, to] of Object.entries(GERMAN)) {
+      if (!text.includes(`"${from}"`)) throw new Error(`boards.yaml no longer says ${from}`);
+      text = text.replaceAll(`"${from}"`, `"${to}"`);
+    }
+    writeFileSync(file, text);
+  }
+  const pdf = join(tmp, `board-${language}.pdf`);
+  run(house, 'board', 'print', '--lang', language, '--board', 'n-board', '--output', pdf);
+  await save(`board-${language}`, (await paper(pdf, 1, 3, [0, 0, 595, 841])).resize({ width: 1080 }), { quality: 45 });
+}
+
 // For links in messengers: the cut house beside its plan --------------------------------------------------------------------
 
 async function card() {
@@ -163,12 +192,13 @@ async function favicon() {
 
 try {
   await favicon();
-  if (process.argv[2] !== 'paper') await views();
+  await views();
   for (const language of ['de', 'en']) {
-    await sheet(language);
-    await drawings(language);
+    if (wanted('sheet')) await sheet(language);
+    if (wanted('drawings')) await drawings(language);
+    if (wanted('board')) await board(language);
   }
-  await card();
+  if (wanted('card')) await card();
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }
