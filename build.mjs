@@ -1,13 +1,14 @@
 // Writes the site to dist/. Needs nothing but Node.js.
 //
-//   dist/index.html, dist/en/index.html    the page in German and English
+//   dist/index.html, dist/en/index.html    the start page in German and English
+//   dist/datenschutz.html, dist/nutzungsbedingungen.html, dist/en/privacy.html, dist/en/terms.html
 //   dist/site/                             everything they load; the names contain a hash, so they can be cached for good
 //   dist/404.html, robots.txt, sitemap.xml, favicon.ico
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { missing, page } from './src/page.mjs';
+import { HOME, PRIVACY, TERMS, legal, missing, page } from './src/page.mjs';
 
 const src = fileURLToPath(new URL('src/', import.meta.url));
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -15,7 +16,7 @@ const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
 /** Checks the links before one of them ends up dead on the page. */
 export function settings(raw) {
-  const names = ['address', 'source', 'releases', 'documentation', 'image', 'privacy', 'imprint'];
+  const names = ['address', 'source', 'releases', 'documentation', 'image', 'imprint'];
   for (const name of Object.keys(raw)) if (!names.includes(name)) throw new Error(`config.json: unknown value ${name}`);
   const config = {};
   for (const name of names) {
@@ -52,18 +53,22 @@ export function build(dist, raw) {
 
   const asset = (name) => file(name).path;
   const size = (name) => { const [width, height] = dimensions(file(name).data); return `width="${width}" height="${height}"`; };
-  for (const [language, target] of [['de', 'index.html'], ['en', 'en/index.html']]) {
+  for (const language of ['de', 'en']) {
     const texts = json(join(src, `${language}.json`));
     const t = new Proxy(texts, { get: (all, key) => { if (!all[key]) throw new Error(`${language}.json: no text for ${String(key)}`); return escape(all[key]); } });
-    writeFileSync(join(dist, target), page({ language, t, config, asset, size }));
+    writeFileSync(join(dist, HOME[language], 'index.html'), page({ language, t, config, asset, size }));
+    for (const [kind, paths] of Object.entries({ privacy: PRIVACY, terms: TERMS })) {
+      const text = readFileSync(join(src, 'legal', `${kind}.${language}.html`), 'utf8');
+      writeFileSync(join(dist, `${paths[language]}.html`), legal({ language, t, config, asset, kind, text }));
+    }
   }
   writeFileSync(join(dist, '404.html'), missing({ asset }));
   copyFileSync(join(src, 'favicon.ico'), join(dist, 'favicon.ico'));
   // the app on the same host has pages that are nobody else's business; /site/ is what the page needs to be drawn
-  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /$\nAllow: /en/\nAllow: /examples\nAllow: /site/\nDisallow: /\n\nSitemap: ${raw.address}/sitemap.xml\n`);
+  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /$\nAllow: /en/\nAllow: /datenschutz$\nAllow: /nutzungsbedingungen$\nAllow: /examples\nAllow: /site/\nDisallow: /\n\nSitemap: ${raw.address}/sitemap.xml\n`);
   writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/en/', '/examples'].map((path) => `  <url><loc>${config.address}${path}</loc></url>`).join('\n')}
+${[...[HOME, PRIVACY, TERMS].flatMap((paths) => [paths.de, paths.en]), '/examples'].map((path) => `  <url><loc>${config.address}${path}</loc></url>`).join('\n')}
 </urlset>
 `);
 }

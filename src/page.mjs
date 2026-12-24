@@ -1,6 +1,10 @@
-// The page and the 404 page as functions of texts and links. Everything inserted with ${} is written in this repository;
-// build.mjs escapes the texts and the links before they get here.
+// The start page, the legal pages and the 404 page as functions of texts and links. Everything inserted with ${} is
+// written in this repository; build.mjs escapes the texts and the links before they get here.
 
+/** Where each page is, by language. */
+export const HOME = { de: '/', en: '/en/' };
+export const PRIVACY = { de: '/datenschutz', en: '/en/privacy' };
+export const TERMS = { de: '/nutzungsbedingungen', en: '/en/terms' };
 const LICENCE = 'https://www.apache.org/licenses/LICENSE-2.0';
 
 /** A 3D picture exists for light and dark; paper stays white. */
@@ -11,28 +15,27 @@ const model = (asset, size, name, alt, extra = '') => `<picture>
 
 const link = (href, text, attributes = '') => `<a href="${href}"${attributes}>${text}</a>`;
 
-export function page({ language, t, config, asset, size }) {
-  const home = language === 'de' ? '/' : '/en/';
-  const paper = (name, alt) => `<img src="${asset(`${name}-${language}.webp`)}" ${size(`${name}-${language}.webp`)} alt="${alt}" loading="lazy">`;
-  const lazy = ' loading="lazy"';
+/** What all pages have around their content. paths: this page in both languages. */
+function frame({ language, t, config, asset, paths, title, description }, content) {
+  const other = language === 'de' ? 'en' : 'de';
   return `<!doctype html>
 <html lang="${language}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>${t.title} · Nosquare</title>
-<meta name="description" content="${t.description}">
-<link rel="canonical" href="${config.address}${home}">
-<link rel="alternate" hreflang="de" href="${config.address}/">
-<link rel="alternate" hreflang="en" href="${config.address}/en/">
-<link rel="alternate" hreflang="x-default" href="${config.address}/en/">
+<title>${title} · Nosquare</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${config.address}${paths[language]}">
+<link rel="alternate" hreflang="de" href="${config.address}${paths.de}">
+<link rel="alternate" hreflang="en" href="${config.address}${paths.en}">
+<link rel="alternate" hreflang="x-default" href="${config.address}${paths.en}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nosquare">
 <meta property="og:locale" content="${language === 'de' ? 'de_DE' : 'en_GB'}">
-<meta property="og:title" content="${t.title}">
-<meta property="og:description" content="${t.description}">
-<meta property="og:url" content="${config.address}${home}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${config.address}${paths[language]}">
 <meta property="og:image" content="${config.address}${asset('card.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -44,16 +47,30 @@ export function page({ language, t, config, asset, size }) {
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="bar">
-  <a class="brand" href="${home}"><img src="${asset('logo.svg')}" alt="" width="24" height="24">Nosquare</a>
+  <a class="brand" href="${HOME[language]}"><img src="${asset('logo.svg')}" alt="" width="24" height="24">Nosquare</a>
   <nav aria-label="${t.nav}">
     <a href="/examples">${t.examples}</a>
     ${link(config.documentation, t.documentation, ' class="spare"')}
     ${link(config.source, t.source, ' class="spare"')}
-    <a href="${language === 'de' ? '/en/' : '/'}" hreflang="${language === 'de' ? 'en' : 'de'}" lang="${language === 'de' ? 'en' : 'de'}" aria-label="${t.other}">${language === 'de' ? 'EN' : 'DE'}</a>
+    <a href="${paths[other]}" hreflang="${other}" lang="${other}" aria-label="${t.other}">${other.toUpperCase()}</a>
     <a class="btn" href="/sign-in">${t.sign_in}</a>
   </nav>
 </header>
-<main id="main">
+${content}<footer class="foot">
+  ${link(PRIVACY[language], t.privacy)}
+  ${link(TERMS[language], t.terms)}
+  ${link(config.imprint, t.imprint)}
+  ${link(LICENCE, t.licence)}
+</footer>
+</body>
+</html>
+`;
+}
+
+export function page({ language, t, config, asset, size }) {
+  const paper = (name, alt) => `<img src="${asset(`${name}-${language}.webp`)}" ${size(`${name}-${language}.webp`)} alt="${alt}" loading="lazy">`;
+  const lazy = ' loading="lazy"';
+  return frame({ language, t, config, asset, paths: HOME, title: t.title, description: t.description }, `<main id="main">
 
 <section class="first">
   <div class="words">
@@ -144,14 +161,28 @@ export function page({ language, t, config, asset, size }) {
 </div>
 
 </main>
-<footer class="foot">
-  ${link(config.privacy, t.privacy)}
-  ${link(config.imprint, t.imprint)}
-  ${link(LICENCE, t.licence)}
-</footer>
-</body>
-</html>
-`;
+`);
+}
+
+/** The contents are the headings of the text; it is HTML written in this repository. */
+export function legal({ language, t, config, asset, kind, text }) {
+  const paths = { privacy: PRIVACY, terms: TERMS }[kind];
+  const entries = [...text.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map(([, id, name]) => `<li><a href="#${id}">${name}</a></li>`);
+  const contents = kind === 'privacy' ? `<nav class="contents" aria-labelledby="contents">
+  <h2 id="contents">${t.contents}</h2>
+  <ol>
+    ${entries.join('\n    ')}
+  </ol>
+</nav>
+` : '';
+  return frame({ language, t, config, asset, paths, title: t[`${kind}_title`], description: t[`${kind}_description`] }, `<main id="main">
+<article class="legal${contents ? '' : ' short'}">
+<h1>${t[`${kind}_title`]}</h1>
+${contents}<div class="text">
+${text}</div>
+</article>
+</main>
+`);
 }
 
 export const missing = ({ asset }) => `<!doctype html>

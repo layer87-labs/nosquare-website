@@ -1,8 +1,8 @@
 # Nosquare website
 
-The website of [Nosquare](https://github.com/layer87-labs/nosquare), a tool that computes a 3D model and scaled drawings from the measurements of a house. This repository holds only the start page, in German and English. The program itself, its documentation and its issues are in the other one.
+The website of [Nosquare](https://github.com/layer87-labs/nosquare), a tool that computes a 3D model and scaled drawings from the measurements of a house. This repository holds the start page, the privacy notice and the terms of use, in German and English. The program itself, its documentation and its issues are in the other one.
 
-The page is static: no JavaScript, no cookies, no request to another host.
+The site is static: no JavaScript, no cookies, no request to another host.
 
 ## Build
 
@@ -24,7 +24,7 @@ Every tag `v*` publishes `ghcr.io/layer87-labs/nosquare-website` for amd64 and a
 |---|---|
 | `address` | where people open the site, for search engines and link previews |
 | `source`, `releases`, `documentation`, `image` | source code, downloads, documentation and container image of Nosquare |
-| `privacy`, `imprint` | links in the footer |
+| `imprint` | link in the footer |
 
 ## Running it beside the app
 
@@ -32,8 +32,10 @@ The site is made to share a host name with the Nosquare server. Route exactly th
 
 | Path | |
 |---|---|
-| `/`, `/en/` | the page |
+| `/`, `/en/` | the start page |
 | `/en` | leads to `/en/` |
+| `/datenschutz`, `/en/privacy` | privacy notice |
+| `/nutzungsbedingungen`, `/en/terms` | terms of use |
 | `/site/*` | pictures and style sheet, names with a hash, cached for a year |
 | `/robots.txt`, `/sitemap.xml`, `/favicon.ico` | the server has none of them |
 
@@ -44,8 +46,9 @@ The container runs as user 65532 on port 8080 and writes only to `/tmp`. `/healt
 ## Changing it
 
 - **Texts:** `src/de.json` and `src/en.json`, same keys. Say only what is true today. `status_browser` and `step_1_text` say what the web app can do; change them when a version adds something.
+- **Privacy notice and terms:** `src/legal/`, as HTML. The German text is binding, the English one has the same sections. They describe the instance at nosquare.layer87.de; change them together with whatever changes there. If you run your own, write your own.
 - **Pictures:** all of them show two invented houses among the examples of Nosquare, a terraced one and, for garden and distribution board, a detached one. `scripts/pictures.mjs` takes them again; how is written at its top. It needs `npm ci`. Never use a real house.
-- **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes both languages, light and dark, phone and desktop.
+- **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes every page in both languages, light and dark, phone and desktop.
 
 ## Licence
 

@@ -94,6 +94,12 @@
   "open_documentation": "Dokumentation",
 
   "privacy": "Datenschutz",
+  "terms": "Nutzungsbedingungen",
+  "privacy_title": "Datenschutzerklärung",
+  "privacy_description": "Welche Daten Nosquare verarbeitet, wozu, wie lange, wer sie sieht und welche Rechte Sie haben.",
+  "terms_title": "Nutzungsbedingungen",
+  "terms_description": "Bedingungen für die kostenlose Web-Anwendung Nosquare, mit Hinweisen vor dem Bohren und Graben.",
+  "contents": "Inhalt",
   "imprint": "Impressum",
   "licence": "Apache-Lizenz 2.0"
 }

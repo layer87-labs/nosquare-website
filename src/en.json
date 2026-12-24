@@ -94,6 +94,12 @@
   "open_documentation": "Documentation",
 
   "privacy": "Privacy",
+  "terms": "Terms of use",
+  "privacy_title": "Privacy notice",
+  "privacy_description": "Which data Nosquare processes, what for, how long, who sees it and which rights you have.",
+  "terms_title": "Terms of use",
+  "terms_description": "Terms for the free web app Nosquare, with advice before drilling and digging.",
+  "contents": "Contents",
   "imprint": "Imprint",
   "licence": "Apache License 2.0"
 }

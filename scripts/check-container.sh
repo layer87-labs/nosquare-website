@@ -20,6 +20,7 @@ policy="Content-Security-Policy: default-src 'none'; script-src 'none'; style-sr
 expect / 200 "$policy"
 expect /en/ 200 "$policy"
 expect /en 308 'Location: /en/'
+for page in /datenschutz /nutzungsbedingungen /en/privacy /en/terms; do expect "$page" 200 "$policy"; done
 expect /robots.txt 200 text/plain
 expect /sitemap.xml 200 text/xml
 expect /favicon.ico 200 image/x-icon
