@@ -48,4 +48,4 @@ npm run look -- http://127.0.0.1:8080 <directory>     # screenshots of a running
 2. You looked at the pages in both languages, light and dark, also at 390 px.
 3. The pull request says what you ran, what you looked at, and what you did not check.
 
-The maintainer decides on releases: Actions > upkeep > Run workflow on `main` makes the tag, then the image is published with a signed provenance. Only a patch release that solves a known problem in the image runs by itself. Never make a tag by hand.
+The maintainer decides on releases: Actions > upkeep > Run workflow on `main` makes the tag, then the image is published with a signed provenance. A release also runs by itself, on Tuesdays, when `main` solves a known problem of the published image. It takes everything that is on `main`, so merge only what may go out. Never make a tag by hand.
