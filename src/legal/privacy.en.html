@@ -1,5 +1,5 @@
 <p class="binding">This is a translation. Only the <a href="/datenschutz" hreflang="de">German version</a> is binding.</p>
-<p class="lead">Nosquare stores only what your account, your buildings and a secure service need. There is no advertising, no analysis of your behaviour and no tracking pixel in e-mails. This notice covers the website and the web app at nosquare.layer87.de.</p>
+<p class="lead">Nosquare stores only what your account, your buildings and a secure service need. There are no advertisements, no evaluation of what individual people do and no tracking pixels in e-mails. We send news by e-mail only if you have agreed. This notice covers the website and the web app at nosquare.layer87.de.</p>
 <p>Whoever runs the software on their own computer or server is responsible for the data there. This notice does not cover that.</p>
 
 <h2 id="controller">Controller</h2>
@@ -44,6 +44,12 @@
 <p>If you want no invitations by e-mail, you can say so on the page behind the link or in your account. For this we store your e-mail address as a check value until you take it back.</p>
 <p>The legal basis is Art. 6(1)(f) GDPR. The legitimate interest, of the person inviting and of us, is working on a building together and being able to see what has become of an invitation. You do not have to react to an invitation, and you can <a href="#objection">object</a> to the processing.</p>
 
+<h2 id="messages">Messages and news by e-mail</h2>
+<p><strong>Service messages</strong> go to all active accounts, for example about an outage, about security or when terms change. They contain no advertising, and you cannot unsubscribe from them while you have an account. The legal basis is Art. 6(1)(b) GDPR.</p>
+<p><strong>News</strong>, for example about new features, we send only if you have agreed in the app. Agreeing is voluntary, and Nosquare works just the same without it. The legal basis is your consent under Art. 6(1)(a) GDPR. You can withdraw it at any time for the future: in your account, with the link in each of these e-mails or with a message to us.</p>
+<p>So that we can prove the consent, we store its wording, the time and, where it applies, when and in which way you withdrew it. After a withdrawal we keep this record on the basis of Art. 6(1)(f) GDPR; our legitimate interest is to be able to defend ourselves against claims.</p>
+<p>For every message we store which accounts it went to and whether our mail server accepted it. Of the recipients, the administration shows only numbers. For an account it shows whether and since when it has agreed to news; administrators can end the consent when you ask for it, but not give it. We do not measure whether you open a message or click a link in it.</p>
+
 <h2 id="administration">What our administrators see</h2>
 <p>In the administration, our administrators see for each account the e-mail address, name, status, the dates of creation and of the last sign-in, the number of buildings and of open sign-ins, and the storage used. They can lock and delete accounts. The administration does not show names or contents of buildings. It shows what has become of e-mails with their kind and mail provider, and the full address only if the administration itself wrote. After an account has been approved, it also shows whether the person has signed in since.</p>
 <p>The data is not end-to-end encrypted. The people who run our server and database can therefore technically reach building data too. We do so only if it is necessary for running the service, finding faults or security, if you ask us to, or if the law requires it.</p>
@@ -63,13 +69,18 @@
   <li><code>__Host-known</code> remembers that somebody has signed in with this browser before. This way you receive sign-in e-mails even when strangers enter your address many times. Kept for 400 days from the last sign-in; we store a matching check value for the same time.</li>
   <li><code>nosquare-language</code> stores the language if you change it. Kept for 12 months.</li>
 </ul>
-<p>In the local storage of your browser the app also keeps your view settings (for example light or dark) and drafts of distribution boards that you have not saved yet. The drafts are deleted when you save or sign out; the settings stay until you delete them in the browser.</p>
+<p>In the local storage of your browser the app also keeps your view settings (for example light or dark) and drafts of distribution boards that you have not saved yet. The drafts are deleted when you save or sign out; the settings stay until you delete them in the browser. When you send planned lines and devices, the app keeps them in the session storage, so that they are not lost if saving fails. They are deleted when they have been saved, when you discard them, or when you sign out in this tab or close it.</p>
 <p>All of this is necessary for the functions you asked for to work securely. The legal basis is section 25(2) no. 2 TDDDG (the German act on privacy in digital services), and Art. 6(1)(b) and (f) GDPR for the processing that follows; our legitimate interest is secure sign-in.</p>
 
 <h2 id="security">Security log and protection against abuse</h2>
 <p>Nosquare keeps a security log of important steps, for example sign-ins, invitations, changes to buildings and what administrators do. It contains the identifier of the account, the time and a shortened IP address.</p>
 <p>So that nobody creates accounts or triggers e-mails in bulk, we count requests per account, browser, shortened IP address and e-mail address; for this the e-mail address is turned into a check value. The log of our mail server can contain the recipient's address and the time of sending.</p>
 <p>The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is to run Nosquare securely and to recognise abuse.</p>
+
+<h2 id="operation">Operation and usage figures</h2>
+<p>So that we can find errors, the app writes an operating log and records how requests are handled. The operating log can contain the identifiers of account and building, a shortened IP address and the mail provider of an e-mail. The record of a request contains the time, duration, kind of request, result and a random number of the request, but no names, addresses or identifiers of accounts and buildings. The number allows it to be matched with the line in the operating log.</p>
+<p>We also count how much Nosquare is used: for example how many accounts were used in the last 1, 7 and 30 days, how many have connected an AI program, how many buildings there are and how much storage is used. For this we evaluate information that exists anyway, such as the last use and the sign-ins in the security log. Only the total is stored, not who belongs to it. Nothing runs in your browser for this.</p>
+<p>All of this stays on our systems; we use no outside analytics service. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is to fix errors and to plan operation. You can <a href="#objection">object</a>.</p>
 
 <h2 id="contact">When you write to us</h2>
 <p>If you send us an e-mail, we store your message and your contact details in order to answer it. The legal basis is Art. 6(1)(b) GDPR if it concerns your contract of use, otherwise Art. 6(1)(f) GDPR; our legitimate interest is to answer enquiries.</p>
@@ -79,12 +90,15 @@
   <li><strong>Account and buildings:</strong> until you delete them or we delete an account. Deleted accounts and buildings are out of reach at once and can be restored for 30 days; after that they are permanently erased from the database. In case of abuse we can also erase an account permanently at once. We do not delete unused accounts automatically.</li>
   <li><strong>Shared buildings:</strong> if a building has other owners, it stays with them, including measurements and names that you entered there.</li>
   <li><strong>Backups:</strong> single entries cannot be deleted from them. We keep backups available for restoring for 31 days; it can take longer until they are completely removed on a technical level too.</li>
-  <li><strong>Sign-in links, ended sessions and records of sending e-mails:</strong> 24 hours after they expire, end or are sent, 30 days for e-mails that approve an account. The records of an e-mail include the shortened IP address it was requested from. Nosquare deletes the text of an e-mail as soon as it has been sent.</li>
+  <li><strong>Sign-in links, ended sessions and records of sending e-mails:</strong> 24 hours after they expire, end or are sent, 30 days for e-mails that approve an account. The records of an e-mail include the shortened IP address it was requested from. Nosquare deletes the text of an e-mail as soon as it has been sent or we give up sending it; with messages and news we try for up to three days.</li>
   <li><strong>Invitations:</strong> 30 days after they were accepted, declined, withdrawn or expired.</li>
+  <li><strong>Consent to news:</strong> while it is in force; after a withdrawal until the end of the third calendar year after the year of the withdrawal, at most until your account is finally deleted.</li>
+  <li><strong>Recipients of a message:</strong> 12 months after sending has finished, at most until your account is finally deleted.</li>
   <li><strong>Requests for access</strong> from the time before open registration: 30 days after the decision, unanswered ones 90 days.</li>
   <li><strong>Counters against abuse:</strong> 7 days at most.</li>
   <li><strong>Security log:</strong> 12 months. After an account has been permanently erased, only its identifier remains there, without name and e-mail address.</li>
-  <li><strong>Access and operating logs:</strong> 30 days.</li>
+  <li><strong>Access and operating logs, records of how requests were handled:</strong> 30 days.</li>
+  <li><strong>Usage figures:</strong> one year, only as totals.</li>
   <li><strong>E-mails to us:</strong> six months if no contract results from them; otherwise as long as the law requires.</li>
 </ul>
 <p>On your account page you can download your data and delete the account yourself at any time. If you can no longer get into your account, a message to <a href="mailto:kontakt@layer87.de">kontakt@layer87.de</a> is enough.</p>
@@ -97,6 +111,7 @@
   <li><strong>Erasure</strong>, unless the law requires us to keep the data (Art. 17 GDPR)</li>
   <li><strong>Restriction of processing</strong> (Art. 18 GDPR)</li>
   <li><strong>Data portability:</strong> data that we process automatically under the contract of use is available to you in a common, machine-readable format (Art. 20 GDPR)</li>
+  <li><strong>Withdrawal of consent</strong> at any time for the future (Art. 7(3) GDPR)</li>
   <li><strong>Objection</strong> (Art. 21 GDPR), see below</li>
   <li><strong>Complaint to a supervisory authority</strong> (Art. 77 GDPR), in particular in the member state where you live, where you work or where the alleged infringement took place. The authority responsible for us is the State Commissioner for Data Protection and Freedom of Information of Rhineland-Palatinate: <a href="https://www.datenschutz.rlp.de">www.datenschutz.rlp.de</a></li>
 </ul>
@@ -104,7 +119,7 @@
 <div class="notice">
 <h2 id="objection">Your right to object under Art. 21 GDPR</h2>
 <p><strong>Where we process your data on the basis of a legitimate interest (Art. 6(1)(f) GDPR), you can object to this processing at any time, on grounds relating to your particular situation.</strong></p>
-<p>We rely on this legal basis for hosting, access logs, data about other people, invitations, the administration of accounts, the security log, protection against abuse, and e-mails that do not concern a contract.</p>
+<p>We rely on this legal basis for hosting, access logs, data about other people, invitations, the administration of accounts, the security log, protection against abuse, operating logs and usage figures, the record of a withdrawn consent, and e-mails that do not concern a contract.</p>
 <p>If you object, we no longer process your data for this purpose, unless we demonstrate compelling legitimate grounds that override your interests, rights and freedoms, or the processing serves to establish, exercise or defend legal claims.</p>
 <p><strong>An informal message to <a href="mailto:kontakt@layer87.de">kontakt@layer87.de</a> is enough to object.</strong></p>
 </div>
