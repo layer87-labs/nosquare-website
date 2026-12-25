@@ -6,7 +6,7 @@
 //
 // ENGINE is a checkout with a built viewer (npm --prefix viewer run build), PROGRAM the command line program built from it.
 // Also needed: pdftoppm (poppler) and the browser of Playwright. Look at the result before you commit it.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -30,13 +30,25 @@ const save = async (name, image, options = { quality: 82 }) => {
 
 // The 3D view, without its controls and on a transparent ground --------------------------------------------------------------
 
+// shade: only the program itself knows which solar panels lose sun and get a cross, the files of the viewer do not.
 const VIEWS = [
   { name: 'house', view: 'cutv=x,2600,flip', width: 1000, height: 900 },
   { name: 'campus', building: 'office', view: 'cam=163000,-139000,98000,64000,-11000,0', width: 1100, height: 760, scale: 1.4, quality: 70 },
-  { name: 'roof', building: 'detached-house', view: 'states=existing,planned&cam=16500,-33500,19000,-500,500,4600', width: 1000, height: 680, scale: 1.4, quality: 60 },
-  { name: 'roof-narrow', building: 'detached-house', view: 'states=existing,planned&cam=17500,-28000,19000,800,800,5000', width: 600, height: 520, scale: 1.25, quality: 60 },
+  { name: 'roof', building: 'detached-house', shade: true, view: 'states=existing,planned&cam=16500,-33500,19000,-500,500,4600', width: 1000, height: 680, scale: 1.4, quality: 60 },
+  { name: 'roof-narrow', building: 'detached-house', shade: true, view: 'states=existing,planned&cam=17500,-28000,19000,800,800,5000', width: 600, height: 520, scale: 1.25, quality: 60 },
   { name: 'garden', building: 'detached-house', view: 'ground=clear&mode=xray&group=water,irrigation,power,control&cam=31000,-17500,16500,6500,900,900', width: 1000, height: 640, scale: 1.25, quality: 25 },
 ];
+
+/** The 3D view as the program serves it on this machine: its address, and how to end it. */
+async function served(building) {
+  const child = spawn(program, ['view', '--no-browser', join(engine, 'examples', building)], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const address = await new Promise((done, fail) => {
+    let said = '';
+    child.stderr.on('data', (data) => { said += data; const found = /http:\/\/[\d.:]+\//.exec(said); if (found) done(found[0]); });
+    child.once('error', fail).once('exit', () => fail(new Error(said)));
+  });
+  return { address, end: () => child.kill() };
+}
 
 async function views() {
   const list = VIEWS.filter(({ name }) => wanted(name));
@@ -52,13 +64,17 @@ async function views() {
     }
   }).listen(0, '127.0.0.1');
   await new Promise((done) => server.once('listening', done));
+  const running = list.some(({ shade }) => shade) ? await served('detached-house') : null;
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
-    for (const { name, building = 'terraced-house', view, width, height, scale = 1.6, quality = 80 } of list)
+    for (const { name, building = 'terraced-house', shade, view, width, height, scale = 1.6, quality = 80 } of list)
       for (const theme of ['light', 'dark']) {
         const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
-        await page.goto(`http://127.0.0.1:${server.address().port}/?building=${building}&theme=${theme}&embed#${view}`);
+        const sun = shade && page.waitForResponse((response) => response.url().includes('/suns/'), { timeout: 60_000 });
+        const [address, id] = shade ? [running.address, 'building'] : [`http://127.0.0.1:${server.address().port}/`, building];
+        await page.goto(`${address}?building=${id}&theme=${theme}&embed#${view}`);
         const viewer = await page.waitForFunction(() => [...document.querySelectorAll('*')].find((e) => e.shadowRoot && e.stats?.frames > 0));
+        if (shade) await (await sun).finished();
         await viewer.evaluate((element) => {
           const style = document.createElement('style');
           style.textContent = '.root > :not(.stage), .stage > :not(canvas) { visibility: hidden !important; } :host, .root, .stage { background: none !important; }';
@@ -72,6 +88,7 @@ async function views() {
   } finally {
     await browser.close();
     server.close();
+    running?.end();
   }
 }
 

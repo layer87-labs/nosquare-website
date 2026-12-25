@@ -67,6 +67,8 @@ h2 + .row { margin-top: 36px; }
 /* The whole grounds are large, beside them the words and one part of them close up */
 .grounds, .solar { grid-template: auto 1fr / minmax(0, 38fr) minmax(0, 62fr); }
 .grounds .campus, .solar .roof { grid-area: 1 / 2 / 3; align-self: center; }
+.solar .roof { align-self: start; }
+.solar .roof figure { margin-bottom: 20px; }
 .scene img { width: 100%; border: 1px solid var(--border); border-radius: 12px; }
 .drawings { grid-template: auto 1fr / minmax(0, 38fr) minmax(0, 62fr); }
 .drawings .plan { grid-row: 1 / 3; }
