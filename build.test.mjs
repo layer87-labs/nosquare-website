@@ -46,7 +46,7 @@ test('links from the configuration appear where people look for them', () => {
   for (const name of [...PAGES, ...FEATURES]) {
     const found = count(name), start = PAGES.includes(name);
     assert.equal(found['https://example.org/code?a=1&amp;b=2'], 2, name); // bar and page
-    assert.equal(found['https://example.org/documentation'], start ? 2 : 1, name); // bar, and on the start page once more
+    assert.equal(found['https://example.org/documentation'], 2, name); // bar and end of the page, because phones have no room for it in the bar
     for (const one of ['releases', 'hosting', 'imprint']) assert.equal(found[`https://example.org/${one}`], 1, `${name}: ${one}`);
     assert.equal(found['https://example.org/why'], start ? undefined : 1, name);
   }

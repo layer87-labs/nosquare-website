@@ -25,6 +25,7 @@
   "sheet_caption": "Two digits of diagonal 2–4 are swapped: 534.1 instead of 543.1 cm.",
   "view": "Your house in 3D, right in the browser",
   "view_text": "Take storeys off, cut the house open or walk through it. Pipes and cables are where you recorded them. There is nothing to install.",
+  "view_began": "The wall is open, a cable turns up, and once the plaster is back on, nobody knows what it was for. That is how Nosquare began.",
   "garden_alt": "Detached house with a garden, walls and ground are see-through: pipes and cables in the house, irrigation under the lawn, a cistern and a cable trench to the gate.",
   "garden_caption": "See-through walls and ground: lines in the house and in the garden",
   "planning": "Plan before you drill",
@@ -43,7 +44,7 @@
   "ai_1": "Bed on the left, wardrobe on the right beside the door, desk at the window.",
   "ai_2": "That fits, and the door still opens. But the wardrobe covers the switch beside the door.",
   "room_alt": "Room in 3D from above: the bed at the lower left with some space to the wall, the wardrobe on the right wall, desk and chair below the window.",
-  "more": "It also does fuse boxes, gardens, roofs and drawings.",
+  "more": "There is more: fuse box, garden, roof and drawings.",
   "more_link": "See all features",
 
   "steps": "How to begin",
@@ -96,7 +97,7 @@
     { "id": "find", "title": "Cables and breakers", "items": [
       { "name": "Found lines", "text": "While the wall is open, you record on your phone where the cable runs and what you know about it." },
       { "name": "Print the walls", "text": "The walls of a room as a PDF, also with lines that somebody found from the other side.", "limit": "Only what somebody has seen is recorded. Still use a detector before you drill." },
-      { "name": "Fuse box", "text": "For every recorded socket you see the breaker and what goes off with it." },
+      { "name": "Fuse box", "text": "Once you have entered which breaker feeds what, you see it at every socket, and also what goes off with it." },
       { "name": "Sheet for the door", "text": "You print it on A4, with label strips to cut out.", "limit": "The sheet repeats what somebody entered. It is no proof that a cable is dead. Work on the box is for an electrician." },
       { "name": "To-do list", "text": "Open questions, contradictions and defects are in one place, with room and date." }
     ] },
@@ -104,28 +105,28 @@
       { "name": "New lines and devices", "text": "You draw them into the floor plan, apart from what is there already." },
       { "name": "Hints", "text": "Nosquare tells you when a planned line crosses something recorded or comes too close to it.", "limit": "No hint does not mean that the place is free. Use a detector before you drill." },
       { "name": "Material list", "text": "Lengths and parts of everything that is planned.", "limit": "Nosquare gives no guarantee for dimensions and does not replace planning by a professional. An electrician decides on cable size and fuse.", "link": ["planning", "More in the terms of use"] },
-      { "name": "Charging post at a parking space", "text": "You plan it with the cable that leads there from the distribution board." },
-      { "name": "WLAN and Thread", "text": "A map of each storey shows how far the radio probably reaches.", "limit": "This is an estimate. Measure on site before you buy anything." },
+      { "name": "Charging post at a parking space", "text": "You plan it with the cable that leads there from the distribution board.", "limit": "An electrician decides on cable size and fuse." },
+      { "name": "WLAN and Thread", "text": "A map of each storey shows how far the radio probably reaches.", "limit": "This is an estimate. Where values are missing, the map stays open. Measure on site before you buy anything." },
       { "name": "Try out furniture", "text": "Your AI puts it in the room as a trial and tells you what is in the way. Nothing is stored.", "limit": "Measure again before you order anything." },
       { "name": "Shutters and blinds", "text": "A list of all windows shows which measurements are still missing.", "limit": "These are not order sizes. Have it measured again before you order." }
     ] },
     { "id": "outside", "title": "Garden and roof", "items": [
       { "name": "Plot", "text": "You measure it with a tape from the corners of the house." },
       { "name": "Cables and irrigation", "text": "They get a depth. If nobody measured it, it stays unknown." },
-      { "name": "What lies here?", "text": "Tap the spot on your phone, and you see what is recorded nearby and how deep.", "limit": "Something nobody recorded may still be there. Ask the network operators too before you dig." },
+      { "name": "What lies here?", "text": "Tap the spot on your phone, and you see what is recorded nearby and how deep.", "limit": "Something nobody recorded may still be there. Beside a wall or bank it is often unknown how deep a line lies. Ask the network operators too before you dig." },
       { "name": "Slopes, walls and banks", "text": "You enter how high the ground is at the corners of the house and in the garden.", "limit": "Nosquare does not check whether a wall holds or where water runs. Ask a professional about that." },
       { "name": "Roof", "text": "You enter a gable or shed roof on a house with four corners in the browser, your AI enters other roofs and dormers." },
       { "name": "Layers of the roof", "text": "If the thicknesses are known, you see before you rebuild how thick the roof gets and how high the rooms will be.", "limit": "Heat, damp and load have to be checked by a professional." }
     ] },
     { "id": "energy", "title": "Sun and heat", "items": [
-      { "name": "Solar panels", "text": "Nosquare lays as many on a side of the roof as fit, and leaves recorded roof windows and chimneys free.", "limit": "Measure the roof again before you order. The structure, the mounting and the electrical design are for a professional." },
+      { "name": "Solar panels", "text": "Nosquare lays as many on a side of the roof as fit, and leaves recorded roof windows and chimneys free.", "limit": "What you have not entered gets covered with panels. Measure the roof again before you order. The structure, the mounting and the electrical design are for a professional." },
       { "name": "Shade", "text": "With the latitude and the direction of north you see which panels lose sun over the year to the house next door or to trees.", "limit": "The shade is an estimate." },
       { "name": "Where heat gets out", "text": "A rough estimate for one cold day names walls, windows, roof and floors, with the largest loss on top.", "limit": "Ventilation, thermal bridges and the sun are not in the estimate. It is no energy certificate and says nothing about costs. Have it checked by a professional before you act on it." },
       { "name": "Try insulation", "text": "You try what insulation or new windows would change about it.", "limit": "This is only estimated too. Nosquare checks neither damp nor fire protection. Ask a professional before you insulate." }
     ] },
     { "id": "draw", "title": "Drawings and lists", "items": [
       { "name": "Floor plans, sections, elevations", "text": "With dimension chains and to scale, as a PDF. The program on your computer also writes DXF.", "limit": "The drawings are not a building application and replace neither a surveyor nor a structural engineer." },
-      { "name": "Plans of pipes and cables", "text": "In the house and outside, with the recorded depths." },
+      { "name": "Plans of pipes and cables", "text": "Pipes and cables outside, with the recorded depths, as a PDF. The program on your computer draws the plans for inside the house." },
       { "name": "Count the parts", "text": "Windows, doors, sockets and areas are in a table that you can take along as a PDF or for Excel." },
       { "name": "IFC for BIM programs", "text": "The program on your computer writes the file, still without pipes, cables and furniture. It has not been tried in commercial programs yet." }
     ] },

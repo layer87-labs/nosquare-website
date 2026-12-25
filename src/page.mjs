@@ -107,7 +107,7 @@ export function page({ language, t, config, asset, size, data }) {
 </section>
 
 <section class="block" aria-labelledby="view">
-  <div class="words"><h2 id="view">${t.view}</h2><p>${t.view_text}</p></div>
+  <div class="words"><h2 id="view">${t.view}</h2><p>${t.view_text}</p><p>${t.view_began}</p></div>
   <figure class="scene">${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure>
 </section>
 
@@ -188,7 +188,10 @@ ${t.features.map(({ id, title, items }) => `
   </ul>
 </section>
 `).join('')}
-<p class="actions end"><a class="btn primary" href="/sign-in">${t.start}</a> <a class="btn" href="/examples">${t.look}</a></p>
+<div class="end">
+  <p class="actions"><a class="btn primary" href="/sign-in">${t.start}</a> <a class="btn" href="/examples">${t.look}</a></p>
+  <p>${link(config.documentation, t.open_documentation)}</p>
+</div>
 
 </main>
 `);

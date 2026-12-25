@@ -25,6 +25,7 @@
   "sheet_caption": "Bei der Diagonale 2–4 sind zwei Ziffern vertauscht: 534,1 statt 543,1 cm.",
   "view": "Dein Haus in 3D, direkt im Browser",
   "view_text": "Nimm Geschosse ab, schneide das Haus auf oder geh hindurch. Rohre und Kabel liegen dort, wo du sie eingetragen hast. Installieren musst du nichts.",
+  "view_began": "Die Wand ist offen, eine Leitung kommt zum Vorschein, und sobald der Putz drauf ist, weiß niemand mehr, wofür sie war. So ist Nosquare entstanden.",
   "garden_alt": "Einfamilienhaus mit Garten, Wände und Boden sind durchsichtig: Rohre und Kabel im Haus, Bewässerung unter dem Rasen, eine Zisterne und ein Kabelgraben zum Hoftor.",
   "garden_caption": "Wände und Boden durchsichtig: Leitungen im Haus und im Garten",
   "planning": "Planen, bevor du bohrst",
@@ -43,7 +44,7 @@
   "ai_1": "Bett nach links, Schrank rechts neben die Tür, Schreibtisch ans Fenster.",
   "ai_2": "Das passt, und die Tür geht noch auf. Der Schrank verdeckt aber den Taster neben der Tür.",
   "room_alt": "Zimmer in 3D von oben: links unten das Bett mit etwas Abstand zur Wand, rechts an der Wand der Schrank, Schreibtisch und Stuhl unter dem Fenster.",
-  "more": "Sicherungskasten, Garten, Dach und Zeichnungen kann es auch.",
+  "more": "Es gibt noch mehr: Sicherungskasten, Garten, Dach und Zeichnungen.",
   "more_link": "Alle Funktionen ansehen",
 
   "steps": "So fängst du an",
@@ -96,7 +97,7 @@
     { "id": "find", "title": "Leitungen und Sicherungen", "items": [
       { "name": "Gefundene Leitungen", "text": "Solange die Wand offen ist, trägst du am Handy ein, wo das Kabel liegt und was du darüber weißt." },
       { "name": "Wände ausdrucken", "text": "Die Wände eines Raums als PDF, auch mit Leitungen, die jemand von der anderen Seite gefunden hat.", "limit": "Eingetragen ist nur, was jemand gesehen hat. Such vor dem Bohren trotzdem mit einem Ortungsgerät." },
-      { "name": "Sicherungskasten", "text": "Zu jeder eingetragenen Steckdose siehst du die Sicherung und was mit ihr ausgeht." },
+      { "name": "Sicherungskasten", "text": "Hast du eingetragen, welche Sicherung wohin führt, siehst du sie bei jeder Steckdose, und auch, was mit ihr ausgeht." },
       { "name": "Blatt für die Tür", "text": "Du druckst es auf A4, dazu Beschriftungsstreifen zum Ausschneiden.", "limit": "Das Blatt gibt wieder, was jemand eingetragen hat. Es beweist nicht, dass eine Leitung spannungsfrei ist. Arbeiten am Verteiler macht eine Elektrofachkraft." },
       { "name": "To-do-Liste", "text": "Offene Fragen, Widersprüche und Mängel stehen mit Raum und Datum an einer Stelle." }
     ] },
@@ -104,28 +105,28 @@
       { "name": "Neue Leitungen und Geräte", "text": "Du zeichnest sie in den Grundriss, getrennt von dem, was es schon gibt." },
       { "name": "Hinweise", "text": "Nosquare meldet, wenn eine geplante Leitung etwas Eingetragenes kreuzt oder ihm zu nahe kommt.", "limit": "Kein Hinweis heißt nicht, dass die Stelle frei ist. Such vor dem Bohren mit einem Ortungsgerät." },
       { "name": "Materialliste", "text": "Längen und Teile von allem, was geplant ist.", "limit": "Nosquare übernimmt keine Gewähr für Maße und ersetzt keine Fachplanung. Querschnitt und Absicherung legt eine Elektrofachkraft fest.", "link": ["planning", "Mehr in den Nutzungsbedingungen"] },
-      { "name": "Ladesäule am Stellplatz", "text": "Du planst sie mit dem Kabel, das vom Verteiler dorthin führt." },
-      { "name": "WLAN und Thread", "text": "Eine Karte für jedes Geschoss zeigt, wie weit der Funk wahrscheinlich reicht.", "limit": "Das ist eine Schätzung. Miss vor Ort nach, bevor du etwas kaufst." },
+      { "name": "Ladesäule am Stellplatz", "text": "Du planst sie mit dem Kabel, das vom Verteiler dorthin führt.", "limit": "Querschnitt und Absicherung legt eine Elektrofachkraft fest." },
+      { "name": "WLAN und Thread", "text": "Eine Karte für jedes Geschoss zeigt, wie weit der Funk wahrscheinlich reicht.", "limit": "Das ist eine Schätzung. Wo Werte fehlen, bleibt die Karte offen. Miss vor Ort nach, bevor du etwas kaufst." },
       { "name": "Möbel ausprobieren", "text": "Deine KI stellt sie probeweise ins Zimmer und sagt dir, was im Weg steht. Gespeichert wird dabei nichts.", "limit": "Miss nach, bevor du etwas bestellst." },
       { "name": "Rollläden und Jalousien", "text": "Eine Liste aller Fenster zeigt, welche Maße noch fehlen.", "limit": "Das sind keine Bestellmaße. Lass vor der Bestellung nachmessen." }
     ] },
     { "id": "outside", "title": "Garten und Dach", "items": [
       { "name": "Grundstück", "text": "Du misst es mit dem Maßband von den Hausecken aus." },
       { "name": "Kabel und Bewässerung", "text": "Sie bekommen eine Tiefe. Hat niemand sie gemessen, bleibt sie unbekannt." },
-      { "name": "Was liegt hier?", "text": "Tipp am Handy auf die Stelle, und du siehst, was in der Nähe eingetragen ist und wie tief.", "limit": "Was niemand eingetragen hat, kann trotzdem dort liegen. Frag vor dem Graben auch bei den Netzbetreibern nach." },
+      { "name": "Was liegt hier?", "text": "Tipp am Handy auf die Stelle, und du siehst, was in der Nähe eingetragen ist und wie tief.", "limit": "Was niemand eingetragen hat, kann trotzdem dort liegen. Neben einer Mauer oder Böschung ist oft unbekannt, wie tief eine Leitung liegt. Frag vor dem Graben auch bei den Netzbetreibern nach." },
       { "name": "Hang, Mauern und Böschungen", "text": "Du trägst ein, wie hoch der Boden an den Hausecken und im Garten liegt.", "limit": "Ob eine Mauer hält und wohin Wasser läuft, prüft Nosquare nicht. Frag dafür eine Fachperson." },
       { "name": "Dach", "text": "Ein Sattel- oder Pultdach auf einem viereckigen Haus trägst du im Browser ein, andere Dächer und Gauben deine KI." },
       { "name": "Schichten im Dach", "text": "Sind die Dicken bekannt, siehst du vor dem Umbau, wie dick das Dach und wie hoch die Räume werden.", "limit": "Wärme, Feuchte und Tragfähigkeit muss eine Fachperson prüfen." }
     ] },
     { "id": "energy", "title": "Sonne und Wärme", "items": [
-      { "name": "Solarmodule", "text": "Nosquare legt so viele auf die Dachseite, wie passen, und lässt eingetragene Dachfenster und Schornsteine frei.", "limit": "Miss das Dach nach, bevor du bestellst. Statik, Befestigung und Elektrik plant ein Fachbetrieb." },
+      { "name": "Solarmodule", "text": "Nosquare legt so viele auf die Dachseite, wie passen, und lässt eingetragene Dachfenster und Schornsteine frei.", "limit": "Was du nicht eingetragen hast, wird mit Modulen belegt. Miss das Dach nach, bevor du bestellst. Statik, Befestigung und Elektrik plant ein Fachbetrieb." },
       { "name": "Schatten", "text": "Mit Breitengrad und Himmelsrichtung siehst du, welchen Modulen Nachbarhaus oder Bäume im Lauf des Jahres die Sonne nehmen.", "limit": "Der Schatten ist eine Schätzung." },
       { "name": "Wo Wärme hinausgeht", "text": "Eine grobe Schätzung für einen kalten Tag nennt Wände, Fenster, Dach und Böden, der größte Verlust steht oben.", "limit": "Lüftung, Wärmebrücken und Sonne fehlen in der Schätzung. Sie ist kein Energieausweis und sagt nichts über Kosten. Lass sie von einer Fachperson prüfen, bevor du danach etwas machst." },
       { "name": "Dämmen durchspielen", "text": "Du probierst aus, was Dämmung oder neue Fenster daran ändern würden.", "limit": "Auch das ist nur geschätzt. Feuchte und Brandschutz prüft Nosquare nicht. Frag eine Fachperson, bevor du dämmst." }
     ] },
     { "id": "draw", "title": "Zeichnungen und Listen", "items": [
       { "name": "Grundrisse, Schnitte, Ansichten", "text": "Mit Maßketten und im Maßstab, als PDF. Das Programm auf deinem Rechner schreibt auch DXF.", "limit": "Die Zeichnungen sind keine Bauvorlage und ersetzen weder Vermesser noch Statiker." },
-      { "name": "Leitungspläne", "text": "Rohre und Kabel im Haus und draußen, mit den eingetragenen Tiefen." },
+      { "name": "Leitungspläne", "text": "Rohre und Kabel draußen, mit den eingetragenen Tiefen, als PDF. Die Pläne für drinnen zeichnet das Programm auf deinem Rechner." },
       { "name": "Bauteile zählen", "text": "Fenster, Türen, Steckdosen und Flächen stehen in einer Tabelle, die du als PDF oder für Excel mitnimmst." },
       { "name": "IFC für BIM-Programme", "text": "Das Programm auf deinem Rechner schreibt die Datei, noch ohne Leitungen und Möbel. In kommerziellen Programmen ist sie noch nicht ausprobiert." }
     ] },

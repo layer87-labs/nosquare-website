@@ -91,7 +91,8 @@ main > .group { padding: 56px 0; display: grid; grid-template-columns: minmax(0,
 .entries h3 { font-size: 17px; margin-bottom: 2px; }
 .entries p + p { margin-top: 6px; }
 .limit { padding-left: 12px; border-left: 3px solid var(--border-strong); font-size: 14px; line-height: 1.5; color: var(--muted); }
-.end { max-width: none; margin: 0; padding: 40px 0 72px; border-top: 1px solid var(--border-strong); }
+.end .actions { margin-top: 0; }
+.end { padding: 40px 0 72px; border-top: 1px solid var(--border-strong); }
 .missing { padding-block: 12vh; }
 .missing p { margin-top: 16px; }
 
