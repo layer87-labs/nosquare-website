@@ -31,13 +31,22 @@ const save = async (name, image, options = { quality: 82 }) => {
 // The 3D view, without its controls and on a transparent ground --------------------------------------------------------------
 
 // shade: only the program itself knows which solar panels lose sun and get a cross, the files of the viewer do not.
+// bare: without the shadow on the ground, which would be a quarter of the width here.
+// The house is cut just in front of the stairs, so that both flights are whole, from the first step on the floor.
 const VIEWS = [
-  { name: 'house', view: 'cutv=x,2600,flip', width: 1000, height: 900 },
+  { name: 'house', bare: true, view: 'cutv=x,4150,flip&cam=27200,15200,9300,2300,5700,5600', width: 1000, height: 900 },
   { name: 'campus', building: 'office', view: 'cam=163000,-139000,98000,64000,-11000,0', width: 1100, height: 760, scale: 1.4, quality: 70 },
   { name: 'roof', building: 'detached-house', shade: true, view: 'states=existing,planned&cam=16500,-33500,19000,-500,500,4600', width: 1000, height: 680, scale: 1.4, quality: 60 },
   { name: 'roof-narrow', building: 'detached-house', shade: true, view: 'states=existing,planned&cam=17500,-28000,19000,800,800,5000', width: 600, height: 520, scale: 1.25, quality: 60 },
   { name: 'garden', building: 'detached-house', view: 'ground=clear&mode=xray&group=water,irrigation,power,control&cam=31000,-17500,16500,6500,900,900', width: 1000, height: 640, scale: 1.25, quality: 25 },
 ];
+
+/** The picture without the shadow on the ground: the only thing in it that is black and almost transparent. */
+async function withoutShadow(image) {
+  const { data, info } = await sharp(image).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += 4) if (data[i + 3] < 96 && Math.max(data[i], data[i + 1], data[i + 2]) < 16) data.fill(0, i, i + 4);
+  return sharp(data, { raw: info }).png().toBuffer();
+}
 
 /** The 3D view as the program serves it on this machine: its address, and how to end it. */
 async function served(building) {
@@ -67,7 +76,7 @@ async function views() {
   const running = list.some(({ shade }) => shade) ? await served('detached-house') : null;
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
-    for (const { name, building = 'terraced-house', shade, view, width, height, scale = 1.6, quality = 80 } of list)
+    for (const { name, building = 'terraced-house', shade, bare, view, width, height, scale = 1.6, quality = 80 } of list)
       for (const theme of ['light', 'dark']) {
         const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
         const sun = shade && page.waitForResponse((response) => response.url().includes('/suns/'), { timeout: 60_000 });
@@ -82,7 +91,8 @@ async function views() {
           document.documentElement.style.background = document.body.style.background = 'none';
         });
         await page.waitForTimeout(600);
-        await save(`${name}-${theme}`, sharp(await page.screenshot({ omitBackground: true })).trim({ threshold: 4 }), { quality, alphaQuality: quality });
+        const shot = await page.screenshot({ omitBackground: true });
+        await save(`${name}-${theme}`, sharp(bare ? await withoutShadow(shot) : shot).trim({ threshold: 4 }), { quality, alphaQuality: quality });
         await page.close();
       }
   } finally {
@@ -188,7 +198,7 @@ async function card() {
   const plan = await sharp(join(out, 'plan-en.webp')).resize({ height: 590 }).toBuffer();
   const { width } = await sharp(plan).metadata();
   await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#fff' } })
-    .composite([{ input: house, left: 60, top: 55 }, { input: plan, left: 1200 - width - 50, top: 20 }])
+    .composite([{ input: house, left: 150, top: 55 }, { input: plan, left: 1200 - width - 50, top: 20 }])
     .jpeg({ quality: 80, mozjpeg: true }).toFile(join(out, 'card.jpg'));
 }
 
