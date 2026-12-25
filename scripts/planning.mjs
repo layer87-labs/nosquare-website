@@ -45,9 +45,17 @@ async function client(page, building) {
   const challenge = createHash('sha256').update(verifier).digest('base64url');
   await page.goto(`${server}/oauth/authorize?${new URLSearchParams({ response_type: 'code', client_id, redirect_uri: back, code_challenge: challenge, code_challenge_method: 'S256', state: 'pictures', resource, scope: 'buildings:read' })}`);
   await page.check(`input[name=building][value="${building}"]`);
-  const answer = page.waitForResponse((response) => response.request().method() === 'POST');
+  // The answer sends the browser on to the AI client. It is read here and kept from the browser, which would drop it on the way.
+  const pages = `${server}/oauth/**`;
+  const answer = new Promise((done, failed) => page.route(pages, async (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    const text = await route.fetch({ maxRedirects: 0 }).then((response) => response.text()).catch(failed);
+    await route.fulfill({ status: 204 });
+    done(text);
+  }));
   await page.locator('button[value=allow]').click();
-  const code = /[?&;]code=([^&"]+)/.exec(await (await answer).text())[1];
+  const code = /[?&;]code=([^&"]+)/.exec(await answer)[1];
+  await page.unroute(pages);
   const { access_token: token } = await json('/oauth/token', new URLSearchParams({ grant_type: 'authorization_code', client_id, code, redirect_uri: back, code_verifier: verifier, resource }));
   return async (name, args) => {
     const response = await fetch(resource, { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
@@ -59,9 +67,10 @@ async function client(page, building) {
   };
 }
 
-// Template, name, width, depth and height in cm, place of the middle in mm, turn. The wardrobe hides the switch beside the door.
+// Template, name, width, depth and height in cm, place of the middle in mm, turn. The wardrobe hides the switch beside the door;
+// between the bed and the wall there is room, so that no socket is behind it.
 const FURNITURE = [
-  ['bed', { de: 'Bett', en: 'Bed' }, [140, 208, 90], 700, 1040, 0], ['wardrobe', { de: 'Schrank', en: 'Wardrobe' }, [150, 60, 200], 2700, 1800, 90],
+  ['bed', { de: 'Bett', en: 'Bed' }, [120, 208, 90], 950, 1040, 0], ['wardrobe', { de: 'Schrank', en: 'Wardrobe' }, [150, 60, 200], 2700, 1800, 90],
   ['desk', { de: 'Schreibtisch', en: 'Desk' }, [120, 60, 74], 1500, 3700, 180], ['chair', { de: 'Stuhl', en: 'Chair' }, [45, 50, 85], 1500, 3150, 0],
 ];
 
@@ -70,9 +79,10 @@ async function room(page, building, language) {
   const call = await client(page, building);
   const attempt = (further) => call('try_arrangement', { building_id: building, room: 'r-study', pieces: FURNITURE.map(([template, names, sizes, x, y, turn]) =>
     ({ template, name: names[language], x, y: template === 'wardrobe' ? y + further : y, turn, sizes: Object.fromEntries(['width', 'depth', 'height'].map((side, i) => [side, `${sizes[i]}cm`])) })) });
-  const problems = ({ structuredContent: { result } }) => result.facts.filter(({ kind, objects }) => ['overlap', 'outside', 'door'].includes(kind) || objects.includes('n-button-study')).length;
-  const first = await attempt(0);
-  if (problems(first) !== 1 || problems(await attempt(200)) !== 0) throw new Error('the conversation on the page is no longer true: the wardrobe hides the switch, and 20 cm further it does not');
+  // Everything the server says about the furniture except how wide the ways are: the conversation has to mention all of it.
+  const problems = ({ structuredContent: { result } }) => result.facts.filter(({ kind }) => kind !== 'passage').map(({ kind, objects }) => `${kind} ${objects.join(' ')}`).join(', ');
+  const first = await attempt(0), said = [problems(first), problems(await attempt(200))];
+  if (!/^behind e-wardrobe-\d+ n-button-study$/.test(said[0]) || said[1] !== '') throw new Error(`the conversation on the page is no longer true: the server says "${said[0]}", and with the wardrobe 20 cm further "${said[1]}"`);
   const picture = Buffer.from(first.content.find(({ type }) => type === 'image').data, 'base64');
   const { size } = await sharp(picture).extract({ left: 262, top: 26, width: 436, height: 594 }).webp({ quality: 75, effort: 6 }).toFile(resolve(`src/pictures/room-${language}.webp`));
   console.log('room', language, `${Math.round(size / 1024)} kB`);

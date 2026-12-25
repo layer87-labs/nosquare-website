@@ -36,7 +36,7 @@
   "room_text": "Does the bed fit beside the wardrobe? Measure the room and the furniture and tell your AI what should go where. It tries that and shows you a picture in 3D and a floor plan. It also tells you what is in the way and which socket is covered.",
   "room_store": "Nothing is stored until you agree. You need a connected AI for this.",
   "room_limit": "Measure again before you order anything. Nosquare gives no guarantee for dimensions.",
-  "room_alt": "Room in 3D from above: the bed at the lower left, the wardrobe on the right wall, desk and chair below the window.",
+  "room_alt": "Room in 3D from above: the bed at the lower left with some space to the wall, the wardrobe on the right wall, desk and chair below the window.",
   "view": "Look at it in 3D",
   "view_text": "In the browser you take storeys off, cut the house open or walk through it. Water, heating, gas and power are where you recorded them. Click the washbasin and you see which valve shuts it off.",
   "view_more": "Rooms and walls say whether a dimension was measured, read off a plan or estimated, and how accurate it is. When nobody measured a piece of furniture, it says that too.",
