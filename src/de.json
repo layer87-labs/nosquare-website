@@ -14,7 +14,7 @@
   "headline": "Aus den Maßen deiner Räume wird ein 3D-Modell und ein Plan im Maßstab.",
   "intro": "Miss ein Zimmer oder das ganze Haus, mit Laser oder Zollstock. Nosquare rechnet daraus das Modell, auch wenn keine Ecke rechtwinklig ist. Trag ein, wo Leitungen liegen, dann findest du sie später wieder.",
   "look": "Beispielhaus ansehen",
-  "start_hint": "Eine E-Mail-Adresse genügt. Das Beispiel geht ohne Konto.",
+  "start_hint": "Jeder kann sich anmelden, eine E-Mail-Adresse genügt. Das Beispiel geht ohne Konto.",
   "house_alt": "3D-Modell eines Einfamilienhauses, aufgeschnitten: Solarmodule rund um ein Dachfenster, eingerichtete Zimmer, Bad und Hauswirtschaftsraum mit Rohren, Warmwasserspeicher und Stromverteiler.",
   "house_caption": "Einfamilienhaus, aufgeschnitten. Blau und Rot gehören zum Wasser, Lila und Pink zum Strom. Alle Häuser auf dieser Seite sind erfunden.",
 
@@ -56,7 +56,7 @@
   "step_3_text": "Das Modell siehst du im Browser. Du kannst andere dazu einladen.",
 
   "status": "Wie weit es ist",
-  "status_test": "Das hier ist eine frühe Version. Jeder kann sich anmelden, ein Konto fasst bis zu 10 Gebäude.",
+  "status_test": "Das hier ist eine frühe Version. Ein Konto fasst bis zu 10 Gebäude.",
   "status_accuracy": "Die Genauigkeit ist an gerechneten Häusern geprüft. Der Vergleich mit einem echten, unabhängig vermessenen Haus fehlt noch.",
   "status_drawings": "Die Zeichnungen sind keine Bauvorlage und ersetzen weder Vermesser noch Statiker.",
   "status_missing": "Räume mit der Maus zeichnen und Laserscans einlesen geht noch nicht.",
@@ -111,18 +111,19 @@
       { "name": "Rollläden und Jalousien", "text": "Eine Liste aller Fenster zeigt, welche Maße noch fehlen. Weißt du, welcher Motor und welches Kabel verbaut sind, trägst du das mit ein.", "limit": "Das sind keine Bestellmaße. Lass vor der Bestellung nachmessen. Ob Motor und Kabel zusammenpassen, prüft Nosquare nicht." }
     ] },
     { "id": "outside", "title": "Garten und Dach", "items": [
-      { "name": "Grundstück", "text": "Du misst es mit dem Maßband von den Hausecken aus." },
-      { "name": "Kabel und Bewässerung", "text": "Sie bekommen eine Tiefe. Hat niemand sie gemessen, bleibt sie unbekannt." },
+      { "name": "Grundstück", "text": "Du misst es mit dem Maßband von den Hausecken aus. Für den Anfang reichen Fläche, Breite und Abstand zur Straße: Daraus schätzt Nosquare ein Rechteck. Auch deine KI kann das eintragen.", "limit": "Eine Grenze, die aus der Fläche geschätzt ist, ist keine Vermessung und sagt nichts über die rechtliche Grenze." },
+      { "name": "Kabel und Bewässerung", "text": "Sie bekommen eine Tiefe. Hat niemand sie gemessen, bleibt sie unbekannt. Wird der Boden darüber neu gebaut, miss seine Höhe vorher und nachher. Sonst ist die Tiefe danach unbekannt." },
       { "name": "Was liegt hier?", "text": "Tipp am Handy auf die Stelle, und du siehst, was in der Nähe eingetragen ist und wie tief.", "limit": "Was niemand eingetragen hat, kann trotzdem dort liegen. Neben einer Mauer oder Böschung ist oft unbekannt, wie tief eine Leitung liegt. Frag vor dem Graben auch bei den Netzbetreibern nach." },
-      { "name": "Hang, Mauern und Böschungen", "text": "Du trägst ein, wie hoch der Boden an den Hausecken und im Garten liegt.", "limit": "Ob eine Mauer hält und wohin Wasser läuft, prüft Nosquare nicht. Frag dafür eine Fachperson." },
-      { "name": "Dach", "text": "Ein Sattel-, Pult- oder Flachdach auf einem viereckigen Haus trägst du im Browser ein, andere Dächer, Gauben und Dachfenster deine KI." },
-      { "name": "Schichten im Dach", "text": "Sind die Dicken bekannt, siehst du vor dem Umbau, wie dick das Dach und wie hoch die Räume werden.", "limit": "Wärme, Feuchte und Tragfähigkeit muss eine Fachperson prüfen." }
+      { "name": "Hang, Mauern und Böschungen", "text": "Du trägst ein, wie hoch der Boden an den Hausecken und im Garten liegt. Für eine Böschung reichen Höhe und Neigung, in Prozent oder Grad. Ist sie links und rechts verschieden hoch, brauchst du beide Höhen und den Abstand zum Fuß.", "limit": "Ob eine Mauer hält und wohin Wasser läuft, prüft Nosquare nicht. Frag dafür eine Fachperson." },
+      { "name": "Dach", "text": "Ein Sattel-, Walm-, Pult- oder Flachdach auf einem viereckigen Haus trägst du im Browser ein, auch die Dachfenster. Ein Walmdach muss dafür auf allen Seiten gleich steil sein. Gauben und andere Dächer trägt deine KI ein." },
+      { "name": "Schichten im Dach", "text": "Sind die Dicken bekannt, siehst du vor dem Umbau, wie dick das Dach und wie hoch die Räume werden. Den Umbau kannst du als Plan behalten, das Dach von heute bleibt daneben stehen.", "limit": "Wärme, Feuchte und Tragfähigkeit muss eine Fachperson prüfen." }
     ] },
     { "id": "energy", "title": "Sonne und Wärme", "items": [
       { "name": "Solarmodule", "text": "Nosquare legt so viele auf die Dachseite, wie passen, und lässt eingetragene Dachfenster und Schornsteine frei.", "limit": "Was du nicht eingetragen hast, wird mit Modulen belegt. Miss das Dach nach, bevor du bestellst. Statik, Befestigung und Elektrik plant ein Fachbetrieb." },
       { "name": "Schatten", "text": "Mit Breitengrad und Himmelsrichtung siehst du, welchen Modulen Nachbarhaus oder Bäume im Lauf des Jahres die Sonne nehmen.", "limit": "Der Schatten ist eine Schätzung." },
       { "name": "Wo Wärme hinausgeht", "text": "Eine grobe Schätzung für einen kalten Tag nennt Wände, Fenster, Dach und Böden, der größte Verlust steht oben.", "limit": "Lüftung, Wärmebrücken und Sonne fehlen in der Schätzung. Sie ist kein Energieausweis und sagt nichts über Kosten. Lass sie von einer Fachperson prüfen, bevor du danach etwas machst." },
-      { "name": "Dämmen durchspielen", "text": "Du probierst aus, was Dämmung oder neue Fenster daran ändern würden.", "limit": "Auch das ist nur geschätzt. Feuchte und Brandschutz prüft Nosquare nicht. Frag eine Fachperson, bevor du dämmst." }
+      { "name": "Dämmen durchspielen", "text": "Du probierst aus, was Dämmung oder neue Fenster daran ändern würden.", "limit": "Auch das ist nur geschätzt. Feuchte und Brandschutz prüft Nosquare nicht. Frag eine Fachperson, bevor du dämmst." },
+      { "name": "Schichten in Boden und Decke", "text": "Du trägst ein, woraus sie bestehen und wie gut die Stoffe dämmen. Daraus rechnet Nosquare den U-Wert. Fehlt etwas, sagt die Seite, was.", "limit": "Er ist eine grobe Schätzung. Feuchte, Schall und Last prüft Nosquare nicht. Frag eine Fachperson, bevor du baust." }
     ] },
     { "id": "draw", "title": "Zeichnungen und Listen", "items": [
       { "name": "Grundrisse, Schnitte, Ansichten", "text": "Mit Maßketten und im Maßstab, als PDF. Das Programm auf deinem Rechner schreibt auch DXF.", "limit": "Die Zeichnungen sind keine Bauvorlage und ersetzen weder Vermesser noch Statiker." },

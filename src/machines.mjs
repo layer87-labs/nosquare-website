@@ -43,7 +43,7 @@ ${texts.status_test} The web app, the program and the drawings are in German and
 
 - [Start page](${config.address}${HOME.en}): what it is, in short. Also in [German](${config.address}${HOME.de}).
 - [Examples](${config.address}/examples): invented buildings as 3D models in the browser, without an account.
-- [Sign in](${config.address}/sign-in): an e-mail address is enough, and it is free.
+- [Sign in](${config.address}/sign-in): anyone can sign up, an e-mail address is enough, and it is free.
 
 ## Features
 
