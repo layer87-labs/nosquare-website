@@ -146,7 +146,7 @@ export function page({ language, t, config, asset, size }) {
   </div>
 
   <div class="row solar">
-    <div class="words"><h3>${t.solar}</h3><p>${t.solar_roof}</p><p>${t.solar_text}</p></div>
+    <div class="words"><h3>${t.solar}</h3><p>${t.solar_roof}</p><p>${t.solar_text}</p><p>${t.solar_layers}</p></div>
     <div class="roof"><figure>${phone(asset, size, 'roof', model(asset, size, 'roof', t.solar_roof_alt, lazy))}<figcaption>${t.solar_roof_caption}</figcaption></figure>
       <p>${t.solar_shade}</p><p>${t.solar_limit}</p></div>
     <figure class="scene">${model(asset, size, `solar-${language}`, t.solar_alt, lazy)}<figcaption>${t.solar_caption}</figcaption></figure>

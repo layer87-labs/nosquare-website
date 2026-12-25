@@ -67,6 +67,7 @@
   "solar": "Dach und Solarmodule",
   "solar_roof": "Ein Satteldach oder Pultdach auf einem viereckigen Haus trägst du im Browser ein: die Höhe der Traufe, dazu die Höhe des Firsts oder die Neigung. Was du nicht weißt, bleibt offen. Andere Dächer trägt eine verbundene KI ein.",
   "solar_text": "Dann wählst du eine Dachseite und gibst die Größe der Module ein. Nosquare zeigt dir, wie viele darauf passen, und lässt eingetragene Dachfenster und Schornsteine frei. Einzelne Module oder eine ganze Reihe kannst du verschieben. Ist dort kein Platz, steht da, warum. Mit einem Knopf liegen wieder alle in geraden Reihen.",
+  "solar_layers": "Aus welchen Schichten das Dach besteht, kann deine KI eintragen. Schnitte und Stückliste zeigen es dann. Eine Schicht, die niemand kennt, bleibt offen.",
   "solar_shade": "Trägst du Breitengrad und Himmelsrichtung ein, dazu das Haus nebenan und Bäume, verfolgt Nosquare die Sonne über das Jahr. Module mit viel Schatten sind braun, im 3D-Modell haben sie ein Kreuz.",
   "solar_limit": "Der Schatten ist eine Schätzung. Miss das Dach nach, bevor du bestellst: Nosquare übernimmt keine Gewähr für Maße. Statik, Befestigung und Elektrik plant ein Fachbetrieb.",
   "solar_roof_alt": "Einfamilienhaus mit Garten von schräg oben: 25 geplante Solarmodule auf dem Dach, fünf davon links sind braun und haben ein Kreuz, ein Dachfenster bleibt frei. Links daneben ein hohes Gebäude als grauer Körper.",

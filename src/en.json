@@ -67,6 +67,7 @@
   "solar": "Roof and solar panels",
   "solar_roof": "You enter a gable roof or a shed roof on a house with four corners in the browser: the height of the eaves, and the height of the ridge or the pitch. What you do not know stays open. A connected AI enters other roofs.",
   "solar_text": "Then you choose a side of the roof and enter the size of the panels. Nosquare shows how many fit and leaves recorded roof windows and chimneys free. You can move single panels or a whole row. If there is no room, it says why. One button puts all of them back into straight rows.",
+  "solar_layers": "Your AI can enter the layers the roof is made of. Sections and the bill of quantities then show them. A layer nobody knows stays open.",
   "solar_shade": "Enter the latitude and the direction of north, then the house next door and trees, and Nosquare follows the sun over the year. Panels with a lot of shade are brown, and in the 3D model they have a cross.",
   "solar_limit": "The shade is an estimate. Measure the roof again before you order: Nosquare gives no guarantee for dimensions. The structure, the mounting and the electrical design are for a professional.",
   "solar_roof_alt": "Detached house with a garden from above: 25 planned solar panels on the roof, five of them on the left are brown and have a cross, a roof window stays free. To the left a tall building as a grey body.",
