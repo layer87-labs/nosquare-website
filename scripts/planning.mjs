@@ -1,12 +1,12 @@
-// Takes the pictures of the planning page (whole and cut for phones) and of the page of the solar panels, in both languages,
+// Takes the pictures of the planning page (whole and cut for phones), in both languages,
 // light and dark, and the one of a room with furniture that an AI client gets from the server.
 //
 //   ENGINE=../engine PROGRAM=../engine/nosquare SERVER=http://localhost:8080 MAILBOX=http://localhost:8025 node scripts/planning.mjs
 //
 // SERVER is a new, empty instance on this machine only for this (one address gets few sign-in mails in a row): deploy/compose of the engine with the profile "try", which
 // brings the MAILBOX, and in .env NOSQUARE_MCP_REGISTRATION=true, so that the script may connect like an AI client. It signs in as you@example.org, uploads the invented detached house with one planned cable
-// and takes the plan after "Show" was pressed for its only hint. src/*.json quote that hint in planning_hint, and in ai_2 and
-// ai_4 what the server says about the furniture; the script stops when either is no longer true.
+// and takes the plan after "Show" was pressed for its only hint. src/*.json quote that hint in planning_hint, and in ai_2
+// what the server says about the furniture; the script stops when either is no longer true.
 import { execFileSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -144,18 +144,6 @@ try {
       await cut('planning', [30, 235, 832, 397], 1400);
       await cut('planning-narrow', [490, 235, 372, 397], 744);
     }
-    // The page of the solar panels as a phone shows it: from the number of panels to the end of the drawing.
-    await page.goto(page.url().replace('/planning', '/solar'));
-    await page.setViewportSize({ width: 430, height: 900 });
-    for (const theme of ['light', 'dark']) {
-      await page.emulateMedia({ colorScheme: theme });
-      const first = await page.locator('.big').first().boundingBox();
-      const drawing = await page.locator('svg.roofside').first().boundingBox();
-      const png = await page.screenshot({ fullPage: true, clip: { x: drawing.x - 12, y: first.y - 12, width: drawing.width + 24, height: drawing.y + drawing.height - first.y + 24 } });
-      const { size } = await sharp(png).webp({ quality: 60, effort: 6 }).toFile(resolve(`src/pictures/solar-${language}-${theme}.webp`));
-      console.log('solar', language, theme, `${Math.round(size / 1024)} kB`);
-    }
-    await page.setViewportSize({ width: 1280, height: 900 });
   }
 } finally {
   await browser.close();

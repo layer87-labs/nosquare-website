@@ -1,8 +1,9 @@
-// The start page, the legal pages and the 404 page as functions of texts and links. Everything inserted with ${} is
+// The start page, the page of the features, the legal pages and the 404 page as functions of texts and links. Everything inserted with ${} is
 // written in this repository; build.mjs escapes the texts and the links before they get here.
 
 /** Where each page is, by language. */
 export const HOME = { de: '/', en: '/en/' };
+export const FEATURES = { de: '/funktionen', en: '/en/features' };
 export const PRIVACY = { de: '/datenschutz', en: '/en/privacy' };
 export const TERMS = { de: '/nutzungsbedingungen', en: '/en/terms' };
 const LICENCE = 'https://www.apache.org/licenses/LICENSE-2.0';
@@ -24,10 +25,11 @@ const planning = (asset, size, language, alt) => {
   return `<picture>${source('-narrow', 'dark', `${phone} and ${dark}`)}${source('-narrow', 'light', phone)}${source('', 'dark', dark)}<img src="${asset(`planning-${language}-light.webp`)}" ${size(`planning-${language}-light.webp`)} alt="${alt}" loading="lazy"></picture>`;
 };
 
+const lazy = ' loading="lazy"';
 const link = (href, text, attributes = '') => `<a href="${href}"${attributes}>${text}</a>`;
 
-/** What all pages have around their content. paths: this page in both languages. */
-function frame({ language, t, config, asset, paths, title, description }, content) {
+/** What all pages have around their content. paths: this page in both languages, data: what it says about itself to search engines. */
+function frame({ language, t, config, asset, paths, title, description, data }, content) {
   const other = language === 'de' ? 'en' : 'de';
   return `<!doctype html>
 <html lang="${language}">
@@ -37,6 +39,7 @@ function frame({ language, t, config, asset, paths, title, description }, conten
 <meta name="color-scheme" content="light dark">
 <title>${title} · Nosquare</title>
 <meta name="description" content="${description}">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="${config.address}${paths[language]}">
 <link rel="alternate" hreflang="de" href="${config.address}${paths.de}">
 <link rel="alternate" hreflang="en" href="${config.address}${paths.en}">
@@ -44,6 +47,7 @@ function frame({ language, t, config, asset, paths, title, description }, conten
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nosquare">
 <meta property="og:locale" content="${language === 'de' ? 'de_DE' : 'en_GB'}">
+<meta property="og:locale:alternate" content="${language === 'de' ? 'en_GB' : 'de_DE'}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${config.address}${paths[language]}">
@@ -54,13 +58,14 @@ function frame({ language, t, config, asset, paths, title, description }, conten
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset('logo.svg')}">
 <link rel="stylesheet" href="${asset('site.css')}">
-</head>
+${data ? `<script type="application/ld+json">${data}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="bar">
   <a class="brand" href="${HOME[language]}"><img src="${asset('logo.svg')}" alt="" width="24" height="24">Nosquare</a>
   <nav aria-label="${t.nav}">
-    <a href="/examples">${t.examples}</a>
+    <a href="${FEATURES[language]}"${paths === FEATURES ? ' aria-current="page"' : ''}>${t.features_link}</a>
+    <a href="/examples" class="spare">${t.examples}</a>
     ${link(config.documentation, t.documentation, ' class="spare"')}
     ${link(config.source, t.source, ' class="spare"')}
     <a href="${paths[other]}" hreflang="${other}" lang="${other}" aria-label="${t.other}">${other.toUpperCase()}</a>
@@ -78,10 +83,9 @@ ${content}<footer class="foot">
 `;
 }
 
-export function page({ language, t, config, asset, size }) {
+export function page({ language, t, config, asset, size, data }) {
   const paper = (name, alt) => `<img src="${asset(`${name}-${language}.webp`)}" ${size(`${name}-${language}.webp`)} alt="${alt}" loading="lazy">`;
-  const lazy = ' loading="lazy"';
-  return frame({ language, t, config, asset, paths: HOME, title: t.title, description: t.description }, `<main id="main">
+  return frame({ language, t, config, asset, paths: HOME, title: t.title, description: t.description, data }, `<main id="main">
 
 <section class="first">
   <div class="words">
@@ -96,100 +100,95 @@ export function page({ language, t, config, asset, size }) {
   </figure>
 </section>
 
-<section class="why" aria-labelledby="found">
-  <h2 id="found">${t.found}</h2>
-  <p>${t.found_text}</p>
+<div class="blocks">
+<section class="block" aria-labelledby="check">
+  <div class="words"><h2 id="check">${t.check}</h2><p>${t.check_text}</p><p class="found">${t.check_quote}</p></div>
+  <figure class="paper"><picture><source srcset="${asset(`sheet-narrow-${language}.webp`)}" ${size(`sheet-narrow-${language}.webp`)} media="(max-width: 620px)">${paper('sheet', t.sheet_alt)}</picture><figcaption>${t.sheet_caption}</figcaption></figure>
 </section>
 
-<section aria-labelledby="does">
-  <h2 id="does">${t.does}</h2>
-
-  <div class="row two">
-    <div class="words"><h3>${t.room}</h3><p>${t.room_text}</p><p>${t.room_store}</p><p>${t.room_limit}</p></div>
-    <figure class="talk">
-      <dl>
-        ${[['you', 1], ['it', 2], ['you', 3], ['it', 4]].map(([who, n]) => `<div class="${who}"><dt>${t[`ai_${who}`]}</dt><dd>${t[`ai_${n}`]}${n === 2 ? paper('room', t.room_alt) : ''}</dd></div>`).join('\n        ')}
-      </dl>
-      <figcaption>${t.ai_caption}</figcaption>
-    </figure>
-    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules} ${link(config.why, t.ai_why)}</p></div>
-  </div>
-
-  <div class="row sheet">
-    <figure class="paper"><picture><source srcset="${asset(`sheet-narrow-${language}.webp`)}" ${size(`sheet-narrow-${language}.webp`)} media="(max-width: 620px)">${paper('sheet', t.sheet_alt)}</picture><figcaption>${t.sheet_caption}</figcaption></figure>
-    <div class="pair">
-      <div><h3>${t.measure}</h3><p>${t.measure_text}</p>
-        <h3 class="next">${t.plans}</h3><p>${t.plans_text}</p>
-        <p>${t.plans_open}</p>
-        <p>${t.plans_private}</p></div>
-      <div><h3>${t.check}</h3><p>${t.check_text}</p><p class="found">${t.check_quote}</p><p>${t.check_after}</p></div>
-    </div>
-  </div>
-
-  <div class="row grounds">
-    <div class="words"><h3>${t.view}</h3><p>${t.view_text}</p><p>${t.view_more}</p></div>
-    <figure class="campus">${model(asset, size, 'campus', t.campus_alt, lazy)}<figcaption>${t.campus_caption}</figcaption></figure>
-  </div>
-
-  <div class="row outside">
-    <div class="words"><h3>${t.board}</h3><p>${t.board_text}</p><p>${t.board_print}</p><p>${t.board_limit}</p></div>
-    <figure class="paper">${paper('board', t.board_alt)}<figcaption>${t.board_caption}</figcaption></figure>
-    <div><h3>${t.garden}</h3><p>${t.garden_text}</p>
-      <p>${t.garden_slope}</p>
-      <p>${t.garden_dig}</p>
-      <figure class="scene">${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure></div>
-  </div>
-
-  <div class="row drawings">
-    <figure class="paper plan">${paper('plan', t.plan_alt)}<figcaption>${t.plan_caption}</figcaption></figure>
-    <div class="words"><h3>${t.draw}</h3><p>${t.draw_text}</p><p>${t.draw_shutters}</p></div>
-    <div class="planning"><h3>${t.planning}</h3><p>${t.planning_text}</p><p>${t.planning_near}</p>
-      <p class="hint">${t.planning_hint}</p>
-      <figure class="scene">${planning(asset, size, language, t.planning_alt)}<figcaption>${t.planning_caption}</figcaption></figure>
-      <p>${t.planning_radio}</p>
-      <p>${t.planning_limit} ${link(`${TERMS[language]}#planning`, t.planning_terms)}</p></div>
-  </div>
-
-  <div class="row solar">
-    <div class="words"><h3>${t.solar}</h3><p>${t.solar_roof}</p><p>${t.solar_text}</p></div>
-    <div class="roof"><figure>${phone(asset, size, 'roof', model(asset, size, 'roof', t.solar_roof_alt, lazy))}<figcaption>${t.solar_roof_caption}</figcaption></figure>
-      <p>${t.solar_shade}</p><p>${t.solar_limit}</p></div>
-    <figure class="scene">${model(asset, size, `solar-${language}`, t.solar_alt, lazy)}<figcaption>${t.solar_caption}</figcaption></figure>
-  </div>
-
-  <div class="row pair">
-    <div><h3>${t.heat}</h3><p>${t.heat_text}</p></div>
-    <div><p>${t.heat_limit}</p></div>
-  </div>
+<section class="block" aria-labelledby="view">
+  <div class="words"><h2 id="view">${t.view}</h2><p>${t.view_text}</p></div>
+  <figure class="scene">${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure>
 </section>
+
+<section class="block" aria-labelledby="planning">
+  <div class="words"><h2 id="planning">${t.planning}</h2><p>${t.planning_text}</p><p class="hint">${t.planning_hint}</p>
+    <p>${t.planning_limit} ${link(`${TERMS[language]}#planning`, t.planning_terms)}</p></div>
+  <figure class="scene">${planning(asset, size, language, t.planning_alt)}<figcaption>${t.planning_caption}</figcaption></figure>
+</section>
+
+<section class="block" aria-labelledby="ai">
+  <div class="words"><h2 id="ai">${t.ai}</h2><p>${t.ai_text}</p><p>${t.ai_rules}</p></div>
+  <figure class="talk">
+    <dl>
+      <div class="you"><dt>${t.ai_you}</dt><dd>${t.ai_1}</dd></div>
+      <div class="it"><dt>${t.ai_it}</dt><dd>${t.ai_2}${paper('room', t.room_alt)}</dd></div>
+    </dl>
+    <figcaption>${t.ai_caption}</figcaption>
+  </figure>
+</section>
+
+<p class="more">${t.more} ${link(FEATURES[language], t.more_link)}</p>
+</div>
 
 <section aria-labelledby="steps">
   <h2 id="steps">${t.steps}</h2>
   <ol class="steps">
-    ${[1, 2, 3].map((n) => `<li><h3>${t[`step_${n}`]}</h3><p>${t[`step_${n}_text`]}${n === 1 ? ` ${link(config.releases, t.open_releases)}` : ''}</p></li>`).join('\n    ')}
+    ${[1, 2, 3].map((n) => `<li><h3>${t[`step_${n}`]}</h3><p>${t[`step_${n}_text`]}</p></li>`).join('\n    ')}
   </ol>
+  <p class="actions"><a class="btn primary" href="/sign-in">${t.start}</a></p>
 </section>
 
 <div class="last">
 <section aria-labelledby="status">
   <h2 id="status">${t.status}</h2>
-  <p>${t.status_test} <a href="/sign-in">${t.start}</a></p>
-  <p>${t.status_drawings}</p>
+  <p>${t.status_test}</p>
   <p>${t.status_accuracy}</p>
-  <p>${t.status_missing}</p>
+  <p>${t.status_drawings} ${t.status_missing}</p>
 </section>
 
 <section aria-labelledby="open">
   <h2 id="open">${t.open}</h2>
-  <p>${t.open_yes} ${link(config.source, t.open_source)}</p>
-  <h3>${t.open_own}</h3>
-  <p>${t.open_own_text} ${link(config.releases, t.open_releases)}</p>
-  <p>${t.open_own_live}</p>
-  <h3>${t.open_server}</h3>
-  <p>${t.open_server_text} <a href="${config.image}"><code>${config.image.replace('https://', '')}</code></a>. ${link(config.hosting, t.open_hosting)}</p>
-  <p>${link(config.documentation, t.open_documentation)}</p>
+  <p>${t.open_text}</p>
+  <ul class="links">
+    ${[['releases', t.open_releases], ['hosting', t.open_hosting], ['source', t.open_source], ['documentation', t.open_documentation]].map(([to, text]) => `<li>${link(config[to], text)}</li>`).join('\n    ')}
+  </ul>
 </section>
 </div>
+
+</main>
+`);
+}
+
+/** The page of the features: groups of short entries. A limit stands right below the entry it belongs to. */
+export function features({ language, t, config, asset, size }) {
+  const paper = (name, alt, caption) => `<figure class="paper"><img src="${asset(`${name}-${language}.webp`)}" ${size(`${name}-${language}.webp`)} alt="${alt}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
+  const pictures = {
+    view: () => `<figure>${model(asset, size, 'campus', t.campus_alt, lazy)}<figcaption>${t.campus_caption}</figcaption></figure>`,
+    find: () => paper('board', t.board_alt, t.board_caption),
+    energy: () => `<figure>${phone(asset, size, 'roof', model(asset, size, 'roof', t.roof_alt, lazy))}<figcaption>${t.roof_caption}</figcaption></figure>`,
+    draw: () => paper('plan', t.plan_alt, t.plan_caption),
+  };
+  const target = (to) => ({ examples: '/examples', planning: `${TERMS[language]}#planning` })[to] ?? config[to] ?? (() => { throw new Error(`a feature links to ${to}`); })();
+  const entry = ({ name, text, limit, link: to }) => `<li><h3>${name}</h3><p>${text}</p>${limit ? `<p class="limit">${limit}</p>` : ''}${to ? `<p>${link(target(to[0]), to[1])}</p>` : ''}</li>`;
+  return frame({ language, t, config, asset, paths: FEATURES, title: t.features_title, description: t.features_description }, `<main id="main">
+
+<div class="start">
+  <h1>${t.features_headline}</h1>
+  <p class="lead">${t.features_intro}</p>
+  <nav class="topics" aria-label="${t.features_contents}">
+    ${t.features.map(({ id, title }) => link(`#${id}`, title)).join('\n    ')}
+  </nav>
+</div>
+${t.features.map(({ id, title, items }) => `
+<section class="group" aria-labelledby="${id}">
+  <div class="side"><h2 id="${id}">${title}</h2>${pictures[id]?.() ?? ''}</div>
+  <ul class="entries">
+    ${items.map(entry).join('\n    ')}
+  </ul>
+</section>
+`).join('')}
+<p class="actions end"><a class="btn primary" href="/sign-in">${t.start}</a> <a class="btn" href="/examples">${t.look}</a></p>
 
 </main>
 `);

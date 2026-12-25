@@ -1,8 +1,8 @@
 # Nosquare website
 
-The website of [Nosquare](https://github.com/layer87-labs/nosquare), a tool that computes a 3D model and scaled drawings from the measurements of a house. This repository holds the start page, the privacy notice and the terms of use, in German and English. The program itself, its documentation and its issues are in the other one.
+The website of [Nosquare](https://github.com/layer87-labs/nosquare), a tool that computes a 3D model and scaled drawings from the measurements of a house. This repository holds the start page, the page of the features, `llms.txt`, the privacy notice and the terms of use, in German and English. The program itself, its documentation and its issues are in the other one.
 
-The site is static: no JavaScript, no cookies, no request to another host.
+The site is static: no JavaScript that runs, no cookies, no request to another host.
 
 ## Build
 
@@ -39,10 +39,11 @@ The site is made to share a host name with the Nosquare server. Route exactly th
 |---|---|
 | `/`, `/en/` | the start page |
 | `/en` | leads to `/en/` |
+| `/funktionen`, `/en/features` | what it can do |
 | `/datenschutz`, `/en/privacy` | privacy notice |
 | `/nutzungsbedingungen`, `/en/terms` | terms of use |
 | `/site/*` | pictures and style sheet, names with a hash, cached for a year |
-| `/robots.txt`, `/sitemap.xml`, `/favicon.ico` | the server has none of them |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/favicon.ico` | the server has none of them |
 
 The page links to `/sign-in` and `/examples` of the server. It says that everybody can sign up, so the server has to run with open registration. Because site and server have the same origin, a script on this page could act for people who are signed in there. That is why there is none, and the content security policy forbids it.
 
@@ -50,9 +51,10 @@ The container runs as user 65532 on port 8080 and writes only to `/tmp`. `/healt
 
 ## Changing it
 
-- **Texts:** `src/de.json` and `src/en.json`, same keys. Say only what is true today. `ai_rules` and `step_1_text` say what works in the web app without an AI; change them when a version adds something.
+- **Texts:** `src/de.json` and `src/en.json`, same keys. Say only what is true today. `features` is the list on the page of the features, in groups; `limit` stands below the entry where somebody could act on it, `link` leads to one of the links in `config.json`, to `examples` or to `planning` in the terms. `ai_rules` says what works in the web app without an AI; change it when a version adds something.
+- **Search engines and language models:** `src/machines.mjs` makes the structured data and `llms.txt` from the same texts. The structured data is a block of data that no browser runs, so the content security policy stays as it is.
 - **Privacy notice and terms:** `src/legal/`, as HTML. The German text is binding, the English one has the same sections. They describe the instance at nosquare.layer87.de; change them together with whatever changes there. If you run your own, write your own.
-- **Pictures:** all of them show invented buildings among the examples of Nosquare: a terraced house, a detached one and an office. `scripts/pictures.mjs` takes them again, `scripts/planning.mjs` those of the planning page, the solar panels and the furnished room; how is written at their tops. It needs `npm ci`. Never use a real house.
+- **Pictures:** all of them show invented buildings among the examples of Nosquare: a terraced house, a detached one and an office. `scripts/pictures.mjs` takes them again, `scripts/planning.mjs` those of the planning page and the furnished room; how is written at their tops. It needs `npm ci`. Never use a real house.
 - **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes every page in both languages, light and dark, phone and desktop.
 
 ## Licence

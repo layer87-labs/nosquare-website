@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test';
 
 const [address, out] = process.argv.slice(2);
 const browser = await chromium.launch();
-for (const [name, path] of [['de', '/'], ['en', '/en/'], ['privacy-de', '/datenschutz'], ['privacy-en', '/en/privacy'], ['terms-de', '/nutzungsbedingungen'], ['terms-en', '/en/terms']])
+for (const [name, path] of [['de', '/'], ['en', '/en/'], ['features-de', '/funktionen'], ['features-en', '/en/features'], ['privacy-de', '/datenschutz'], ['privacy-en', '/en/privacy'], ['terms-de', '/nutzungsbedingungen'], ['terms-en', '/en/terms']])
   for (const colorScheme of ['light', 'dark'])
     for (const width of [390, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme, javaScriptEnabled: true });
