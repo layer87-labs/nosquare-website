@@ -54,6 +54,7 @@
   "garden_caption": "See-through: pipes and cables in the house, in the garden irrigation, a cistern and the cable to the gate",
   "draw": "Make drawings",
   "draw_text": "Floor plans, sections and elevations with dimension chains, as PDF or DXF. Crooked walls are crooked on paper too. There are also plans for pipes and cables, and a table of the parts.",
+  "draw_shutters": "You enter shutters and blinds for each window. The list to print shows what has been measured and what is missing. Have it measured again before you order, these are not order sizes.",
   "plan_alt": "Floor plan of the ground floor with dimension chains, room names and areas. The outline is visibly crooked.",
   "plan_caption": "Floor plan, ground floor, drawn at 1:50",
   "planning": "Plan before you build",

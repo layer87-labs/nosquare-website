@@ -138,7 +138,7 @@ export function page({ language, t, config, asset, size }) {
 
   <div class="row drawings">
     <figure class="paper plan">${paper('plan', t.plan_alt)}<figcaption>${t.plan_caption}</figcaption></figure>
-    <div class="words"><h3>${t.draw}</h3><p>${t.draw_text}</p></div>
+    <div class="words"><h3>${t.draw}</h3><p>${t.draw_text}</p><p>${t.draw_shutters}</p></div>
     <div class="planning"><h3>${t.planning}</h3><p>${t.planning_text}</p><p>${t.planning_near}</p>
       <p class="hint">${t.planning_hint}</p>
       <figure class="scene">${planning(asset, size, language, t.planning_alt)}<figcaption>${t.planning_caption}</figcaption></figure>

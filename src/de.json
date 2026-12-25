@@ -54,6 +54,7 @@
   "garden_caption": "Durchsichtig: Rohre und Kabel im Haus, im Garten Bewässerung, Zisterne und das Kabel zum Hoftor",
   "draw": "Zeichnungen ausgeben",
   "draw_text": "Grundrisse, Schnitte und Ansichten mit Maßketten, als PDF oder DXF. Schiefe Wände sind auch auf dem Papier schief. Dazu gibt es Pläne für Leitungen und eine Tabelle der Bauteile.",
+  "draw_shutters": "Rollläden und Jalousien trägst du für jedes Fenster ein. Die Liste zum Ausdrucken zeigt, was gemessen ist und was noch fehlt. Lass vor der Bestellung nachmessen, es sind keine Bestellmaße.",
   "plan_alt": "Grundriss des Erdgeschosses mit Maßketten, Raumnamen und Flächen. Der Umriss ist sichtbar schief.",
   "plan_caption": "Grundriss Erdgeschoss, gezeichnet im Maßstab 1:50",
   "planning": "Planen, bevor gebaut wird",
