@@ -15,8 +15,8 @@
   "intro": "Miss ein Zimmer oder das ganze Haus, mit Laser oder Zollstock. Nosquare rechnet daraus das Modell, auch wenn keine Ecke rechtwinklig ist. Trag ein, wo Leitungen liegen, dann findest du sie später wieder.",
   "look": "Beispielhaus ansehen",
   "start_hint": "Eine E-Mail-Adresse genügt. Das Beispiel geht ohne Konto.",
-  "house_alt": "3D-Modell eines alten Reihenhauses, der Länge nach aufgeschnitten: drei Geschosse, Treppen, Dachraum und Schornstein.",
-  "house_caption": "Altes Reihenhaus, aufgeschnitten. Alle Häuser auf dieser Seite sind erfunden.",
+  "house_alt": "3D-Modell eines Einfamilienhauses, aufgeschnitten: Solarmodule rund um ein Dachfenster, eingerichtete Zimmer, Bad und Hauswirtschaftsraum mit Rohren, Warmwasserspeicher und Stromverteiler.",
+  "house_caption": "Einfamilienhaus, aufgeschnitten. Blau und Rot gehören zum Wasser, Lila und Pink zum Strom. Alle Häuser auf dieser Seite sind erfunden.",
 
   "check": "Du misst, Nosquare rechnet",
   "check_text": "Für jeden Raum gibt es ein Messblatt mit nummerierten Ecken. Du trägst die Längen ein. Passt eine nicht zu den anderen, erfährst du es:",
@@ -30,7 +30,7 @@
   "garden_caption": "Wände und Boden durchsichtig: Leitungen im Haus und im Garten",
   "planning": "Planen, bevor du bohrst",
   "planning_text": "Neue Leitungen zeichnest du in den Grundriss. Kommt eine etwas anderem zu nahe, sagt Nosquare es dir:",
-  "planning_hint": "Geschirrspüler kommt bis auf 50 mm an eine Leitung (Rohr) heran.",
+  "planning_hint": "Geschirrspüler kommt bis auf 30 mm an eine Leitung (Rohr) heran.",
   "planning_alt": "Grundriss im Planungsmodus: Ein geplantes Kabel läuft gestrichelt an zwei Küchenwänden entlang zu einer neuen Steckdose. Ein roter Kreis markiert die Stelle nahe am Rohr.",
   "planning_caption": "Gestrichelt: das geplante Kabel. Der Kreis zeigt, wo es eng wird.",
   "planning_limit": "Eingetragen ist nur, was jemand gesehen hat. Such vor dem Bohren trotzdem mit einem Ortungsgerät. Nosquare übernimmt keine Gewähr für Maße und ersetzt keine Fachplanung.",
@@ -108,14 +108,14 @@
       { "name": "Ladesäule am Stellplatz", "text": "Du planst sie mit dem Kabel, das vom Verteiler dorthin führt.", "limit": "Querschnitt und Absicherung legt eine Elektrofachkraft fest." },
       { "name": "WLAN und Thread", "text": "Eine Karte für jedes Geschoss zeigt, wie weit der Funk wahrscheinlich reicht.", "limit": "Das ist eine Schätzung. Wo Werte fehlen, bleibt die Karte offen. Miss vor Ort nach, bevor du etwas kaufst." },
       { "name": "Möbel ausprobieren", "text": "Deine KI stellt sie probeweise ins Zimmer und sagt dir, was im Weg steht. Gespeichert wird dabei nichts.", "limit": "Miss nach, bevor du etwas bestellst." },
-      { "name": "Rollläden und Jalousien", "text": "Eine Liste aller Fenster zeigt, welche Maße noch fehlen.", "limit": "Das sind keine Bestellmaße. Lass vor der Bestellung nachmessen." }
+      { "name": "Rollläden und Jalousien", "text": "Eine Liste aller Fenster zeigt, welche Maße noch fehlen. Weißt du, welcher Motor und welches Kabel verbaut sind, trägst du das mit ein.", "limit": "Das sind keine Bestellmaße. Lass vor der Bestellung nachmessen. Ob Motor und Kabel zusammenpassen, prüft Nosquare nicht." }
     ] },
     { "id": "outside", "title": "Garten und Dach", "items": [
       { "name": "Grundstück", "text": "Du misst es mit dem Maßband von den Hausecken aus." },
       { "name": "Kabel und Bewässerung", "text": "Sie bekommen eine Tiefe. Hat niemand sie gemessen, bleibt sie unbekannt." },
       { "name": "Was liegt hier?", "text": "Tipp am Handy auf die Stelle, und du siehst, was in der Nähe eingetragen ist und wie tief.", "limit": "Was niemand eingetragen hat, kann trotzdem dort liegen. Neben einer Mauer oder Böschung ist oft unbekannt, wie tief eine Leitung liegt. Frag vor dem Graben auch bei den Netzbetreibern nach." },
       { "name": "Hang, Mauern und Böschungen", "text": "Du trägst ein, wie hoch der Boden an den Hausecken und im Garten liegt.", "limit": "Ob eine Mauer hält und wohin Wasser läuft, prüft Nosquare nicht. Frag dafür eine Fachperson." },
-      { "name": "Dach", "text": "Ein Sattel- oder Pultdach auf einem viereckigen Haus trägst du im Browser ein, andere Dächer und Gauben deine KI." },
+      { "name": "Dach", "text": "Ein Sattel-, Pult- oder Flachdach auf einem viereckigen Haus trägst du im Browser ein, andere Dächer, Gauben und Dachfenster deine KI." },
       { "name": "Schichten im Dach", "text": "Sind die Dicken bekannt, siehst du vor dem Umbau, wie dick das Dach und wie hoch die Räume werden.", "limit": "Wärme, Feuchte und Tragfähigkeit muss eine Fachperson prüfen." }
     ] },
     { "id": "energy", "title": "Sonne und Wärme", "items": [
