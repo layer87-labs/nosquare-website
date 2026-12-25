@@ -79,7 +79,7 @@
   "solar_caption": "The same side of the roof, seen straight on",
   "heat": "Where heat gets out",
   "heat_text": "You say which rooms are cold, what is behind the walls and how warm it is. Nosquare estimates how much heat goes through walls, windows, roof and floors on a cold day. The largest loss comes first. If you do not know a U-value, you choose a typical one by construction and year, from German figures. You can also try what insulation or new windows would change.",
-  "heat_limit": "This is a rough estimate, the way Nosquare computes it at present. Air, thermal bridges and the sun are not in it. It is no energy certificate and says nothing about costs. Have it checked by a professional before you act on it.",
+  "heat_limit": "This is a rough estimate, the way Nosquare computes it at present. Ventilation, thermal bridges and the sun are not in it. It is no energy certificate and says nothing about costs. Have it checked by a professional before you act on it.",
   "ai": "Work with an AI",
   "ai_text": "You can connect Claude or another AI program that speaks MCP. It enters the values you tell it, reads a filled-in sheet from a photo and asks for the measurement that helps most. The computing happens in Nosquare, not in the AI.",
   "ai_rules": "You choose which buildings the AI sees and whether it may change anything. Every change is a version of its own that you can undo. What the AI reads goes to its provider. Measuring, looking and drawing also work without an AI.",
