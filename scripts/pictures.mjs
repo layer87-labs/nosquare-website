@@ -61,7 +61,31 @@ function firstHouse() {
     [/("e-window-bath", "param": "offset", "value": )\d+/, '$1600']); // away from the cut
   // The view marks shut-off valves through walls. Those inside walls become plain joints here.
   for (const file of ['cold-water', 'hot-water'])
-    change(`model/systems/${file}.yaml`, [/(id: "n-(?:(?:hot|cold)-water-valve-[a-z-]+|tank-valve)"[^]*?type: )"plumb:(?:shut_off|angle)_valve"/g, '$1"plumb:junction"']);
+    change(`model/systems/${file}.yaml`, [/(id: "n-(?:(?:hot|cold)-(?:water-valve-[a-z-]+|riser-valve)|tank-valve)"[^]*?type: )"plumb:(?:shut_off|angle)_valve"/g, '$1"plumb:junction"']);
+  // The cut would go through the washbasin of the bathroom, and through the toilet and the shower below. The basin hangs on the
+  // far wall here, the others stand clear of the cut, all with the ends of their pipes. Of the shower upstairs one would see
+  // a strip behind the wall, so it is smaller and stands in the corner.
+  const onFarWall = (...ids) => ids.map((id) => [new RegExp(`(id: "${id}"[^]*?edge: )\\["p-bath-1", "p-bath-2"\\](\\}, anchor: )"p-bath-2"`), '$1["p-bath-5", "p-bath-6"]$2"p-bath-5"']);
+  change('model/systems/cold-water.yaml', ...onFarWall('n-basin-bath', 'n-cold-water-valve-basin-bath', 'p-cold-water-19-3'),
+    [/(id: "n-shower-bath"[^]*?anchor: "p-bath-1"\})/, '$1\n    props: {core.size: [800, 800, 40]}']);
+  change('model/systems/hot-water.yaml', ...onFarWall('n-hot-water-valve-basin-bath', 'p-hot-water-10-3'));
+  change('model/systems/waste-water.yaml', ...onFarWall('p-waste-water-9-1'));
+  // Hot water pipes that end 6 cm beside what they lead to would run at a slant into the wall. Here they are straight.
+  const along = {
+    'p-hot-water-1-1': 1500, 'p-hot-water-1-3': 1600, 'p-hot-water-4-1': 1600, 'p-hot-water-6-1': 1600, 'p-hot-water-8-1': 1600,
+    'p-hot-water-4-3': 1620, 'p-hot-water-8-3': 1620, 'p-hot-water-14-3': 1625,
+    'n-hot-riser-valve': 1600, 'p-hot-water-3-1': 1600, 'n-cold-riser-valve': 1100, 'p-cold-water-6-1': 1100,
+    'n-basin-bath': 1000, 'p-waste-water-9-1': 1000, 'n-cold-water-valve-basin-bath': 925, 'p-cold-water-19-3': 925,
+    'n-hot-water-valve-basin-bath': 1075, 'p-hot-water-10-3': 1075,
+    'n-shower-bath': 400, 'p-waste-water-10-1': 400, 'n-cold-water-valve-shower-bath': 475, 'p-cold-water-21-3': 475,
+    'n-hot-water-valve-shower-bath': 325, 'p-hot-water-12-3': 325,
+    'n-wc-shower': 940, 'p-waste-water-3-1': 940, 'n-cold-water-valve-wc-shower': 940, 'p-cold-water-7-3': 940,
+    'n-shower-ground': 1200, 'p-waste-water-5-1': 1200, 'n-cold-water-valve-shower-ground': 1275, 'p-cold-water-11-3': 1275,
+    'n-hot-water-valve-shower-ground': 1125, 'p-hot-water-6-3': 1125,
+  };
+  change('observations/plan.jsonl', ...Object.entries(along).map(([id, value]) =>
+    [new RegExp(`("target": "${id}", "along": )\\d+(, "height": -?\\d+, "depth": )-?\\d+`), `$1${value}$20`]),
+    [/("at": "p-ridge-purlin-2", "value": \[)10980/, '$19640']); // just behind the cut, which then shows wood and no grey patch
   // Beams inside walls and ceilings have a cut face in the same place as the wall.
   change('model/elements/structure.yaml', [/ {2}- id: "e-(?:wall-plate-south|wall-plate-north|ring-beam)"\n(?: {4}.*\n)*/g, ''], [/ {2}- \{id: "p-(?:wall-plate|ring-beam).*\n/g, '']);
   for (const file of readdirSync(join(house, 'observations'))) {

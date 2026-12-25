@@ -16,7 +16,7 @@
   "look": "Look at an example house",
   "start_hint": "An e-mail address is enough. The example needs no account.",
   "house_alt": "3D model of a detached house, cut open: solar panels around a roof window, furnished rooms, a bathroom, and a utility room with pipes, hot water tank and distribution board.",
-  "house_caption": "Detached house, cut open. Blue and red belong to the water, purple to the electricity. All houses on this page are invented.",
+  "house_caption": "Detached house, cut open. Blue and red belong to the water, purple and pink to the electricity. All houses on this page are invented.",
 
   "check": "You measure, Nosquare computes",
   "check_text": "Every room gets a measuring sheet with numbered corners. You fill in the lengths. If one does not fit the others, you find out:",
