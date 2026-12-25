@@ -50,7 +50,7 @@ The container runs as user 65532 on port 8080 and writes only to `/tmp`. `/healt
 
 ## Changing it
 
-- **Texts:** `src/de.json` and `src/en.json`, same keys. Say only what is true today. `status_browser` and `step_1_text` say what the web app can do; change them when a version adds something.
+- **Texts:** `src/de.json` and `src/en.json`, same keys. Say only what is true today. `ai_rules` and `step_1_text` say what works in the web app without an AI; change them when a version adds something.
 - **Privacy notice and terms:** `src/legal/`, as HTML. The German text is binding, the English one has the same sections. They describe the instance at nosquare.layer87.de; change them together with whatever changes there. If you run your own, write your own.
 - **Pictures:** all of them show invented buildings among the examples of Nosquare: a terraced house, a detached one and an office. `scripts/pictures.mjs` takes them again, `scripts/planning.mjs` those of the planning page, the solar panels and the furnished room; how is written at their tops. It needs `npm ci`. Never use a real house.
 - **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes every page in both languages, light and dark, phone and desktop.
