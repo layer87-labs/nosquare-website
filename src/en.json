@@ -60,6 +60,7 @@
   "plan_caption": "Floor plan, ground floor, drawn at 1:50",
   "planning": "Plan before you build",
   "planning_text": "You draw new lines and devices into the floor plan of the measured house. What is planned stays apart from what exists and gets a material list of its own. Your AI can enter it for you too.",
+  "planning_radio": "You can also see for each storey how far WLAN and Thread probably reach. For that you enter the power of the router from its data sheet and measure the signal in a few rooms. The result is an estimate. Measure on site before you buy anything because of it.",
   "planning_near": "When a planned line comes too close to something else, Nosquare tells you:",
   "planning_hint": "Dishwasher comes within 50 mm of a line (Pipe).",
   "planning_alt": "Floor plan in planning mode: a planned cable runs as a dashed line along two kitchen walls to a new socket. A red circle marks the place close to the pipe.",

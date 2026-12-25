@@ -142,6 +142,7 @@ export function page({ language, t, config, asset, size }) {
     <div class="planning"><h3>${t.planning}</h3><p>${t.planning_text}</p><p>${t.planning_near}</p>
       <p class="hint">${t.planning_hint}</p>
       <figure class="scene">${planning(asset, size, language, t.planning_alt)}<figcaption>${t.planning_caption}</figcaption></figure>
+      <p>${t.planning_radio}</p>
       <p>${t.planning_limit} ${link(`${TERMS[language]}#planning`, t.planning_terms)}</p></div>
   </div>
 

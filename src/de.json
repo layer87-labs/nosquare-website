@@ -60,6 +60,7 @@
   "plan_caption": "Grundriss Erdgeschoss, gezeichnet im Maßstab 1:50",
   "planning": "Planen, bevor gebaut wird",
   "planning_text": "Neue Leitungen und Geräte zeichnest du in den Grundriss des gemessenen Hauses. Geplantes bleibt vom Bestand getrennt und bekommt eine eigene Materialliste. Auch deine KI kann das für dich eintragen.",
+  "planning_radio": "Auch wie weit WLAN und Thread wahrscheinlich reichen, siehst du je Geschoss. Dafür trägst du die Leistung des Routers aus dem Datenblatt ein und misst in ein paar Räumen das Signal. Das Ergebnis ist eine Schätzung. Miss vor Ort nach, bevor du danach kaufst.",
   "planning_near": "Kommt eine geplante Leitung etwas anderem zu nahe, sagt Nosquare es dir:",
   "planning_hint": "Geschirrspüler kommt bis auf 50 mm an eine Leitung (Rohr) heran.",
   "planning_alt": "Grundriss im Planungsmodus: Ein geplantes Kabel läuft gestrichelt an zwei Küchenwänden entlang zu einer neuen Steckdose. Ein roter Kreis markiert die Stelle nahe am Rohr.",
