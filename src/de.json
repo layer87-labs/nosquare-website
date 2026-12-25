@@ -15,8 +15,8 @@
   "intro": "Miss ein Zimmer oder das ganze Haus, mit Laser oder Zollstock. Nosquare rechnet daraus das Modell, auch wenn keine Ecke rechtwinklig ist. Trag ein, wo Leitungen liegen, dann findest du sie später wieder.",
   "look": "Beispielhaus ansehen",
   "start_hint": "Eine E-Mail-Adresse genügt. Das Beispiel geht ohne Konto.",
-  "house_alt": "3D-Modell eines alten Reihenhauses, der Länge nach aufgeschnitten: drei Geschosse, Treppen, Dachraum und Schornstein.",
-  "house_caption": "Altes Reihenhaus, aufgeschnitten. Alle Häuser auf dieser Seite sind erfunden.",
+  "house_alt": "3D-Modell eines Einfamilienhauses, aufgeschnitten: Solarmodule rund um ein Dachfenster, eingerichtete Zimmer, Bad und Hauswirtschaftsraum mit Rohren, Warmwasserspeicher und Stromverteiler.",
+  "house_caption": "Einfamilienhaus, aufgeschnitten. Blau und Rot gehören zum Wasser, Lila zum Strom. Alle Häuser auf dieser Seite sind erfunden.",
 
   "check": "Du misst, Nosquare rechnet",
   "check_text": "Für jeden Raum gibt es ein Messblatt mit nummerierten Ecken. Du trägst die Längen ein. Passt eine nicht zu den anderen, erfährst du es:",
