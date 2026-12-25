@@ -45,7 +45,7 @@ The site is made to share a host name with the Nosquare server. Route exactly th
 | `/site/*` | pictures and style sheet, names with a hash, cached for a year |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/favicon.ico` | the server has none of them |
 
-The page links to `/sign-in` and `/examples` of the server. It says that everybody can sign up, so the server has to run with open registration. Because site and server have the same origin, a script on this page could act for people who are signed in there. That is why there is none, and the content security policy forbids it.
+The page links to `/sign-in` and `/examples` of the server. It says that everybody can sign up, so the server has to run with open registration. What it describes needs Nosquare 0.13.0 or newer. Because site and server have the same origin, a script on this page could act for people who are signed in there. That is why there is none, and the content security policy forbids it.
 
 The container runs as user 65532 on port 8080 and writes only to `/tmp`. `/healthz` answers health checks.
 

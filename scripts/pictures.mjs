@@ -70,10 +70,9 @@ function firstHouse() {
     [/(id: "n-shower-bath"[^]*?anchor: "p-bath-1"\})/, '$1\n    props: {core.size: [800, 800, 40]}']);
   change('model/systems/hot-water.yaml', ...onFarWall('n-hot-water-valve-basin-bath', 'p-hot-water-10-3'));
   change('model/systems/waste-water.yaml', ...onFarWall('p-waste-water-9-1'));
-  // Hot water pipes that end 6 cm beside what they lead to would run at a slant into the wall. Here they are straight.
+  // The hot water pipes below the manifold run in the wall and would come out of it at a slant. Here they are straight.
   const along = {
-    'p-hot-water-1-1': 1500, 'p-hot-water-1-3': 1600, 'p-hot-water-4-1': 1600, 'p-hot-water-6-1': 1600, 'p-hot-water-8-1': 1600,
-    'p-hot-water-4-3': 1620, 'p-hot-water-8-3': 1620, 'p-hot-water-14-3': 1625,
+    'p-hot-water-1-3': 1600, 'p-hot-water-4-1': 1600, 'p-hot-water-6-1': 1600, 'p-hot-water-8-1': 1600,
     'n-hot-riser-valve': 1600, 'p-hot-water-3-1': 1600, 'n-cold-riser-valve': 1100, 'p-cold-water-6-1': 1100,
     'n-basin-bath': 1000, 'p-waste-water-9-1': 1000, 'n-cold-water-valve-basin-bath': 925, 'p-cold-water-19-3': 925,
     'n-hot-water-valve-basin-bath': 1075, 'p-hot-water-10-3': 1075,
