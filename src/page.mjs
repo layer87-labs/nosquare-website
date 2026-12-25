@@ -104,15 +104,6 @@ export function page({ language, t, config, asset, size }) {
 <section aria-labelledby="does">
   <h2 id="does">${t.does}</h2>
 
-  <div class="row sheet">
-    <figure class="paper"><picture><source srcset="${asset(`sheet-narrow-${language}.webp`)}" ${size(`sheet-narrow-${language}.webp`)} media="(max-width: 620px)">${paper('sheet', t.sheet_alt)}</picture><figcaption>${t.sheet_caption}</figcaption></figure>
-    <div class="pair">
-      <div><h3>${t.measure}</h3><p>${t.measure_text}</p>
-        <h3 class="next">${t.plans}</h3><p>${t.plans_text}</p><p>${t.plans_open}</p><p>${t.plans_private}</p></div>
-      <div><h3>${t.check}</h3><p>${t.check_text}</p><p class="found">${t.check_quote}</p><p>${t.check_after}</p></div>
-    </div>
-  </div>
-
   <div class="row two">
     <div class="words"><h3>${t.room}</h3><p>${t.room_text}</p><p>${t.room_store}</p><p>${t.room_limit}</p></div>
     <figure class="talk">
@@ -121,7 +112,17 @@ export function page({ language, t, config, asset, size }) {
       </dl>
       <figcaption>${t.ai_caption}</figcaption>
     </figure>
-    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules}</p><p>${t.ai_chat} ${link(config.why, t.ai_why)}</p></div>
+    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules} ${link(config.why, t.ai_why)}</p></div>
+  </div>
+
+  <div class="row sheet">
+    <figure class="paper"><picture><source srcset="${asset(`sheet-narrow-${language}.webp`)}" ${size(`sheet-narrow-${language}.webp`)} media="(max-width: 620px)">${paper('sheet', t.sheet_alt)}</picture><figcaption>${t.sheet_caption}</figcaption></figure>
+    <div class="pair">
+      <div><h3>${t.measure}</h3><p>${t.measure_text}</p>
+        <h3 class="next">${t.plans}</h3><p>${t.plans_text}</p>
+        <p>${t.plans_private}</p></div>
+      <div><h3>${t.check}</h3><p>${t.check_text}</p><p class="found">${t.check_quote}</p><p>${t.check_after}</p></div>
+    </div>
   </div>
 
   <div class="row grounds">
@@ -132,7 +133,8 @@ export function page({ language, t, config, asset, size }) {
   <div class="row outside">
     <div class="words"><h3>${t.board}</h3><p>${t.board_text}</p><p>${t.board_print}</p><p>${t.board_limit}</p></div>
     <figure class="paper">${paper('board', t.board_alt)}<figcaption>${t.board_caption}</figcaption></figure>
-    <div><h3>${t.garden}</h3><p>${t.garden_text}</p><p>${t.garden_slope}</p><p>${t.garden_dig}</p>
+    <div><h3>${t.garden}</h3><p>${t.garden_text}</p>
+      <p>${t.garden_dig}</p>
       <figure class="scene">${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure></div>
   </div>
 
@@ -142,12 +144,11 @@ export function page({ language, t, config, asset, size }) {
     <div class="planning"><h3>${t.planning}</h3><p>${t.planning_text}</p><p>${t.planning_near}</p>
       <p class="hint">${t.planning_hint}</p>
       <figure class="scene">${planning(asset, size, language, t.planning_alt)}<figcaption>${t.planning_caption}</figcaption></figure>
-      <p>${t.planning_radio}</p>
       <p>${t.planning_limit} ${link(`${TERMS[language]}#planning`, t.planning_terms)}</p></div>
   </div>
 
   <div class="row solar">
-    <div class="words"><h3>${t.solar}</h3><p>${t.solar_roof}</p><p>${t.solar_text}</p><p>${t.solar_layers}</p></div>
+    <div class="words"><h3>${t.solar}</h3><p>${t.solar_roof}</p><p>${t.solar_text}</p></div>
     <div class="roof"><figure>${phone(asset, size, 'roof', model(asset, size, 'roof', t.solar_roof_alt, lazy))}<figcaption>${t.solar_roof_caption}</figcaption></figure>
       <p>${t.solar_shade}</p><p>${t.solar_limit}</p></div>
     <figure class="scene">${model(asset, size, `solar-${language}`, t.solar_alt, lazy)}<figcaption>${t.solar_caption}</figcaption></figure>
