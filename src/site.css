@@ -2,7 +2,7 @@
 :root {
   color-scheme: light dark;
   --bg: #f7f7f8; --bg-end: #ececef; --card: #fff; --fg: #18181b; --muted: #62626b; --border: #dcdce1; --border-strong: #b4b4bd;
-  --hover: #f1f1f3; --active: #18181b; --on-active: #fafafa; --accent: #2563eb; --bad: #b91c1c; --bad-bg: #fee2e2; --paper: 1;
+  --hover: #f1f1f3; --active: #18181b; --on-active: #fafafa; --accent: #1d4ed8; --bad: #b91c1c; --bad-bg: #fee2e2; --paper: 1;
 }
 @media (prefers-color-scheme: dark) {
   :root {
