@@ -132,7 +132,7 @@ export function page({ language, t, config, asset, size }) {
   <div class="row outside">
     <div class="words"><h3>${t.board}</h3><p>${t.board_text}</p><p>${t.board_print}</p><p>${t.board_limit}</p></div>
     <figure class="paper">${paper('board', t.board_alt)}<figcaption>${t.board_caption}</figcaption></figure>
-    <div><h3>${t.garden}</h3><p>${t.garden_text}</p><p>${t.garden_dig}</p>
+    <div><h3>${t.garden}</h3><p>${t.garden_text}</p><p>${t.garden_slope}</p><p>${t.garden_dig}</p>
       <figure class="scene">${model(asset, size, 'garden', t.garden_alt, lazy)}<figcaption>${t.garden_caption}</figcaption></figure></div>
   </div>
 

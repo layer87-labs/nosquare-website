@@ -50,6 +50,7 @@
   "board_caption": "Door sheet for the distribution board of a detached house",
   "garden": "Garden and driveway",
   "garden_text": "You measure the plot from the corners of the house. Irrigation and cables, for example to the gate, go in with their depth. A depth nobody measured stays unknown. You can look at the house alone or with its plot.",
+  "garden_slope": "On a slope you enter how high the ground is at the corners of the house, and garden walls and banks. Nosquare does not check whether they hold or where the water runs.",
   "garden_dig": "What lies here, before you dig? Tap the spot in the plan on your phone and you see what is recorded nearby, how far away and how deep. Something nobody recorded may still be there.",
   "garden_alt": "Detached house with a garden, walls and ground are see-through: pipes and cables in the house, irrigation under the lawn, a cistern and a cable trench to the gate.",
   "garden_caption": "See-through: pipes and cables in the house, in the garden irrigation, a cistern and the cable to the gate",
