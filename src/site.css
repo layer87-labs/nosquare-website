@@ -37,6 +37,7 @@ figcaption { margin-top: 12px; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: inherit; text-decoration: none; letter-spacing: -.01em; }
 .bar nav { display: flex; align-items: center; gap: 2px; }
 .bar nav a:not(.btn) { font-size: 14px; color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 7px; white-space: nowrap; }
+.bar nav a[aria-current] { color: var(--fg); }
 .bar nav a:not(.btn):hover { background: var(--hover); color: var(--fg); }
 .bar .btn { margin-left: 8px; }
 .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none; white-space: nowrap; background: var(--card); border: 1px solid var(--border-strong); border-radius: 8px; }
@@ -53,35 +54,17 @@ main > .first { border: 0; padding: 48px 0 64px; display: grid; grid-template-co
 .lead { font-size: 18px; margin-top: 20px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
-.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 12px 64px; align-items: baseline; }
-main > .why { padding: 44px 0; }
-.why p { font-size: 18px; }
-
-/* What it does: pictures large, text beside them */
-.row { display: grid; gap: 28px 56px; margin-top: 88px; }
-h2 + .row { margin-top: 36px; }
+/* The start page: four blocks, words and picture change sides */
+main > .blocks { padding: 72px 0; border-top: 1px solid var(--border-strong); display: grid; gap: 104px; }
+.block { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 72px; align-items: center; }
+.block:nth-child(even) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.block:nth-child(even) .words { order: 1; }
+.block h2 { margin-bottom: 14px; }
+.more { font-size: 18px; max-width: none; }
 .paper img { width: 100%; background: #fff; border: 1px solid var(--border); filter: brightness(var(--paper)); }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; }
-.found { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--bad); background: var(--bad-bg); color: var(--bad); font-size: 15px; }
-.found + p { margin-top: 0; }
-/* The whole grounds are large, beside them the words and one part of them close up */
-.grounds, .solar { grid-template: auto 1fr / minmax(0, 38fr) minmax(0, 62fr); }
-.grounds .campus, .solar .roof { grid-area: 1 / 2 / 3; align-self: center; }
-.solar .roof { align-self: start; }
-.solar .roof figure { margin-bottom: 20px; }
 .scene img { width: 100%; border: 1px solid var(--border); border-radius: 12px; }
-.drawings { grid-template: auto 1fr / minmax(0, 38fr) minmax(0, 62fr); }
-.drawings .plan { grid-row: 1 / 3; }
-.planning figure { margin: 14px 0; }
-.hint { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--border-strong); background: var(--card); font-size: 15px; }
-/* The door sheet is tall: beside it the board and, below that, the garden */
-.outside { grid-template: auto 1fr / minmax(0, 46fr) minmax(0, 54fr); }
-.outside > .paper { grid-area: 1 / 1 / 3; }
-.outside > div { grid-column: 2; }
-.outside div figure { margin-top: 20px; }
-/* The conversation stands beside both texts, on a phone between them */
-.two { grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); }
-.two .talk { grid-area: 1 / 2 / 3; }
+.found, .hint { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--border-strong); background: var(--card); font-size: 15px; }
+.found { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
 .talk dl { display: grid; gap: 10px; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
 .talk dl > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
 .talk dt { font-size: 13px; line-height: 24px; color: var(--muted); }
@@ -93,8 +76,23 @@ h2 + .row { margin-top: 36px; }
 .steps h3::before { content: counter(step) '. '; color: var(--muted); }
 .last { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
 .last h2 { margin-bottom: 18px; }
-.last h3 { margin-top: 22px; }
-code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.links { list-style: none; margin-top: 16px; }
+.links li { padding: 4px 0; }
+
+/* The features: beside the name of a group and its picture the entries, a limit right below the entry it belongs to */
+.start { padding: 56px 0 48px; }
+.topics { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 24px; }
+.topics a { padding: 5px 0; }
+main > .group { padding: 56px 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 72px; }
+.group h2 { scroll-margin-top: 24px; }
+.group figure { margin-top: 24px; }
+.group .paper { max-width: 400px; }
+.entries { list-style: none; display: grid; gap: 22px; align-content: start; }
+.entries h3 { font-size: 17px; margin-bottom: 2px; }
+.entries p + p { margin-top: 6px; }
+.limit { padding-left: 12px; border-left: 3px solid var(--border-strong); font-size: 14px; line-height: 1.5; color: var(--muted); }
+.end .actions { margin-top: 0; }
+.end { padding: 40px 0 72px; border-top: 1px solid var(--border-strong); }
 .missing { padding-block: 12vh; }
 .missing p { margin-top: 16px; }
 
@@ -129,17 +127,12 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:
   .first img { max-height: 380px; }
   .lead { font-size: 17px; margin-top: 14px; }
   .actions { margin-top: 20px; }
-  .row { margin-top: 56px; }
-  .pair, .steps, .last { grid-template-columns: minmax(0, 1fr); }
-  .why, .outside, .two { grid-template: none / minmax(0, 1fr); }
-  main > .why { padding: 36px 0; }
-  .why p { font-size: 17px; }
-  .outside > .paper, .outside > div, .two .talk { grid-area: auto; }
-  .grounds, .solar { grid-template: none / minmax(0, 1fr); }
-  .grounds .campus, .solar .roof { grid-area: auto; }
-  .drawings { grid-template: none / minmax(0, 1fr); }
-  .drawings .plan { grid-row: auto; }
-  .drawings .words { order: -1; }
+  .steps, .last, .block, .block:nth-child(even), main > .group { grid-template-columns: minmax(0, 1fr); }
+  .block:nth-child(even) .words { order: 0; }
+  main > .blocks { padding: 48px 0; gap: 64px; }
+  .more { font-size: 17px; }
+  .start { padding: 32px 0; }
+  main > .group { padding: 40px 0; }
   .last { gap: 44px; }
   .legal { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 0 56px; }
   .legal .text { grid-column: 1; }
@@ -152,4 +145,3 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:
   .bar { padding: 8px 12px; }
   .bar .btn { margin-left: 4px; padding: 0 13px; }
 }
-.next { margin-top: 2rem; }
