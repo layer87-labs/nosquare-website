@@ -24,6 +24,7 @@
   "measure_text": "Every room gets a measuring sheet: a sketch with numbered corners and a field for each length. The thick frames mark what decides the shape of the room. You fill it in on screen or on paper, or tell the values to an AI.",
   "plans": "Start with plans you have",
   "plans_text": "You already have floor plans? Give them to your AI, as a photo or PDF. It makes a first draft from rooms, doors, windows and dimensions. What comes from a plan is marked as such, and you only measure again what is uncertain.",
+  "plans_open": "What it cannot read on the plan it is meant to ask you. If something stays open, the question is on your to-do list afterwards.",
   "plans_private": "You cannot upload the plan itself to Nosquare, on purpose: old plans often carry names, addresses and notes. The AI is meant to take over rooms and dimensions only.",
   "check": "Find contradictions",
   "check_text": "On this sheet, two digits of diagonal 2–4 are swapped: 534.1 instead of 543.1 cm. Nosquare compares every measurement with the others in the house and reports:",
