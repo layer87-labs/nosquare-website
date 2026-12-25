@@ -24,6 +24,7 @@
   "measure_text": "Für jeden Raum gibt es ein Messblatt: eine Skizze mit nummerierten Ecken und ein Feld für jede Länge. Du füllst es am Rechner oder auf Papier aus oder sagst die Werte einer KI.",
   "plans": "Mit alten Grundrissen anfangen",
   "plans_text": "Du hast schon Pläne? Gib sie deiner KI, als Foto oder PDF. Sie legt daraus einen ersten Entwurf an. Was aus einem Plan stammt, ist so gekennzeichnet, und du misst nur nach, was unsicher ist.",
+  "plans_open": "Was sie auf dem Plan nicht lesen kann, soll sie dich fragen. Bleibt etwas offen, steht es danach auf deiner To-do-Liste.",
   "plans_private": "Den Plan selbst kannst du bei Nosquare absichtlich nicht hochladen, weil auf alten Plänen oft Namen und Adressen stehen.",
   "check": "Widersprüche finden",
   "check_text": "Im Blatt steht bei der Diagonale 2–4 ein Zahlendreher: 534,1 statt 543,1 cm. Nosquare vergleicht jedes Maß mit den anderen im Haus und meldet:",

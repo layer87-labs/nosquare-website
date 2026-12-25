@@ -120,6 +120,7 @@ export function page({ language, t, config, asset, size }) {
     <div class="pair">
       <div><h3>${t.measure}</h3><p>${t.measure_text}</p>
         <h3 class="next">${t.plans}</h3><p>${t.plans_text}</p>
+        <p>${t.plans_open}</p>
         <p>${t.plans_private}</p></div>
       <div><h3>${t.check}</h3><p>${t.check_text}</p><p class="found">${t.check_quote}</p><p>${t.check_after}</p></div>
     </div>
