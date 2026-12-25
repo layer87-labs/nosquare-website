@@ -52,7 +52,7 @@
   "garden_text": "You measure the plot from the corners of the house. Irrigation and cables go in with their depth. A depth nobody measured stays unknown.",
   "garden_dig": "Before you dig, tap the spot in the plan on your phone. You see what is recorded nearby and how deep. Something nobody recorded may still be there. Ask the network operators too before you dig.",
   "garden_alt": "Detached house with a garden, walls and ground are see-through: pipes and cables in the house, irrigation under the lawn, a cistern and a cable trench to the gate.",
-  "garden_slope": "On a slope you enter how high the ground is at the corners of the house, and garden walls and banks. Nosquare does not check whether they hold or where water runs. Ask a professional about that. How deep a line lies beside them is often unknown.",
+  "garden_slope": "On a slope you enter how high the ground is at the corners of the house, and garden walls and banks. Nosquare does not check whether they hold or where water runs. Ask a professional about that. Beside a wall or bank it is often unknown how deep a line lies.",
   "garden_caption": "See-through: pipes and cables in the house, in the garden irrigation, a cistern and the cable to the gate",
   "draw": "Make drawings",
   "draw_text": "Floor plans, sections and elevations with dimension chains, as PDF or DXF. Crooked walls are crooked on paper too. There are also plans for pipes and cables, and a table of the parts.",

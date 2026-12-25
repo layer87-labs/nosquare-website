@@ -52,7 +52,7 @@
   "garden_text": "Das Grundstück misst du von den Hausecken aus. Bewässerung und Kabel trägst du mit ihrer Tiefe ein. Hat niemand die Tiefe gemessen, bleibt sie unbekannt.",
   "garden_dig": "Bevor du gräbst, tipp am Handy im Plan auf die Stelle. Du siehst, was in der Nähe eingetragen ist und wie tief. Was niemand eingetragen hat, kann trotzdem dort liegen. Frag vor dem Graben auch bei den Netzbetreibern nach.",
   "garden_alt": "Einfamilienhaus mit Garten, Wände und Boden sind durchsichtig: Rohre und Kabel im Haus, Bewässerung unter dem Rasen, eine Zisterne und ein Kabelgraben zum Hoftor.",
-  "garden_slope": "Am Hang trägst du ein, wie hoch der Boden an den Hausecken liegt, dazu Gartenmauern und Böschungen. Ob sie halten und wohin Wasser läuft, prüft Nosquare nicht. Frag dafür eine Fachperson. Wie tief eine Leitung daneben liegt, ist oft unbekannt.",
+  "garden_slope": "Am Hang trägst du ein, wie hoch der Boden an den Hausecken liegt, dazu Gartenmauern und Böschungen. Ob sie halten und wohin Wasser läuft, prüft Nosquare nicht. Frag dafür eine Fachperson. Neben einer Mauer oder Böschung ist oft unbekannt, wie tief eine Leitung liegt.",
   "garden_caption": "Durchsichtig: Rohre und Kabel im Haus, im Garten Bewässerung, Zisterne und das Kabel zum Hoftor",
   "draw": "Zeichnungen ausgeben",
   "draw_text": "Grundrisse, Schnitte und Ansichten mit Maßketten, als PDF oder DXF. Schiefe Wände sind auch auf dem Papier schief. Dazu gibt es Leitungspläne und eine Tabelle der Bauteile.",
