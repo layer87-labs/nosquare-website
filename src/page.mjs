@@ -169,7 +169,6 @@ export function page({ language, t, config, asset, size }) {
 <section aria-labelledby="status">
   <h2 id="status">${t.status}</h2>
   <p>${t.status_test} <a href="/sign-in">${t.start}</a></p>
-  <p>${t.status_browser}</p>
   <p>${t.status_drawings}</p>
   <p>${t.status_accuracy}</p>
   <p>${t.status_missing}</p>
