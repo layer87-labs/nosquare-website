@@ -156,6 +156,11 @@ export function page({ language, t, config, asset, size }) {
       <p>${t.solar_shade}</p><p>${t.solar_limit}</p></div>
     <figure class="scene">${model(asset, size, `solar-${language}`, t.solar_alt, lazy)}<figcaption>${t.solar_caption}</figcaption></figure>
   </div>
+
+  <div class="row pair">
+    <div><h3>${t.heat}</h3><p>${t.heat_text}</p></div>
+    <div><p>${t.heat_limit}</p></div>
+  </div>
 </section>
 
 <section aria-labelledby="steps">
