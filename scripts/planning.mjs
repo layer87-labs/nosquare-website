@@ -21,12 +21,13 @@ const { SERVER: server = 'http://localhost:8080', MAILBOX: mailbox = 'http://loc
 const tmp = mkdtempSync(join(tmpdir(), 'planning-'));
 const NAMES = { de: 'Geschirrspüler', en: 'Dishwasher' };
 
-const place = (x, y) => ({ storey: 's-ground', x, y, height: 300 });
+// At these heights the cable passes the pipe to the garden tap at 30 mm, from surface to surface, and nothing else is near.
+const place = (x, y, height) => ({ storey: 's-ground', x, y, height });
 /** The house with a cable from a socket in the kitchen along two walls to a new one, as a zip. */
 function house(language) {
   const directory = join(tmp, language);
   cpSync(join(engine, 'examples/detached-house'), directory, { recursive: true });
-  const line = { type: 'elec:cable', size: 2.5, name: NAMES[language], from: { node: 'n-so-kitchen-4' }, via: [place(10360, 3360), place(10360, 400)], to: { type: 'elec:socket', ...place(9300, 360) } };
+  const line = { type: 'elec:cable', size: 2.5, name: NAMES[language], from: { node: 'n-so-kitchen-4' }, via: [place(10360, 3360, 289), place(10360, 400, 289)], to: { type: 'elec:socket', ...place(9300, 360, 301) } };
   writeFileSync(join(tmp, 'change.json'), JSON.stringify({ line }));
   execFileSync(program, ['planned', 'apply', join(tmp, 'change.json'), directory]);
   execFileSync('python3', ['-m', 'zipfile', '-c', `${directory}.zip`, 'nosquare.yaml', 'findings.yaml', 'model', 'observations'], { cwd: directory });

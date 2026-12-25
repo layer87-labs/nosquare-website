@@ -30,7 +30,7 @@
   "garden_caption": "See-through walls and ground: lines in the house and in the garden",
   "planning": "Plan before you drill",
   "planning_text": "You draw new lines into the floor plan. When one comes too close to something else, Nosquare tells you:",
-  "planning_hint": "Dishwasher comes within 50 mm of a line (Pipe).",
+  "planning_hint": "Dishwasher comes within 30 mm of a line (Pipe).",
   "planning_alt": "Floor plan in planning mode: a planned cable runs as a dashed line along two kitchen walls to a new socket. A red circle marks the place close to the pipe.",
   "planning_caption": "Dashed: the planned cable. The circle shows where it gets tight.",
   "planning_limit": "Only what somebody has seen is recorded. Still use a detector before you drill. Nosquare gives no guarantee for dimensions and does not replace planning by a professional.",
@@ -108,14 +108,14 @@
       { "name": "Charging post at a parking space", "text": "You plan it with the cable that leads there from the distribution board.", "limit": "An electrician decides on cable size and fuse." },
       { "name": "WLAN and Thread", "text": "A map of each storey shows how far the radio probably reaches.", "limit": "This is an estimate. Where values are missing, the map stays open. Measure on site before you buy anything." },
       { "name": "Try out furniture", "text": "Your AI puts it in the room as a trial and tells you what is in the way. Nothing is stored.", "limit": "Measure again before you order anything." },
-      { "name": "Shutters and blinds", "text": "A list of all windows shows which measurements are still missing.", "limit": "These are not order sizes. Have it measured again before you order." }
+      { "name": "Shutters and blinds", "text": "A list of all windows shows which measurements are still missing. If you know which motor and cable are installed, you write that down too.", "limit": "These are not order sizes. Have it measured again before you order. Nosquare does not check whether motor and cable fit together." }
     ] },
     { "id": "outside", "title": "Garden and roof", "items": [
       { "name": "Plot", "text": "You measure it with a tape from the corners of the house." },
       { "name": "Cables and irrigation", "text": "They get a depth. If nobody measured it, it stays unknown." },
       { "name": "What lies here?", "text": "Tap the spot on your phone, and you see what is recorded nearby and how deep.", "limit": "Something nobody recorded may still be there. Beside a wall or bank it is often unknown how deep a line lies. Ask the network operators too before you dig." },
       { "name": "Slopes, walls and banks", "text": "You enter how high the ground is at the corners of the house and in the garden.", "limit": "Nosquare does not check whether a wall holds or where water runs. Ask a professional about that." },
-      { "name": "Roof", "text": "You enter a gable or shed roof on a house with four corners in the browser, your AI enters other roofs and dormers." },
+      { "name": "Roof", "text": "You enter a gable, shed or flat roof on a house with four corners in the browser, your AI enters other roofs and dormers. Roof windows work in the browser too." },
       { "name": "Layers of the roof", "text": "If the thicknesses are known, you see before you rebuild how thick the roof gets and how high the rooms will be.", "limit": "Heat, damp and load have to be checked by a professional." }
     ] },
     { "id": "energy", "title": "Sun and heat", "items": [
