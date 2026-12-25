@@ -62,6 +62,7 @@
   "planning_text": "You draw new lines and devices into the floor plan of the measured house. What is planned stays apart from what exists and gets a material list of its own.",
   "planning_near": "When a planned line comes too close to something else, Nosquare tells you:",
   "planning_hint": "Dishwasher comes within 50 mm of a line (Pipe).",
+  "planning_radio": "You can also see for each storey how far WLAN and Thread (radio for smart home devices) probably reach. Where values are missing, the map stays open. It is an estimate: measure on site before you buy anything.",
   "planning_alt": "Floor plan in planning mode: a planned cable runs as a dashed line along two kitchen walls to a new socket. A red circle marks the place close to the pipe.",
   "planning_caption": "Dashed: the planned cable for the dishwasher. The circle shows the place the hint is about.",
   "planning_limit": "Nosquare gives no guarantee for dimensions and does not replace planning by a professional.",

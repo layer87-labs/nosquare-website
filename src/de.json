@@ -62,6 +62,7 @@
   "planning_text": "Neue Leitungen und Geräte zeichnest du in den Grundriss des gemessenen Hauses. Geplantes bleibt vom Bestand getrennt und bekommt eine eigene Materialliste.",
   "planning_near": "Kommt eine geplante Leitung etwas anderem zu nahe, sagt Nosquare es dir:",
   "planning_hint": "Geschirrspüler kommt bis auf 50 mm an eine Leitung (Rohr) heran.",
+  "planning_radio": "Du siehst auch für jedes Geschoss, wie weit WLAN und Thread (Funk für Smart-Home-Geräte) wahrscheinlich reichen. Wo Werte fehlen, bleibt die Karte offen. Es ist eine Schätzung: Miss vor Ort nach, bevor du etwas kaufst.",
   "planning_alt": "Grundriss im Planungsmodus: Ein geplantes Kabel läuft gestrichelt an zwei Küchenwänden entlang zu einer neuen Steckdose. Ein roter Kreis markiert die Stelle nahe am Rohr.",
   "planning_caption": "Gestrichelt: das geplante Kabel zum Geschirrspüler. Der Kreis zeigt die Stelle, die der Hinweis meint.",
   "planning_limit": "Nosquare übernimmt keine Gewähr für Maße und ersetzt keine Fachplanung.",
