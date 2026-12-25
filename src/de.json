@@ -115,7 +115,7 @@
       { "name": "Kabel und Bewässerung", "text": "Sie bekommen eine Tiefe. Hat niemand sie gemessen, bleibt sie unbekannt." },
       { "name": "Was liegt hier?", "text": "Tipp am Handy auf die Stelle, und du siehst, was in der Nähe eingetragen ist und wie tief.", "limit": "Was niemand eingetragen hat, kann trotzdem dort liegen. Neben einer Mauer oder Böschung ist oft unbekannt, wie tief eine Leitung liegt. Frag vor dem Graben auch bei den Netzbetreibern nach." },
       { "name": "Hang, Mauern und Böschungen", "text": "Du trägst ein, wie hoch der Boden an den Hausecken und im Garten liegt.", "limit": "Ob eine Mauer hält und wohin Wasser läuft, prüft Nosquare nicht. Frag dafür eine Fachperson." },
-      { "name": "Dach", "text": "Ein Sattel-, Pult- oder Flachdach auf einem viereckigen Haus trägst du im Browser ein, andere Dächer und Gauben deine KI. Auch Dachfenster gehen im Browser." },
+      { "name": "Dach", "text": "Ein Sattel-, Pult- oder Flachdach auf einem viereckigen Haus trägst du im Browser ein, andere Dächer, Gauben und Dachfenster deine KI." },
       { "name": "Schichten im Dach", "text": "Sind die Dicken bekannt, siehst du vor dem Umbau, wie dick das Dach und wie hoch die Räume werden.", "limit": "Wärme, Feuchte und Tragfähigkeit muss eine Fachperson prüfen." }
     ] },
     { "id": "energy", "title": "Sonne und Wärme", "items": [
