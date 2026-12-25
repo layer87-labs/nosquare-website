@@ -17,7 +17,7 @@
   "house_alt": "3D model of an old terraced house, cut open lengthwise: three storeys, stairs, attic and chimney.",
   "house_caption": "Old terraced house, cut open. It is invented, like every house on this page.",
   "found": "Found a cable",
-  "found_text": "Nosquare came out of a renovation: the wall is open, a cable turns up, and once the plaster is back on, soon nobody knows what it was for. You record where it runs and what you know about it, and later find it on the sheet of the room.",
+  "found_text": "Nosquare came out of a renovation: the wall is open, a cable turns up, and once the plaster is back on, soon nobody knows what it was for. You record on your phone where it runs and what you know about it. Later you find it in 3D, in the floor plan and on the sheet of the room. The sheet for the room behind the wall shows it too. Still use a detector before you drill: only what somebody has seen is recorded.",
 
   "does": "What it does",
   "measure": "Measure",
@@ -38,7 +38,7 @@
   "room_alt": "Room in 3D from above: the bed at the lower left, the wardrobe on the right wall, desk and chair below the window.",
   "view": "Look at it in 3D",
   "view_text": "In the browser you take storeys off, cut the house open or walk through it. Water, heating, gas and power are where you recorded them. Click the washbasin and you see which valve shuts it off.",
-  "view_more": "Every dimension says whether it was measured, read off a plan or estimated, and how accurate it is.",
+  "view_more": "Rooms and walls say whether a dimension was measured, read off a plan or estimated, and how accurate it is. When nobody measured a piece of furniture, it says that too.",
   "campus_alt": "Office building with three storeys on a plot with one corner cut off: car park, barrier, paths, trees and a break area with a shade sail.",
   "campus_caption": "Whole grounds work too: the invented office building from the examples, with four charging posts at the car park",
   "board": "Fuse box",

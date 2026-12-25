@@ -17,7 +17,7 @@
   "house_alt": "3D-Modell eines alten Reihenhauses, der Länge nach aufgeschnitten: drei Geschosse, Treppen, Dachraum und Schornstein.",
   "house_caption": "Altes Reihenhaus, aufgeschnitten. Es ist erfunden, wie jedes Haus auf dieser Seite.",
   "found": "Leitung gefunden",
-  "found_text": "Nosquare ist aus einer Renovierung entstanden: Die Wand ist offen, eine Leitung kommt zum Vorschein, und sobald der Putz drauf ist, weiß niemand mehr, wofür sie war. Du trägst ein, wo sie liegt und was du über sie weißt, und findest sie später auf dem Blatt des Raums wieder.",
+  "found_text": "Nosquare ist aus einer Renovierung entstanden: Die Wand ist offen, eine Leitung kommt zum Vorschein, und sobald der Putz drauf ist, weiß niemand mehr, wofür sie war. Du trägst am Handy ein, wo sie liegt und was du über sie weißt. Später findest du sie in 3D, im Grundriss und auf dem Blatt des Raums wieder. Auch das Blatt für den Raum hinter der Wand zeigt sie. Such vor dem Bohren trotzdem mit einem Ortungsgerät: Eingetragen ist nur, was jemand gesehen hat.",
 
   "does": "Was es kann",
   "measure": "Aufmessen",
@@ -38,7 +38,7 @@
   "room_alt": "Zimmer in 3D von oben: links unten das Bett, rechts an der Wand der Schrank, Schreibtisch und Stuhl unter dem Fenster.",
   "view": "In 3D ansehen",
   "view_text": "Im Browser nimmst du Geschosse ab, schneidest das Haus auf oder gehst hindurch. Wasser, Heizung, Gas und Strom liegen dort, wo du sie aufgenommen hast. Klickst du auf das Waschbecken, siehst du, welches Ventil es absperrt.",
-  "view_more": "Zu jedem Maß steht dabei, ob es gemessen, aus einem Plan abgelesen oder geschätzt ist und wie genau.",
+  "view_more": "Zu Räumen und Wänden steht dabei, ob ein Maß gemessen, aus einem Plan abgelesen oder geschätzt ist und wie genau. Hat niemand ein Möbelstück gemessen, steht das auch da.",
   "campus_alt": "Bürogebäude mit drei Geschossen auf einem Grundstück mit abgeschnittener Ecke: Parkplatz, Schranke, Wege, Bäume und eine Pausenfläche mit Sonnensegel.",
   "campus_caption": "Auch ein ganzes Gelände geht: das erfundene Bürohaus aus den Beispielen, mit vier Ladesäulen am Parkplatz",
   "board": "Sicherungskasten",
