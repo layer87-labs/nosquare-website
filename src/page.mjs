@@ -113,6 +113,17 @@ export function page({ language, t, config, asset, size }) {
     </div>
   </div>
 
+  <div class="row two">
+    <div class="words"><h3>${t.room}</h3><p>${t.room_text}</p><p>${t.room_store}</p><p>${t.room_limit}</p></div>
+    <figure class="talk">
+      <dl>
+        ${[['you', 1], ['it', 2], ['you', 3], ['it', 4]].map(([who, n]) => `<div class="${who}"><dt>${t[`ai_${who}`]}</dt><dd>${t[`ai_${n}`]}${n === 2 ? paper('room', t.room_alt) : ''}</dd></div>`).join('\n        ')}
+      </dl>
+      <figcaption>${t.ai_caption}</figcaption>
+    </figure>
+    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules}</p><p>${t.ai_chat} ${link(config.why, t.ai_why)}</p></div>
+  </div>
+
   <div class="row grounds">
     <div class="words"><h3>${t.view}</h3><p>${t.view_text}</p><p>${t.view_more}</p></div>
     <figure class="campus">${model(asset, size, 'campus', t.campus_alt, lazy)}<figcaption>${t.campus_caption}</figcaption></figure>
@@ -138,16 +149,6 @@ export function page({ language, t, config, asset, size }) {
     <div class="words"><h3>${t.solar}</h3><p>${t.solar_text}</p><p>${t.solar_shade}</p><p>${t.solar_limit}</p></div>
     <figure class="roof">${phone(asset, size, 'roof', model(asset, size, 'roof', t.solar_roof_alt, lazy))}<figcaption>${t.solar_roof_caption}</figcaption></figure>
     <figure class="scene">${model(asset, size, `solar-${language}`, t.solar_alt, lazy)}<figcaption>${t.solar_caption}</figcaption></figure>
-  </div>
-
-  <div class="row two">
-    <div class="words"><h3>${t.ai}</h3><p>${t.ai_text}</p><p>${t.ai_rules}</p><p>${t.ai_chat} ${link(config.why, t.ai_why)}</p></div>
-    <figure class="talk">
-      <dl>
-        ${[['you', 1], ['it', 2], ['you', 3], ['it', 4], ['you', 5]].map(([who, n]) => `<div class="${who}"><dt>${t[`ai_${who}`]}</dt><dd>${t[`ai_${n}`]}</dd></div>`).join('\n        ')}
-      </dl>
-      <figcaption>${t.ai_caption}</figcaption>
-    </figure>
   </div>
 </section>
 

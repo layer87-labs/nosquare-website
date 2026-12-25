@@ -77,11 +77,14 @@ h2 + .row { margin-top: 36px; }
 .outside > .paper { grid-area: 1 / 1 / 3; }
 .outside > div { grid-column: 2; }
 .outside div figure { margin-top: 20px; }
-.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+/* The conversation stands beside both texts, on a phone between them */
+.two { grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); }
+.two .talk { grid-area: 1 / 2 / 3; }
 .talk dl { display: grid; gap: 10px; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
 .talk dl > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
 .talk dt { font-size: 13px; line-height: 24px; color: var(--muted); }
 .talk .it dd { font-weight: 500; }
+.talk img { width: 100%; max-width: 300px; margin: 12px 0 4px; border-radius: 8px; filter: brightness(var(--paper)); }
 
 .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 56px; margin-top: 32px; }
 .steps li { counter-increment: step; }
@@ -125,11 +128,11 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:
   .lead { font-size: 17px; margin-top: 14px; }
   .actions { margin-top: 20px; }
   .row { margin-top: 56px; }
-  .pair, .two, .steps, .last { grid-template-columns: minmax(0, 1fr); }
-  .why, .outside { grid-template: none / minmax(0, 1fr); }
+  .pair, .steps, .last { grid-template-columns: minmax(0, 1fr); }
+  .why, .outside, .two { grid-template: none / minmax(0, 1fr); }
   main > .why { padding: 36px 0; }
   .why p { font-size: 17px; }
-  .outside > .paper, .outside > div { grid-area: auto; }
+  .outside > .paper, .outside > div, .two .talk { grid-area: auto; }
   .grounds, .solar { grid-template: none / minmax(0, 1fr); }
   .grounds .campus, .solar .roof { grid-area: auto; }
   .drawings { grid-template: none / minmax(0, 1fr); }
