@@ -14,6 +14,7 @@ const made = (config = {}) => {
 };
 const PAGES = ['index.html', 'en/index.html'];
 const FEATURES = ['funktionen.html', 'en/features.html'];
+const PICTURES = ['bilder.html', 'en/pictures.html'];
 const LEGAL = ['datenschutz.html', 'en/privacy.html', 'nutzungsbedingungen.html', 'en/terms.html'];
 const addresses = (name) => [...name.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
 const refs = (html) => [...html.matchAll(/(?:href|src|srcset)="([^"]*)"/g)].map((m) => m[1]);
@@ -23,6 +24,8 @@ test('both languages have the same texts, and the page uses all of them', () => 
   assert.deepEqual(Object.keys(de), Object.keys(en));
   const shape = ({ features }) => features.map(({ id, items }) => [id, ...items.map(({ limit, link }) => [Boolean(limit), link?.[0]])]);
   assert.deepEqual(shape(de), shape(en)); // the same entries, with a limit and a link at the same ones
+  const shown = ({ pictures }) => pictures.map(({ id, items }) => [id, ...items.map(({ name, limit }) => [name, Boolean(limit)])]);
+  assert.deepEqual(shown(de), shown(en));
   const source = readFileSync(new URL('src/page.mjs', import.meta.url), 'utf8');
   for (const key of Object.keys(de).filter((k) => !/^(step_\d(_text)?|(privacy|terms)_(title|description))$/.test(k))) assert.match(source, new RegExp(`t\\.${key}\\b`), key);
 });
@@ -30,9 +33,9 @@ test('both languages have the same texts, and the page uses all of them', () => 
 test('every link leads somewhere', () => {
   const { dist, read } = made();
   const app = ['/sign-in', '/examples']; // answered by the app on the same host
-  const pages = ['/', '/en/', '/funktionen', '/en/features', '/datenschutz', '/en/privacy', '/nutzungsbedingungen', '/en/terms'];
+  const pages = ['/', '/en/', '/funktionen', '/en/features', '/bilder', '/en/pictures', '/datenschutz', '/en/privacy', '/nutzungsbedingungen', '/en/terms'];
   const own = [...pages, ...pages.map((path) => address + path), '/nutzungsbedingungen#planning', '/en/terms#planning', 'mailto:kontakt@layer87.de', 'https://www.datenschutz.rlp.de', 'https://www.apache.org/licenses/LICENSE-2.0', ...Object.values(links)];
-  for (const name of [...PAGES, ...FEATURES, ...LEGAL, '404.html'])
+  for (const name of [...PAGES, ...FEATURES, ...PICTURES, ...LEGAL, '404.html'])
     for (const ref of refs(read(name))) {
       if (ref.startsWith('/site/')) assert.ok(statSync(join(dist, ref)).size > 0, ref);
       else if (ref.startsWith('#')) assert.ok(addresses(read(name)).includes(ref.slice(1)), `${name}: ${ref}`);
@@ -65,36 +68,56 @@ test('a link that would be dead stops the build', () => {
 
 test('nothing the strict policy forbids, nothing from another host', () => {
   const { read } = made();
-  for (const name of [...PAGES, ...FEATURES, ...LEGAL, '404.html']) {
+  for (const name of [...PAGES, ...FEATURES, ...PICTURES, ...LEGAL, '404.html']) {
     const [before, data, ...more] = read(name).split(/<script type="application\/ld\+json">([^<]*)<\/script>/); // data, no script
-    assert.deepEqual([Boolean(data), more.length], PAGES.includes(name) ? [true, 1] : [false, 0], name);
+    assert.deepEqual([Boolean(data), more.length], [...PAGES, ...PICTURES].includes(name) ? [true, 1] : [false, 0], name);
     assert.doesNotMatch(before + more.join(''), /<script|<style|<iframe|\sstyle=|\son[a-z]+=/);
     assert.doesNotMatch(read(name), /(?:src|srcset)="(?!\/site\/)/);
   }
   assert.doesNotMatch(readFileSync(new URL('src/site.css', import.meta.url), 'utf8'), /url\(|@import|@font-face/);
 });
 
-test('a visitor loads less than 300 kB on any page', () => {
+test('a visitor loads less than 300 kB on any page, and on the page of the pictures before scrolling', () => {
   const { dist, read } = made();
   const size = (path) => statSync(join(dist, path)).size;
-  for (const name of [...PAGES, ...FEATURES, ...LEGAL]) {
-    // Of each picture a browser takes one file: here the largest, whatever the theme and the width.
+  // Of each picture a browser takes one file: here the largest, whatever the theme and the width.
+  const load = (name, wanted = () => true) => {
     const body = read(name).split('<body>')[1];
     const pictures = body.replace(/<img[^>]*logo[^>]*>/, '').match(/<picture>[^]*?<\/picture>|<img[^>]*>/g) ?? [];
-    const sum = pictures.reduce((all, one) => all + Math.max(...refs(one).map(size)), 0) + [...read(name).matchAll(/rel="(?:icon|stylesheet)" href="([^"]+)"/g)].reduce((all, [, path]) => all + size(path), 0) + Buffer.byteLength(read(name));
-    assert.ok(sum < 300_000, `${name}: ${sum}`);
+    return pictures.filter(wanted).reduce((all, one) => all + Math.max(...refs(one).map(size)), 0) + [...read(name).matchAll(/rel="(?:icon|stylesheet)" href="([^"]+)"/g)].reduce((all, [, path]) => all + size(path), 0) + Buffer.byteLength(read(name));
+  };
+  for (const name of [...PAGES, ...FEATURES, ...LEGAL]) assert.ok(load(name) < 300_000, `${name}: ${load(name)}`);
+  for (const name of PICTURES) {
+    const first = load(name, (one) => !one.includes('loading="lazy"')), all = load(name);
+    assert.ok(first < 120_000, `${name}: ${first} at once`);
+    assert.ok(all < 700_000, `${name}: ${all} in all`);
+  }
+});
+
+test('every picture of the page has its size, a text of its own and one sentence', () => {
+  const { read } = made();
+  for (const name of PICTURES) {
+    const html = read(name), images = html.split('<main')[1].match(/<img[^>]*>/g);
+    assert.equal(images.length, html.match(/<figcaption>/g).length);
+    for (const one of [...images, ...html.match(/<source[^>]*-narrow[^>]*>/g)]) assert.match(one, / width="\d+" height="\d+"/);
+    assert.equal(images.filter((one) => !one.includes('loading="lazy"')).length, 1);
+    assert.equal(new Set(images.map((one) => / alt="([^"]+)"/.exec(one)[1])).size, images.length);
+    const data = JSON.parse(/ld\+json">([^<]*)</.exec(html)[1]);
+    assert.equal(data['@type'], 'ImageGallery');
+    assert.equal(data.image.length, images.length);
+    for (const { contentUrl } of data.image) assert.ok(html.includes(`src="${contentUrl.replace(address, '')}"`), contentUrl);
   }
 });
 
 test('every picture is used', () => {
   const { dist, read } = made();
-  const pages = [...PAGES, ...FEATURES, '404.html'].map(read).join('');
+  const pages = [...PAGES, ...FEATURES, ...PICTURES, '404.html'].map(read).join('');
   for (const file of readdirSync(join(dist, 'site'))) assert.ok(pages.includes(`/site/${file}`), file);
 });
 
 test('search engines find a title, a description, one heading and both languages on every page', () => {
   const { read } = made();
-  const heads = [...PAGES, ...FEATURES, ...LEGAL].map((name) => {
+  const heads = [...PAGES, ...FEATURES, ...PICTURES, ...LEGAL].map((name) => {
     const html = read(name), one = (pattern) => { const all = [...html.matchAll(pattern)]; assert.equal(all.length, 1, `${name}: ${pattern}`); return all[0][1]; };
     const title = one(/<title>([^<]+)<\/title>/g), description = one(/<meta name="description" content="([^"]+)"/g);
     assert.ok(title.length <= 60, `${name}: title of ${title.length}`);
@@ -133,7 +156,7 @@ test('what the site says to programs is true to its texts', () => {
 
 test('privacy notice and terms: linked from every page, and complete in both languages', () => {
   const { read } = made();
-  for (const name of [...PAGES, ...FEATURES, ...LEGAL]) {
+  for (const name of [...PAGES, ...FEATURES, ...PICTURES, ...LEGAL]) {
     const foot = read(name).split('<footer')[1];
     for (const path of name.startsWith('en/') ? ['/en/privacy', '/en/terms'] : ['/datenschutz', '/nutzungsbedingungen']) assert.ok(foot.includes(`href="${path}"`), `${name}: ${path}`);
     assert.ok(foot.includes('https://example.org/imprint'), name);
@@ -151,7 +174,7 @@ test('privacy notice and terms: linked from every page, and complete in both lan
 
 test('robots may read the pages and the examples, and the map lists pages that exist', () => {
   const { read } = made();
-  assert.equal(read('robots.txt'), 'User-agent: *\nAllow: /$\nAllow: /en/\nAllow: /funktionen$\nAllow: /datenschutz$\nAllow: /nutzungsbedingungen$\nAllow: /examples\nAllow: /site/\nAllow: /llms.txt$\nDisallow: /\n\nSitemap: https://example.org/sitemap.xml\n');
-  assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]*)/g)].map((m) => m[1]), ['/', '/en/', '/funktionen', '/en/features', '/datenschutz', '/en/privacy', '/nutzungsbedingungen', '/en/terms', '/examples'].map((path) => address + path));
+  assert.equal(read('robots.txt'), 'User-agent: *\nAllow: /$\nAllow: /en/\nAllow: /funktionen$\nAllow: /bilder$\nAllow: /datenschutz$\nAllow: /nutzungsbedingungen$\nAllow: /examples\nAllow: /site/\nAllow: /llms.txt$\nDisallow: /\n\nSitemap: https://example.org/sitemap.xml\n');
+  assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>([^<]*)/g)].map((m) => m[1]), ['/', '/en/', '/funktionen', '/en/features', '/bilder', '/en/pictures', '/datenschutz', '/en/privacy', '/nutzungsbedingungen', '/en/terms', '/examples'].map((path) => address + path));
   assert.ok(read('sitemap.xml').includes('<loc>https://example.org/funktionen</loc><xhtml:link rel="alternate" hreflang="de" href="https://example.org/funktionen"/><xhtml:link rel="alternate" hreflang="en" href="https://example.org/en/features"/>'));
 });

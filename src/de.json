@@ -5,6 +5,7 @@
   "nav": "Hauptmenü",
   "other": "English",
   "features_link": "Funktionen",
+  "pictures_link": "Bilder",
   "examples": "Beispiele",
   "documentation": "Doku",
   "source": "Quellcode",
@@ -46,6 +47,7 @@
   "room_alt": "Zimmer in 3D von oben: links unten das Bett mit etwas Abstand zur Wand, rechts an der Wand der Schrank, Schreibtisch und Stuhl unter dem Fenster.",
   "more": "Es gibt noch mehr: Sicherungskasten, Garten, Dach und Zeichnungen.",
   "more_link": "Alle Funktionen ansehen",
+  "more_pictures": "Bilder ansehen",
 
   "steps": "So fängst du an",
   "step_1": "Räume anlegen",
@@ -146,6 +148,37 @@
       { "name": "Home Assistant", "text": "Das Programm auf deinem Rechner zeigt im 3D-Modell, welche Lampe gerade brennt. In der Web-App geht das nicht." },
       { "name": "Als Server", "text": "Ein Container und eine PostgreSQL-Datenbank, für Familie, Verein oder Betrieb.", "link": ["hosting", "Anleitung (Englisch)"] },
       { "name": "Open Source", "text": "Du darfst Nosquare nutzen, ändern und weitergeben. Es steht unter der Apache-Lizenz 2.0.", "link": ["source", "Quellcode auf GitHub"] }
+    ] }
+  ],
+
+  "pictures_title": "Bilder: Haus, Zimmer, Leitungen und Pläne",
+  "pictures_description": "So sieht Nosquare aus: ein Haus in 3D mit und ohne Dach, ein Bad mit seinen Rohren, ein Terrassendach und Zeichnungen auf Papier.",
+  "pictures_headline": "So sieht’s aus",
+  "pictures_intro": "Die Häuser auf dieser Seite sind erfunden, die Bilder kommen so aus dem Programm.",
+  "pictures": [
+    { "id": "house", "title": "Das ganze Haus", "items": [
+      { "name": "hero", "text": "Haus und Garten in 3D: Du drehst das Modell im Browser und gehst so nah heran, wie du willst.", "alt": "Einfamilienhaus mit rotem Satteldach in 3D von schräg oben: davor eine Terrasse mit Glasdach und Rasen, ringsum Hecke, Zaun und Mauer, rechts ein Baum und ein Teich." },
+      { "name": "rafters", "text": "Nimm das Dach ab, dann siehst du die Sparren und die Zimmer darunter.", "alt": "Dasselbe Haus ohne Dachhaut: Die Sparren liegen frei, dazwischen sieht man in die Zimmer im Dachgeschoss." },
+      { "name": "ui", "text": "So sieht die Ansicht im Browser aus, hier nur das Erdgeschoss mit dem Garten.", "alt": "Bedienoberfläche von Nosquare: Das Erdgeschoss ist von oben offen zu sehen, mit Möbeln und Garten. Darüber die Auswahl der Geschosse, darunter die Leiste mit den Werkzeugen." }
+    ] },
+    { "id": "room", "title": "Ein Zimmer", "items": [
+      { "name": "room", "text": "Das Wohnzimmer für sich, mit den Möbeln an ihrem Platz und einer Tür aus Glas.", "alt": "Wohnzimmer in 3D ohne die vorderen Wände: links ein Sofa mit niedrigem Tisch, hinten eine Kommode, rechts ein Esstisch mit vier Stühlen und ein Regal. Hinten rechts steht eine Glastür offen." },
+      { "name": "bath", "text": "Auch kleine Dinge sind dabei, zum Beispiel der Doppelwaschtisch und die Glaswand an der Dusche.", "alt": "Badezimmer unter der Dachschräge in 3D: vorn die Dusche mit einer Glaswand, rechts ein Waschtisch mit zwei Becken, hinten Badewanne und WC." },
+      { "name": "pipes", "text": "Dasselbe Bad mit durchsichtigen Wänden: Kaltes Wasser ist blau, warmes rot und Abwasser braun.", "alt": "Dasselbe Bad, Wände und Boden nur als feine Linien: Rohre laufen unter dem Boden zu Dusche, Waschtisch, Badewanne und WC.", "limit": "Eingetragen ist nur, was jemand gesehen hat. Such vor dem Bohren trotzdem mit einem Ortungsgerät." }
+    ] },
+    { "id": "change", "title": "Umbauen", "items": [
+      { "name": "steps", "text": "Dieses Arbeitszimmer liegt tiefer als die Diele, deshalb führen Stufen von der Tür hinunter.", "alt": "Arbeitszimmer in 3D: An der offenen Tür rechts liegt ein Podest aus Holz, von dort gehen Stufen auf den tieferen Boden. Links steht ein Schreibtisch." },
+      { "name": "terrace", "text": "Ein Terrassendach kannst du ans Haus stellen und sehen, wie es dort wirkt.", "alt": "Terrasse am Haus mit einem Glasdach auf zwei Pfosten aus Holz. Der Schatten der Balken fällt auf den Boden.", "limit": "Ob es Schnee und Wind hält und wie es gegründet wird, muss eine Fachkraft klären." },
+      { "name": "roof", "text": "So viele Solarmodule passen aufs Dach, und denen mit Kreuz nimmt das Gebäude nebenan viel Sonne.", "alt": "Haus von schräg oben mit 25 Solarmodulen auf dem Dach. Fünf davon links haben ein Kreuz, daneben steht ein hohes Gebäude als grauer Körper.", "limit": "Der Schatten ist eine Schätzung. Miss das Dach nach, bevor du bestellst. Statik, Befestigung und Elektrik plant ein Fachbetrieb." }
+    ] },
+    { "id": "paper", "title": "Auf Papier", "items": [
+      { "name": "plan", "text": "Der Grundriss im Maßstab 1:50, wenn du willst mit Möbeln.", "alt": "Grundriss des Erdgeschosses mit sechs Räumen, Möbeln und Maßketten. Gestrichelt darunter das Terrassendach." },
+      { "name": "section", "text": "Der Schnitt zeigt alle Höhen vom Boden bis zum First.", "alt": "Schnitt durch das Haus: Satteldach, zwei Geschosse, die Treppe in der Diele und links das Terrassendach, dazu Höhenangaben in Metern.", "limit": "Die Zeichnungen sind keine Bauvorlage und ersetzen weder Vermesser noch Statiker." },
+      { "name": "walls", "text": "Für jedes Zimmer gibt es ein Blatt, auf dem du die Wände einzeln siehst, mit den eingetragenen Anschlüssen.", "alt": "Blatt für das Bad: links oben der Grundriss des Zimmers, daneben und darunter drei Wände mit Tür, Fenster, Dachschräge und Leitungen." },
+      { "name": "list", "text": "Und wenn du Fenster oder Türen anfragen willst, druckst du die Liste dafür aus.", "alt": "Stückliste: 13 Fenster und 10 Türen, darunter eine Tabelle mit Größe, Verglasung, Rahmen, Menge und Räumen.", "limit": "Das sind keine Bestellmaße. Lass vor der Bestellung vor Ort nachmessen." }
+    ] },
+    { "id": "large", "title": "Ein größeres Gebäude", "items": [
+      { "name": "campus", "text": "Mit einem Bürohaus samt Parkplatz und Schranke geht es genauso.", "alt": "Bürogebäude mit drei Geschossen auf einem Grundstück mit abgeschnittener Ecke: Parkplatz, Schranke, Wege, Bäume und eine Pausenfläche mit Sonnensegel." }
     ] }
   ],
 

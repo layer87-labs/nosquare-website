@@ -5,6 +5,7 @@
   "nav": "Main menu",
   "other": "Deutsch",
   "features_link": "Features",
+  "pictures_link": "Pictures",
   "examples": "Examples",
   "documentation": "Docs",
   "source": "Source code",
@@ -46,6 +47,7 @@
   "room_alt": "Room in 3D from above: the bed at the lower left with some space to the wall, the wardrobe on the right wall, desk and chair below the window.",
   "more": "There is more: fuse box, garden, roof and drawings.",
   "more_link": "See all features",
+  "more_pictures": "Look at pictures",
 
   "steps": "How to begin",
   "step_1": "Add your rooms",
@@ -146,6 +148,37 @@
       { "name": "Home Assistant", "text": "The program on your computer shows in the 3D model which lamp is on. The web app does not do that." },
       { "name": "As a server", "text": "One container and one PostgreSQL database, for a family, a club or a firm.", "link": ["hosting", "How to run it"] },
       { "name": "Open source", "text": "You may use Nosquare, change it and pass it on. It is under the Apache License 2.0.", "link": ["source", "Source code on GitHub"] }
+    ] }
+  ],
+
+  "pictures_title": "Pictures: house, rooms, pipes and drawings",
+  "pictures_description": "What Nosquare looks like: a house in 3D with and without its roof, a bathroom with its pipes, a terrace roof and drawings on paper.",
+  "pictures_headline": "What it looks like",
+  "pictures_intro": "The houses on this page are invented. The pictures come from the program as they are.",
+  "pictures": [
+    { "id": "house", "title": "The whole house", "items": [
+      { "name": "hero", "text": "House and garden in 3D: you turn the model in the browser and go as close as you like.", "alt": "Detached house with a red pitched roof in 3D from above: in front of it a terrace with a glass roof and a lawn, around it a hedge, a fence and a wall, a tree and a pond on the right." },
+      { "name": "rafters", "text": "Take the roof off, and you see the rafters and the rooms below them.", "alt": "The same house without its roof covering: the rafters are open, and between them one looks into the rooms of the attic storey." },
+      { "name": "ui", "text": "This is the view in the browser, here with only the ground floor and the garden.", "alt": "User interface of Nosquare: the ground floor is seen from above, open, with furniture and garden. Above it the choice of storeys, below it the bar with the tools." }
+    ] },
+    { "id": "room", "title": "One room", "items": [
+      { "name": "room", "text": "The living room by itself, with the furniture in its place and a door made of glass.", "alt": "Living room in 3D without its front walls: a sofa with a low table on the left, a chest of drawers at the back, a dining table with four chairs and a shelf on the right. A glass door at the back right stands open." },
+      { "name": "bath", "text": "Small things are there too, such as the double washbasin and the glass screen at the shower.", "alt": "Bathroom below the slope of the roof in 3D: the shower with a glass screen in front, a washbasin with two bowls on the right, bathtub and toilet at the back." },
+      { "name": "pipes", "text": "The same bathroom with see-through walls: cold water is blue, hot water red and waste water brown.", "alt": "The same bathroom, walls and floor only as thin lines: pipes run below the floor to shower, washbasin, bathtub and toilet.", "limit": "Only what somebody has seen is recorded. Still use a detector before you drill." }
+    ] },
+    { "id": "change", "title": "Changing things", "items": [
+      { "name": "steps", "text": "This study lies lower than the hall, so steps lead down from the door.", "alt": "Study in 3D: a wooden landing at the open door on the right, from there steps go down to the lower floor. A desk stands on the left." },
+      { "name": "terrace", "text": "You can put a terrace roof against the house and see what it does there.", "alt": "Terrace at the house with a glass roof on two wooden posts. The shadow of the beams falls on the ground.", "limit": "Whether it bears snow and wind and how its foundations are made is for a professional to decide." },
+      { "name": "roof", "text": "This is how many solar panels fit on the roof, and the building next door takes much of the sun from those with a cross.", "alt": "House from above with 25 solar panels on the roof. Five of them on the left have a cross, beside them stands a tall building as a grey body.", "limit": "The shade is an estimate. Measure the roof again before you order. The structure, the mounting and the electrical design are for a professional." }
+    ] },
+    { "id": "paper", "title": "On paper", "items": [
+      { "name": "plan", "text": "The floor plan at 1:50, with furniture if you like.", "alt": "Floor plan of the ground floor with six rooms, furniture and dimension chains. The terrace roof is dashed below it." },
+      { "name": "section", "text": "The section shows all heights from the ground to the ridge.", "alt": "Section through the house: pitched roof, two storeys, the stairs in the hall and the terrace roof on the left, with heights in metres.", "limit": "The drawings are not a building application and replace neither a surveyor nor a structural engineer." },
+      { "name": "walls", "text": "Every room has a sheet that shows its walls one by one, with the connections you recorded.", "alt": "Sheet for the bathroom: the plan of the room at the upper left, beside and below it three walls with door, window, roof slope and lines." },
+      { "name": "list", "text": "And when you want to ask for a quote for windows or doors, you print the list for it.", "alt": "Bill of quantities: 13 windows and 10 doors, below them a table with size, glazing, frame, number and rooms.", "limit": "These are not order sizes. Have it measured on site before you order." }
+    ] },
+    { "id": "large", "title": "A larger building", "items": [
+      { "name": "campus", "text": "It works the same way with an office building, its car park and its barrier.", "alt": "Office building with three storeys on a plot with one corner cut off: car park, barrier, paths, trees and a break area with a shade sail." }
     ] }
   ],
 

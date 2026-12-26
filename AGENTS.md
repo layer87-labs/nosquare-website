@@ -2,7 +2,7 @@
 
 For AI coding agents working in this repository. The [README](README.md) says how to build, configure and release the site; read it first.
 
-This is the website of [Nosquare](https://github.com/layer87-labs/nosquare): the start page, the page of the features, the privacy notice and the terms of use, in German and English. Static files without JavaScript, cookies or requests to another host. The program and its documentation are in the other repository. The goal of this one is a tested container image on GitHub. Where somebody runs it does not belong here.
+This is the website of [Nosquare](https://github.com/layer87-labs/nosquare): the start page, the page of the features, the page of the pictures, the privacy notice and the terms of use, in German and English. Static files without JavaScript, cookies or requests to another host. The program and its documentation are in the other repository. The goal of this one is a tested container image on GitHub. Where somebody runs it does not belong here.
 
 ## This repository is public
 
@@ -20,7 +20,7 @@ This is the website of [Nosquare](https://github.com/layer87-labs/nosquare): the
 | `src/page.mjs`, `src/site.css` | the pages and their style |
 | `src/machines.mjs` | structured data for search engines, and `llms.txt` |
 | `src/legal` | privacy notice and terms |
-| `src/pictures` | pictures, made by `scripts/pictures.mjs` and `scripts/planning.mjs` |
+| `src/pictures` | pictures, made by `scripts/pictures.mjs`, `scripts/showcase.mjs` and `scripts/planning.mjs` |
 | `build.mjs`, `build.test.mjs` | writes `dist/`; what has to be true of it |
 | `nginx.conf`, `Dockerfile`, `scripts/check-container.sh` | the image, and the check that starts it |
 

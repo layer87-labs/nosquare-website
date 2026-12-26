@@ -1,9 +1,10 @@
-// The start page, the page of the features, the legal pages and the 404 page as functions of texts and links. Everything inserted with ${} is
+// The start page, the pages of the features and of the pictures, the legal pages and the 404 page as functions of texts and links. Everything inserted with ${} is
 // written in this repository; build.mjs escapes the texts and the links before they get here.
 
 /** Where each page is, by language. */
 export const HOME = { de: '/', en: '/en/' };
 export const FEATURES = { de: '/funktionen', en: '/en/features' };
+export const PICTURES = { de: '/bilder', en: '/en/pictures' };
 export const PRIVACY = { de: '/datenschutz', en: '/en/privacy' };
 export const TERMS = { de: '/nutzungsbedingungen', en: '/en/terms' };
 const LICENCE = 'https://www.apache.org/licenses/LICENSE-2.0';
@@ -62,9 +63,10 @@ ${data ? `<script type="application/ld+json">${data}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="bar">
-  <a class="brand" href="${HOME[language]}"><img src="${asset('logo.svg')}" alt="" width="24" height="24">Nosquare</a>
+  <a class="brand" href="${HOME[language]}"><img src="${asset('logo.svg')}" alt="" width="24" height="24"><span>Nosquare</span></a>
   <nav aria-label="${t.nav}">
     <a href="${FEATURES[language]}"${paths === FEATURES ? ' aria-current="page"' : ''}>${t.features_link}</a>
+    <a href="${PICTURES[language]}"${paths === PICTURES ? ' aria-current="page"' : ''}>${t.pictures_link}</a>
     <a href="/examples" class="spare">${t.examples}</a>
     ${link(config.documentation, t.documentation, ' class="spare"')}
     ${link(config.source, t.source, ' class="spare"')}
@@ -128,7 +130,7 @@ export function page({ language, t, config, asset, size, data }) {
   </figure>
 </section>
 
-<p class="more">${t.more} ${link(FEATURES[language], t.more_link)}</p>
+<p class="more">${t.more} ${link(FEATURES[language], t.more_link)} · ${link(PICTURES[language], t.more_pictures)}</p>
 </div>
 
 <section aria-labelledby="steps">
@@ -191,6 +193,50 @@ ${t.features.map(({ id, title, items }) => `
 <div class="end">
   <p class="actions"><a class="btn primary" href="/sign-in">${t.start}</a> <a class="btn" href="/examples">${t.look}</a></p>
   <p>${link(config.documentation, t.open_documentation)}</p>
+</div>
+
+</main>
+`);
+}
+
+// How the pictures of the page of the pictures are laid out: over the whole width, or one of two beside each other.
+const HALVES = ['bath', 'pipes', 'steps', 'terrace', 'plan', 'section', 'walls', 'list'];
+const PAPER = ['plan', 'section', 'walls', 'list'];
+
+/** Large pictures in the order of what somebody wants to do, each with one sentence. A limit stands right below it. */
+export function pictures({ language, t, config, asset, size, data }) {
+  // The words in the user interface are in one language, a scene has none. The first picture is in view at once, all others load later.
+  const image = (name, alt, extra) => {
+    if (PAPER.includes(name)) return `<img src="${asset(`show-${name}-${language}.webp`)}" ${size(`show-${name}-${language}.webp`)} alt="${alt}"${extra}>`;
+    if (name === 'campus') return model(asset, size, name, alt, extra);
+    if (name === 'roof') return phone(asset, size, name, model(asset, size, name, alt, extra));
+    const file = (part, theme) => `show-${name}${part}${name === 'ui' ? `-${language}` : ''}-${theme}.webp`;
+    const source = (part, theme, media) => `
+      <source srcset="${asset(file(part, theme))}" ${size(file(part, theme))} media="${media}">`;
+    const narrow = '(max-width: 620px)', dark = '(prefers-color-scheme: dark)';
+    return `<picture>${HALVES.includes(name) ? '' : source('-narrow', 'dark', `${narrow} and ${dark}`) + source('-narrow', 'light', narrow)}${source('', 'dark', dark)}
+      <img src="${asset(file('', 'light'))}" ${size(file('', 'light'))} alt="${alt}"${extra}>
+    </picture>`;
+  };
+  const shot = ({ name, text, alt, limit }, first) => `<figure class="shot${HALVES.includes(name) ? ' half' : ''}${PAPER.includes(name) ? ' sheet' : ''}">
+    ${image(name, alt, first ? ' fetchpriority="high"' : lazy)}
+    <figcaption><p>${text}</p>${limit ? `<p class="limit">${limit}</p>` : ''}</figcaption>
+  </figure>`;
+  return frame({ language, t, config, asset, paths: PICTURES, title: t.pictures_title, description: t.pictures_description, data }, `<main id="main">
+
+<div class="start">
+  <h1>${t.pictures_headline}</h1>
+  <p class="lead">${t.pictures_intro}</p>
+</div>
+${t.pictures.map(({ id, title, items }, group) => `
+<section class="shots" aria-labelledby="${id}">
+  <h2 id="${id}">${title}</h2>
+  ${items.map((one, i) => shot(one, group + i === 0)).join('\n  ')}
+</section>
+`).join('')}
+<div class="end">
+  <p class="actions"><a class="btn primary" href="/sign-in">${t.start}</a> <a class="btn" href="/examples">${t.look}</a></p>
+  <p>${link(FEATURES[language], t.more_link)}</p>
 </div>
 
 </main>
