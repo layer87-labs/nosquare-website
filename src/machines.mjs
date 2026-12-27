@@ -1,6 +1,6 @@
 // What the site says to programs: structured data for search engines and llms.txt for language models. Both take their
 // words from the texts of the pages, so that they cannot say something else.
-import { FEATURES, HOME, TERMS } from './page.mjs';
+import { FEATURES, HOME, PICTURES, TERMS } from './page.mjs';
 
 const LICENCE = 'https://www.apache.org/licenses/LICENSE-2.0';
 
@@ -26,6 +26,20 @@ export function software({ language, texts, config, image }) {
   }).replaceAll('<', '\\u003c');
 }
 
+/** schema.org data of the page of the pictures. image: the address of a picture by its name. */
+export function gallery({ language, texts, config, image }) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: texts.pictures_headline,
+    description: texts.pictures_description,
+    url: `${config.address}${PICTURES[language]}`,
+    inLanguage: language,
+    about: { '@id': `${config.address}/#software` },
+    image: texts.pictures.flatMap(({ items }) => items.map(({ name, text, alt }) => ({ '@type': 'ImageObject', contentUrl: `${config.address}${image(name)}`, caption: text, description: alt }))),
+  }).replaceAll('<', '\\u003c');
+}
+
 /** A question mark before a colon or a semicolon is one mark too many. */
 const plain = (name) => name.replace(/\?$/, '');
 
@@ -42,6 +56,7 @@ ${texts.status_test} The web app, the program and the drawings are in German and
 ## Start
 
 - [Start page](${config.address}${HOME.en}): what it is, in short. Also in [German](${config.address}${HOME.de}).
+- [Pictures](${config.address}${PICTURES.en}): what it looks like, in ${texts.pictures.flatMap(({ items }) => items).length} pictures of invented buildings, each with one sentence.
 - [Examples](${config.address}/examples): invented buildings as 3D models in the browser, without an account.
 - [Sign in](${config.address}/sign-in): anyone can sign up, an e-mail address is enough, and it is free.
 

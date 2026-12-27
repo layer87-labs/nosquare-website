@@ -2,7 +2,7 @@
 
 For AI coding agents working in this repository. The [README](README.md) says how to build, configure and release the site; read it first.
 
-This is the website of [Nosquare](https://github.com/layer87-labs/nosquare): the start page, the page of the features, the privacy notice and the terms of use, in German and English. Static files without JavaScript, cookies or requests to another host. The program and its documentation are in the other repository. The goal of this one is a tested container image on GitHub. Where somebody runs it does not belong here.
+This is the website of [Nosquare](https://github.com/layer87-labs/nosquare): the start page, the page of the features, the page of the pictures, the privacy notice and the terms of use, in German and English. Static files without JavaScript, cookies or requests to another host. The program and its documentation are in the other repository. The goal of this one is a tested container image on GitHub. Where somebody runs it does not belong here.
 
 ## This repository is public
 
@@ -20,7 +20,7 @@ This is the website of [Nosquare](https://github.com/layer87-labs/nosquare): the
 | `src/page.mjs`, `src/site.css` | the pages and their style |
 | `src/machines.mjs` | structured data for search engines, and `llms.txt` |
 | `src/legal` | privacy notice and terms |
-| `src/pictures` | pictures, made by `scripts/pictures.mjs` and `scripts/planning.mjs` |
+| `src/pictures` | pictures, made by `scripts/pictures.mjs`, `scripts/showcase.mjs` and `scripts/planning.mjs` |
 | `build.mjs`, `build.test.mjs` | writes `dist/`; what has to be true of it |
 | `nginx.conf`, `Dockerfile`, `scripts/check-container.sh` | the image, and the check that starts it |
 
@@ -40,7 +40,7 @@ npm run look -- http://127.0.0.1:8080 <directory>     # screenshots of a running
 - **Both languages** in the same change, with the same content.
 - **Plain German.** Short sentences with the words people use on a building site, and "du" (the legal pages say "Sie"). No advertising words, no lists of three for the sound, no "nicht nur, sondern auch", no closing phrase. Read it aloud: if nobody would say it like that, write it again.
 - **The start page stays short.** What is new goes to the features (`features` in the texts), in one sentence. A limit stands right below the entry where somebody could act on it.
-- **Pictures** show only the invented buildings in `examples/` of Nosquare, taken by the scripts from a checkout of a released version (`git checkout v…`). How is written at the top of each script. Look at every picture before you commit it.
+- **Pictures** show only the invented buildings in `examples/` of Nosquare, and the invented timber-framed house that becomes one, taken by the scripts from a checkout of a released version (`git checkout v…`). How is written at the top of each script. Look at every picture before you commit it.
 - **Privacy notice and terms** change only when the maintainer has agreed to the text. The German one is binding.
 - **No script that runs, no other host, no cookie.** `application/ld+json` is data and the only `<script>` allowed. The site shares its host name with the app, so a script here could act for people who are signed in.
 

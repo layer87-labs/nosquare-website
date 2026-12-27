@@ -2,6 +2,7 @@
 //
 //   dist/index.html, dist/en/index.html    the start page in German and English
 //   dist/funktionen.html, dist/en/features.html          what it can do
+//   dist/bilder.html, dist/en/pictures.html              what it looks like
 //   dist/datenschutz.html, dist/nutzungsbedingungen.html, dist/en/privacy.html, dist/en/terms.html
 //   dist/site/                             everything they load; the names contain a hash, so they can be cached for good
 //   dist/404.html, robots.txt, sitemap.xml, llms.txt, favicon.ico
@@ -9,8 +10,8 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { llms, software } from './src/machines.mjs';
-import { FEATURES, HOME, PRIVACY, TERMS, features, legal, missing, page } from './src/page.mjs';
+import { gallery, llms, software } from './src/machines.mjs';
+import { FEATURES, HOME, PICTURES, PRIVACY, TERMS, features, legal, missing, page, pictures } from './src/page.mjs';
 
 const src = fileURLToPath(new URL('src/', import.meta.url));
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -62,6 +63,8 @@ export function build(dist, raw) {
     const t = new Proxy(texts, { get: (all, key) => { if (!all[key]) throw new Error(`${language}.json: no text for ${String(key)}`); return safe(all[key]); } });
     writeFileSync(join(dist, HOME[language], 'index.html'), page({ language, t, config, asset, size, data: software({ language, texts, config: raw, image: asset('card.jpg') }) }));
     writeFileSync(join(dist, `${FEATURES[language]}.html`), features({ language, t, config, asset, size }));
+    const shown = (name) => asset([`show-${name}-light.webp`, `show-${name}-${language}-light.webp`, `show-${name}-${language}.webp`, `${name}-light.webp`].find((one) => files.has(one)));
+    writeFileSync(join(dist, `${PICTURES[language]}.html`), pictures({ language, t, config, asset, size, data: gallery({ language, texts, config: raw, image: shown }) }));
     if (language === 'en') writeFileSync(join(dist, 'llms.txt'), llms({ texts, config: raw }));
     for (const [kind, paths] of Object.entries({ privacy: PRIVACY, terms: TERMS })) {
       const text = readFileSync(join(src, 'legal', `${kind}.${language}.html`), 'utf8');
@@ -71,10 +74,10 @@ export function build(dist, raw) {
   writeFileSync(join(dist, '404.html'), missing({ asset }));
   copyFileSync(join(src, 'favicon.ico'), join(dist, 'favicon.ico'));
   // the app on the same host has pages that are nobody else's business; /site/ is what the page needs to be drawn
-  const allowed = ['/$', '/en/', `${FEATURES.de}$`, `${PRIVACY.de}$`, `${TERMS.de}$`, '/examples', '/site/', '/llms.txt$'];
+  const allowed = ['/$', '/en/', `${FEATURES.de}$`, `${PICTURES.de}$`, `${PRIVACY.de}$`, `${TERMS.de}$`, '/examples', '/site/', '/llms.txt$'];
   writeFileSync(join(dist, 'robots.txt'), `User-agent: *\n${allowed.map((path) => `Allow: ${path}\n`).join('')}Disallow: /\n\nSitemap: ${raw.address}/sitemap.xml\n`);
   const alternates = (paths) => Object.entries({ ...paths, 'x-default': paths.en }).map(([language, path]) => `<xhtml:link rel="alternate" hreflang="${language}" href="${config.address}${path}"/>`).join('');
-  const entries = [...[HOME, FEATURES, PRIVACY, TERMS].flatMap((paths) => [paths.de, paths.en].map((path) => [path, alternates(paths)])), ['/examples', '']];
+  const entries = [...[HOME, FEATURES, PICTURES, PRIVACY, TERMS].flatMap((paths) => [paths.de, paths.en].map((path) => [path, alternates(paths)])), ['/examples', '']];
   writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries.map(([path, others]) => `  <url><loc>${config.address}${path}</loc>${others}</url>`).join('\n')}

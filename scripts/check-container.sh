@@ -20,14 +20,14 @@ policy="Content-Security-Policy: default-src 'none'; script-src 'none'; style-sr
 expect / 200 "$policy"
 expect /en/ 200 "$policy"
 expect /en 308 'Location: /en/'
-for page in /funktionen /en/features /datenschutz /nutzungsbedingungen /en/privacy /en/terms; do expect "$page" 200 "$policy"; done
+for page in /funktionen /en/features /bilder /en/pictures /datenschutz /nutzungsbedingungen /en/privacy /en/terms; do expect "$page" 200 "$policy"; done
 expect /robots.txt 200 text/plain
 expect /sitemap.xml 200 text/xml
 expect /llms.txt 200 'text/plain; charset=utf-8'
 expect /favicon.ico 200 image/x-icon
 expect /nothing 404 "$policy"
 expect /site/nothing.0123456789ab.css 404 'Cache-Control: no-cache'
-files=$(curl --silent --fail "$address/" "$address/en/" "$address/funktionen" "$address/en/features" | grep -o '/site/[^" ]*' | sort -u)
+files=$(curl --silent --fail "$address/" "$address/en/" "$address/funktionen" "$address/en/features" "$address/bilder" "$address/en/pictures" | grep -o '/site/[^" ]*' | sort -u)
 test -n "$files"
 for file in $files; do expect "$file" 200 immutable; done
 exit "$failed"
