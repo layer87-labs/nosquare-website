@@ -203,7 +203,8 @@ ${t.features.map(({ id, title, items }) => `
 const HALVES = ['bath', 'pipes', 'steps', 'terrace', 'plan', 'section', 'walls', 'list'];
 const PAPER = ['plan', 'section', 'walls', 'list'];
 
-/** Large pictures in the order of what somebody wants to do, each with one sentence. A limit stands right below it. */
+/** Large pictures in the order of what somebody wants to do, each with one sentence. A limit stands right below it,
+ * or below the heading when it is about the whole group. */
 export function pictures({ language, t, config, asset, size, data }) {
   // The words in the user interface are in one language, a scene has none. The first picture is in view at once, all others load later.
   const image = (name, alt, extra) => {
@@ -228,9 +229,9 @@ export function pictures({ language, t, config, asset, size, data }) {
   <h1>${t.pictures_headline}</h1>
   <p class="lead">${t.pictures_intro}</p>
 </div>
-${t.pictures.map(({ id, title, items }, group) => `
+${t.pictures.map(({ id, title, limit, items }, group) => `
 <section class="shots" aria-labelledby="${id}">
-  <h2 id="${id}">${title}</h2>
+  <h2 id="${id}">${title}</h2>${limit ? `\n  <p class="limit">${limit}</p>` : ''}
   ${items.map((one, i) => shot(one, group + i === 0)).join('\n  ')}
 </section>
 `).join('')}

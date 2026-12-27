@@ -57,7 +57,7 @@ The container runs as user 65532 on port 8080 and writes only to `/tmp`. `/healt
 - **Search engines and language models:** `src/machines.mjs` makes the structured data and `llms.txt` from the same texts. The structured data is a block of data that no browser runs, so the content security policy stays as it is.
 - **Privacy notice and terms:** `src/legal/`, as HTML. The German text is binding, the English one has the same sections. They describe the instance at nosquare.layer87.de; change them together with whatever changes there. If you run your own, write your own.
 - **Pictures:** all of them show invented buildings among the examples of Nosquare: a terraced house, a detached one and an office. The timber-framed house is invented too and becomes an example later; the top of `scripts/showcase.mjs` says where it is until then. `scripts/pictures.mjs` takes them again, `scripts/showcase.mjs` those of the page of the pictures (`npm run showcase`, after every release), `scripts/planning.mjs` those of the planning page and the furnished room; how is written at their tops. It needs `npm ci`. Never use a real house.
-- **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes every page in both languages, light and dark, phone and desktop.
+- **Look at the result:** `npm run look -- http://127.0.0.1:8080 <directory>` takes every page in both languages, light and dark, phone and desktop. It also opens them 320, 640 and 768 px wide, and fails when something is too wide, the bar does not fit or a file is missing.
 
 ## Licence
 

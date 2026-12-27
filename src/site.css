@@ -35,6 +35,7 @@ figcaption { margin-top: 12px; }
 
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(16px, (100vw - 1240px) / 2); border-bottom: 1px solid var(--border); background: var(--card); }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: inherit; text-decoration: none; letter-spacing: -.01em; }
+.brand img { flex: none; }
 .bar nav { display: flex; align-items: center; gap: 2px; }
 .bar nav a:not(.btn) { font-size: 14px; color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 7px; white-space: nowrap; }
 .bar nav a[aria-current] { color: var(--fg); }
@@ -106,6 +107,7 @@ main > .shots { padding: 0 0 104px; border: 0; display: grid; grid-template-colu
 .shot figcaption { margin-top: 14px; font-size: 17px; line-height: 1.5; color: var(--fg); }
 .shot figcaption p { max-width: 56ch; }
 .shot .limit { margin-top: 8px; font-size: 14px; }
+.shots > .limit { grid-column: 1 / -1; justify-self: start; margin-top: -12px; }
 
 /* Privacy notice and terms: one column of text, beside it the contents, which stay in view on a wide screen */
 .legal { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 32px 64px; padding: 56px 0 80px; }
@@ -153,13 +155,20 @@ main > .shots { padding: 0 0 104px; border: 0; display: grid; grid-template-colu
   .contents a { padding: 8px 0; }
   .notice { padding: 16px 18px; }
 }
+@media (max-width: 720px) {
+  .spare { display: none; }
+}
 @media (max-width: 620px) {
   .shot.half { grid-column: 1 / -1; }
   .shot figcaption { font-size: 16px; }
-  .spare { display: none; }
   .bar { padding: 8px 12px; }
   .bar .btn { margin-left: 4px; padding: 0 13px; }
 }
 @media (max-width: 440px) {
   .brand span { position: absolute; left: -999px; } /* the logo alone, the name is still read out */
+}
+@media (max-width: 380px) {
+  .bar { gap: 6px; padding: 8px 10px; }
+  .bar nav a:not(.btn) { font-size: 13px; padding: 8px 6px; }
+  .bar .btn { padding: 0 10px; font-size: 13px; }
 }

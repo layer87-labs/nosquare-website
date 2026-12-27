@@ -24,7 +24,7 @@ test('both languages have the same texts, and the page uses all of them', () => 
   assert.deepEqual(Object.keys(de), Object.keys(en));
   const shape = ({ features }) => features.map(({ id, items }) => [id, ...items.map(({ limit, link }) => [Boolean(limit), link?.[0]])]);
   assert.deepEqual(shape(de), shape(en)); // the same entries, with a limit and a link at the same ones
-  const shown = ({ pictures }) => pictures.map(({ id, items }) => [id, ...items.map(({ name, limit }) => [name, Boolean(limit)])]);
+  const shown = ({ pictures }) => pictures.map(({ id, limit, items }) => [id, Boolean(limit), ...items.map(({ name, limit }) => [name, Boolean(limit)])]);
   assert.deepEqual(shown(de), shown(en));
   const source = readFileSync(new URL('src/page.mjs', import.meta.url), 'utf8');
   for (const key of Object.keys(de).filter((k) => !/^(step_\d(_text)?|(privacy|terms)_(title|description))$/.test(k))) assert.match(source, new RegExp(`t\\.${key}\\b`), key);
