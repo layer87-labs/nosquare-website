@@ -177,7 +177,8 @@
       { "name": "walls", "text": "Every room has a sheet that shows its walls one by one, with the connections you recorded.", "alt": "Sheet for the bathroom: the plan of the room at the upper left, beside and below it three walls with door, window, roof slope and lines." },
       { "name": "list", "text": "And when you want to ask for a quote for windows or doors, you print the list for it.", "alt": "Bill of quantities: 13 windows and 10 doors, below them a table with size, glazing, frame, number and rooms.", "limit": "These are not order sizes. Have it measured on site before you order." }
     ] },
-    { "id": "large", "title": "A larger building", "items": [
+    { "id": "other", "title": "Other buildings", "items": [
+      { "name": "timber", "text": "A timber-framed house can be recorded too, beam by beam if you like.", "alt": "Timber-framed house in 3D from its gable end: dark beams and pale panels over two storeys and the gable, above them a red pitched roof." },
       { "name": "campus", "text": "It works the same way with an office building, its car park and its barrier.", "alt": "Office building with three storeys on a plot with one corner cut off: car park, barrier, paths, trees and a break area with a shade sail." }
     ] }
   ],

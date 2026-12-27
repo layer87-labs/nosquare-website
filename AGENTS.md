@@ -40,7 +40,7 @@ npm run look -- http://127.0.0.1:8080 <directory>     # screenshots of a running
 - **Both languages** in the same change, with the same content.
 - **Plain German.** Short sentences with the words people use on a building site, and "du" (the legal pages say "Sie"). No advertising words, no lists of three for the sound, no "nicht nur, sondern auch", no closing phrase. Read it aloud: if nobody would say it like that, write it again.
 - **The start page stays short.** What is new goes to the features (`features` in the texts), in one sentence. A limit stands right below the entry where somebody could act on it.
-- **Pictures** show only the invented buildings in `examples/` of Nosquare, taken by the scripts from a checkout of a released version (`git checkout v…`). How is written at the top of each script. Look at every picture before you commit it.
+- **Pictures** show only the invented buildings in `examples/` of Nosquare, and the invented timber-framed house that becomes one, taken by the scripts from a checkout of a released version (`git checkout v…`). How is written at the top of each script. Look at every picture before you commit it.
 - **Privacy notice and terms** change only when the maintainer has agreed to the text. The German one is binding.
 - **No script that runs, no other host, no cookie.** `application/ld+json` is data and the only `<script>` allowed. The site shares its host name with the app, so a script here could act for people who are signed in.
 

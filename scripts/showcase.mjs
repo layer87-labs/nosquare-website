@@ -2,11 +2,13 @@
 //
 //   PROGRAM=../engine/nosquare ENGINE=../engine npm run showcase            only some: npm run showcase hero bath
 //
-// Names: hero, rafters, ui, room, bath, pipes, steps, terrace, section, plan, walls, list. Those of the solar panels and of the
+// Names: hero, rafters, ui, room, bath, pipes, steps, terrace, section, plan, walls, list, timber. Those of the solar panels and of the
 // office are taken by scripts/pictures.mjs (roof, campus).
 //
 // ENGINE is a checkout of a released version, PROGRAM the command line program built from it with the viewer inside (its
 // CONTRIBUTING.md says how). Also needed: pdftoppm (poppler) and the browser of Playwright, or another Chromium in BROWSER.
+// TIMBER=<directory> is the timber-framed house of the picture `timber`, which is left out without it. It is invented too, but
+// not in a release yet: examples/timber-farmhouse, see issue #252 of Nosquare.
 // KEEP=<directory> keeps the building of the pictures there. Look at the result before you commit it.
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -97,11 +99,12 @@ const VIEWS = [
   { name: 'bath', view: BATH },
   { name: 'pipes', view: `${BATH}&mode=xray&layers=plumb:cold_water,plumb:hot_water,plumb:waste_water` },
 ];
+const TIMBER = { name: 'timber', view: 'labels=0&cam=-14600,-15300,6600,6900,2700,5300', narrow: 'labels=0&cam=-17900,-16900,6600,5300,3900,5000', closed: ['op-front-door', 'op-yard-door'] };
 const SIZES = { wide: { width: 1240, height: 700, scale: 1.4 }, narrow: { width: 390, height: 330, scale: 2 }, half: { width: 600, height: 460, scale: 1.7 } };
 
-async function views() {
-  const list = VIEWS.filter(({ name }) => wanted(name));
-  if (list.length === 0 && !wanted('ui')) return;
+async function views(house, all) {
+  const list = all.filter(({ name }) => wanted(name)), ui = all === VIEWS && wanted('ui');
+  if (list.length === 0 && !ui) return;
   const child = spawn(program, ['view', '--no-browser', house], { stdio: ['ignore', 'ignore', 'pipe'] });
   const address = await new Promise((done, fail) => {
     let said = '';
@@ -116,21 +119,22 @@ async function views() {
     return { page, viewer };
   };
   try {
-    for (const { name, view, narrow } of list)
+    for (const { name, view, narrow, closed = [] } of list)
       for (const theme of ['light', 'dark'])
         for (const [suffix, size, what] of narrow ? [['', SIZES.wide, view], ['-narrow', SIZES.narrow, narrow]] : [['', SIZES.half, view]]) {
           const { page, viewer } = await open(size, theme, what, '&embed');
-          await viewer.evaluate((element) => {
+          await viewer.evaluate((element, closed) => {
+            for (const id of closed) element.setElementState(id, { open: false });
             const style = document.createElement('style');
             style.textContent = '.root > :not(.stage), .stage > :not(canvas) { visibility: hidden !important; }';
             element.shadowRoot.append(style);
-          });
+          }, closed);
           await page.waitForTimeout(800);
           await save(`show-${name}${suffix}-${theme}`, sharp(await page.screenshot()), { quality: 78 });
           await page.close();
         }
     // The view as people use it: the ground floor with its garden, on a phone with the card that says what is shown.
-    if (wanted('ui'))
+    if (ui)
       for (const language of ['de', 'en'])
         for (const theme of ['light', 'dark'])
           for (const [suffix, size] of [['', { width: 1240, height: 760, scale: 1.4 }], ['-narrow', { width: 390, height: 780, scale: 1.8 }]]) {
@@ -172,7 +176,9 @@ async function drawings(language) {
 
 try {
   build();
-  await views();
+  await views(house, VIEWS);
+  if (process.env.TIMBER) await views(resolve(process.env.TIMBER), [TIMBER]);
+  else if (wanted('timber')) console.log('timber: left out, TIMBER is not set');
   for (const language of ['de', 'en']) {
     mkdirSync(join(tmp, language));
     await drawings(language);

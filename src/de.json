@@ -177,7 +177,8 @@
       { "name": "walls", "text": "Für jedes Zimmer gibt es ein Blatt, auf dem du die Wände einzeln siehst, mit den eingetragenen Anschlüssen.", "alt": "Blatt für das Bad: links oben der Grundriss des Zimmers, daneben und darunter drei Wände mit Tür, Fenster, Dachschräge und Leitungen." },
       { "name": "list", "text": "Und wenn du Fenster oder Türen anfragen willst, druckst du die Liste dafür aus.", "alt": "Stückliste: 13 Fenster und 10 Türen, darunter eine Tabelle mit Größe, Verglasung, Rahmen, Menge und Räumen.", "limit": "Das sind keine Bestellmaße. Lass vor der Bestellung vor Ort nachmessen." }
     ] },
-    { "id": "large", "title": "Ein größeres Gebäude", "items": [
+    { "id": "other", "title": "Andere Gebäude", "items": [
+      { "name": "timber", "text": "Auch ein Fachwerkhaus lässt sich aufnehmen, auf Wunsch Balken für Balken.", "alt": "Fachwerkhaus in 3D von der Giebelseite: dunkle Balken und helle Felder über zwei Geschosse und den Giebel, darüber ein rotes Satteldach." },
       { "name": "campus", "text": "Mit einem Bürohaus samt Parkplatz und Schranke geht es genauso.", "alt": "Bürogebäude mit drei Geschossen auf einem Grundstück mit abgeschnittener Ecke: Parkplatz, Schranke, Wege, Bäume und eine Pausenfläche mit Sonnensegel." }
     ] }
   ],

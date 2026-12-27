@@ -5,7 +5,8 @@
 // Names: house, campus, roof, roof-narrow, garden, sheet, drawings, board, card. The planning pages: scripts/planning.mjs.
 //
 // ENGINE is a checkout with a built viewer (npm --prefix viewer run build), PROGRAM the command line program built from it.
-// Also needed: pdftoppm (poppler) and the browser of Playwright. Look at the result before you commit it.
+// Also needed: pdftoppm (poppler) and the browser of Playwright, or another Chromium in BROWSER. Look at the result before you
+// commit it.
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -154,7 +155,7 @@ async function views() {
   }).listen(0, '127.0.0.1');
   await new Promise((done) => server.once('listening', done));
   const running = list.some(({ shade }) => shade) ? await served('detached-house') : null;
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const browser = await chromium.launch({ executablePath: process.env.BROWSER, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
     for (const { name, building = 'terraced-house', shade, bare, prepared, view, width, height, scale = 1.6, quality = 80 } of list)
       for (const theme of ['light', 'dark']) {
