@@ -5,7 +5,7 @@ COPY build.mjs config.json ./
 COPY src ./src
 RUN node build.mjs
 
-FROM cgr.dev/chainguard/nginx:latest@sha256:bb154d0331c9b2a999ffdddabd5ea9967c5fa4001a11a88c81d651cf325809e4
+FROM cgr.dev/chainguard/nginx:latest@sha256:4eecd83c56300f8b54b9a19b1e045eb27d9b31d3ebe08c4b2072212207142844
 # the base image labels itself; this image is not from its vendor
 LABEL org.opencontainers.image.title="nosquare-website" org.opencontainers.image.source="https://github.com/layer87-labs/nosquare-website" \
   org.opencontainers.image.url="https://github.com/layer87-labs/nosquare-website" org.opencontainers.image.licenses="Apache-2.0" org.opencontainers.image.vendor="" \
